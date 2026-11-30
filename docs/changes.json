@@ -1,8 +1,40 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-11-29T11:41:43+00:00",
-  "unique_links": 836,
+  "generated_at": "2026-11-30T12:38:10+00:00",
+  "unique_links": 838,
   "days": [
+    {
+      "date": "2026-11-30",
+      "generated_at": "2026-11-30T12:38:10+00:00",
+      "previous_date": "2026-11-29",
+      "unique_links": 838,
+      "net_change": 2,
+      "new_count": 2,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [
+        {
+          "relationship_key": "ANDE->GPRE:GRAIN ELEVATORS SALE",
+          "source_ticker": "ANDE",
+          "target_ticker": "GPRE",
+          "type": "Grain Elevators Sale",
+          "product": "12 grain elevators",
+          "review_status": "approved",
+          "confidence": 1.0
+        },
+        {
+          "relationship_key": "NVO->GDRX:PHARMA MANUFACTURER",
+          "source_ticker": "NVO",
+          "target_ticker": "GDRX",
+          "type": "Pharma Manufacturer",
+          "product": "Semaglutide",
+          "review_status": "approved",
+          "confidence": 0.9167
+        }
+      ],
+      "removed_links": [],
+      "changed_links": []
+    },
     {
       "date": "2026-11-29",
       "generated_at": "2026-11-29T11:41:43+00:00",
@@ -252,19 +284,6 @@
       "date": "2026-11-17",
       "generated_at": "2026-11-17T11:38:53+00:00",
       "previous_date": "2026-11-16",
-      "unique_links": 830,
-      "net_change": 0,
-      "new_count": 0,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-11-16",
-      "generated_at": "2026-11-16T10:40:31+00:00",
-      "previous_date": "2026-11-15",
       "unique_links": 830,
       "net_change": 0,
       "new_count": 0,
