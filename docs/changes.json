@@ -1,8 +1,40 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-03T01:27:51+00:00",
-  "unique_links": 839,
+  "generated_at": "2026-12-04T04:08:05+00:00",
+  "unique_links": 841,
   "days": [
+    {
+      "date": "2026-12-04",
+      "generated_at": "2026-12-04T04:08:05+00:00",
+      "previous_date": "2026-12-03",
+      "unique_links": 841,
+      "net_change": 2,
+      "new_count": 2,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [
+        {
+          "relationship_key": "LRCX->AMAT:EQUIPMENT SUPPLIER",
+          "source_ticker": "LRCX",
+          "target_ticker": "AMAT",
+          "type": "Equipment Supplier",
+          "product": "Semiconductor Processing Equipment",
+          "review_status": "approved",
+          "confidence": 0.95
+        },
+        {
+          "relationship_key": "TSM->ARM:WAFER FOUNDRY SERVICES",
+          "source_ticker": "TSM",
+          "target_ticker": "ARM",
+          "type": "Wafer Foundry Services",
+          "product": "ARM chips (semiconductor products)",
+          "review_status": "approved",
+          "confidence": 1.0
+        }
+      ],
+      "removed_links": [],
+      "changed_links": []
+    },
     {
       "date": "2026-12-03",
       "generated_at": "2026-12-03T01:27:51+00:00",
@@ -259,48 +291,6 @@
       "changed_count": 0,
       "new_links": [],
       "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-11-20",
-      "generated_at": "2026-11-20T10:57:27+00:00",
-      "previous_date": "2026-11-19",
-      "unique_links": 831,
-      "net_change": 1,
-      "new_count": 2,
-      "removed_count": 1,
-      "changed_count": 0,
-      "new_links": [
-        {
-          "relationship_key": "IOT->NJR:SUPPLY RELATIONSHIP",
-          "source_ticker": "IOT",
-          "target_ticker": "NJR",
-          "type": "Supply Relationship",
-          "product": "Fleet Telematics System",
-          "review_status": "approved",
-          "confidence": 0.9333
-        },
-        {
-          "relationship_key": "IOT->SYY:SUPPLY RELATIONSHIP",
-          "source_ticker": "IOT",
-          "target_ticker": "SYY",
-          "type": "Supply Relationship",
-          "product": "Fleet Telematics System",
-          "review_status": "approved",
-          "confidence": 0.95
-        }
-      ],
-      "removed_links": [
-        {
-          "relationship_key": "NICE->RNG:SUPPLY RELATIONSHIP",
-          "source_ticker": "NICE",
-          "target_ticker": "RNG",
-          "type": "Supply Relationship",
-          "product": "Hardware and software licensed from third parties, in particular, NICE",
-          "review_status": "approved",
-          "confidence": 0.95
-        }
-      ],
       "changed_links": []
     }
   ]
