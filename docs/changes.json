@@ -1,8 +1,31 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-04T04:08:05+00:00",
-  "unique_links": 841,
+  "generated_at": "2026-12-06T03:43:51+00:00",
+  "unique_links": 842,
   "days": [
+    {
+      "date": "2026-12-06",
+      "generated_at": "2026-12-06T03:43:51+00:00",
+      "previous_date": "2026-12-04",
+      "unique_links": 842,
+      "net_change": 1,
+      "new_count": 1,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [
+        {
+          "relationship_key": "QTWO->ANTHROPIC:DIGITAL TRANSFORMATION SOLUTIONS",
+          "source_ticker": "QTWO",
+          "target_ticker": "ANTHROPIC",
+          "type": "Digital Transformation Solutions",
+          "product": "AI Code (Claude)",
+          "review_status": "approved",
+          "confidence": 0.9333
+        }
+      ],
+      "removed_links": [],
+      "changed_links": []
+    },
     {
       "date": "2026-12-04",
       "generated_at": "2026-12-04T04:08:05+00:00",
@@ -271,19 +294,6 @@
       "date": "2026-11-22",
       "generated_at": "2026-11-22T11:09:53+00:00",
       "previous_date": "2026-11-21",
-      "unique_links": 831,
-      "net_change": 0,
-      "new_count": 0,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-11-21",
-      "generated_at": "2026-11-21T10:42:56+00:00",
-      "previous_date": "2026-11-20",
       "unique_links": 831,
       "net_change": 0,
       "new_count": 0,
