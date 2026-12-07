@@ -1,0 +1,2077 @@
+{
+ "reviewed_on": "2026-12-07",
+ "decisions": [
+  {
+   "edge_id": 135,
+   "source_ticker": "SWKS",
+   "target_ticker": "AAPL",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Apple, in the aggregate through distributors and contract manufacturers, was 67% of Skyworks' net revenue."
+  },
+  {
+   "edge_id": 3672,
+   "source_ticker": "CRUS",
+   "target_ticker": "AAPL",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Apple was one end customer at about 91% of Cirrus Logic's net sales."
+  },
+  {
+   "edge_id": 129,
+   "source_ticker": "Q",
+   "target_ticker": "TSM",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: net sales to TSMC were 8% of Qnity's total net sales in 2025."
+  },
+  {
+   "edge_id": 3743,
+   "source_ticker": "LVO",
+   "target_ticker": "TSLA",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Tesla accounted for 7% of LiveOne's consolidated revenue for the year ended March 31, 2026."
+  },
+  {
+   "edge_id": 132,
+   "source_ticker": "SYM",
+   "target_ticker": "WMT",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Walmart, Symbotic's largest customer, was about 85% of its fiscal 2025 revenue."
+  },
+  {
+   "edge_id": 3694,
+   "source_ticker": "DMC",
+   "target_ticker": "WMT",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: one customer, Walmart (with affiliates), was about 7% of Del Monte's 2025 net sales."
+  },
+  {
+   "edge_id": 3707,
+   "source_ticker": "JBSS",
+   "target_ticker": "WMT",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: net sales to Walmart were about 41% of John B. Sanfilippo & Son's fiscal 2026 net sales."
+  },
+  {
+   "edge_id": 3726,
+   "source_ticker": "ANIK",
+   "target_ticker": "JNJ",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Johnson & Johnson MedTech, a division of J&J, was Anika's largest customer at 50% of 2025 revenues."
+  },
+  {
+   "edge_id": 3724,
+   "source_ticker": "ALTO",
+   "target_ticker": "CVX",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Chevron Products USA, Alto Ingredients' largest customer, was about 9% of 2025 net sales."
+  },
+  {
+   "edge_id": 3716,
+   "source_ticker": "RGNX",
+   "target_ticker": "NVS",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: one customer, Novartis Gene Therapies, was about 98% of REGENXBIO's revenues."
+  },
+  {
+   "edge_id": 3735,
+   "source_ticker": "DTIL",
+   "target_ticker": "NVS",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Novartis Pharma AG was 77% of Precision BioSciences' 2025 revenue."
+  },
+  {
+   "edge_id": 3682,
+   "source_ticker": "GLOB",
+   "target_ticker": "DIS",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "20-F sentence: The Walt Disney Company, Globant's largest customer, was 8.7% of revenues in each of 2023-2025."
+  },
+  {
+   "edge_id": 3720,
+   "source_ticker": "IA",
+   "target_ticker": "BA",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Boeing was one of IA's three largest customers, 5% of fiscal 2025 revenue."
+  },
+  {
+   "edge_id": 3717,
+   "source_ticker": "KMDA",
+   "target_ticker": "MCK",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "20-F sentence: McKesson was one of Kamada's three largest customers, 8% of 2024 revenues."
+  },
+  {
+   "edge_id": 3688,
+   "source_ticker": "CTS",
+   "target_ticker": "CMI",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K table: Cummins was 8.4% of CTS's 2025 net sales."
+  },
+  {
+   "edge_id": 3736,
+   "source_ticker": "GSIT",
+   "target_ticker": "NOK",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: purchases by Nokia (through contract manufacturers and distributors) were about 6% of GSI Technology's fiscal 2026 net revenues."
+  },
+  {
+   "edge_id": 3689,
+   "source_ticker": "PSNL",
+   "target_ticker": "NTRA",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Natera was 8% of Personalis' 2025 revenue."
+  },
+  {
+   "edge_id": 3721,
+   "source_ticker": "IA",
+   "target_ticker": "TXT",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Textron was one of IA's three largest customers, 7% of fiscal 2024 revenue."
+  },
+  {
+   "edge_id": 3723,
+   "source_ticker": "INDI",
+   "target_ticker": "APTV",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: sales to Aptiv were about 6% of indie Semiconductor's 2025 revenue."
+  },
+  {
+   "edge_id": 3728,
+   "source_ticker": "AUDC",
+   "target_ticker": "SCSC",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "20-F sentence: sales to ScanSource Communications Group (part of ScanSource, Inc.) were about 9.3% of AudioCodes' 2025 revenues."
+  },
+  {
+   "edge_id": 3744,
+   "source_ticker": "MSGM",
+   "target_ticker": "MSFT",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "'Microsoft Windows via Steam' is the platform a game is sold on, not a Microsoft purchase; Microsoft is not a customer of Motorsport Games."
+  },
+  {
+   "edge_id": 3751,
+   "source_ticker": "LUCY",
+   "target_ticker": "AMZN",
+   "type": "Sales Channel",
+   "action": "reject",
+   "note": "The 8% in this sentence is sales through reseller partners; Amazon.com's own share is 40%, so the link as stored carries the wrong figure."
+  },
+  {
+   "edge_id": 106,
+   "source_ticker": "TS",
+   "target_ticker": "CVX",
+   "type": "Supply Chain",
+   "action": "reject",
+   "note": "The 7% is Tenaris' sales to customers in Europe, not a share for Chevron; the sentence only says service to Chevron's operations will resume."
+  },
+  {
+   "edge_id": 37,
+   "source_ticker": "QCOM",
+   "target_ticker": "AAPL",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Apple, Samsung and Xiaomi each comprised 10% or more of Qualcomm's fiscal 2025 revenues."
+  },
+  {
+   "edge_id": 155,
+   "source_ticker": "WMG",
+   "target_ticker": "AAPL",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Apple represented 11% of Warner Music's total revenues in fiscal 2024."
+  },
+  {
+   "edge_id": 3902,
+   "source_ticker": "GOOG",
+   "target_ticker": "ASTS",
+   "type": "Collaboration for Product Development",
+   "action": "reject",
+   "note": "A partnership to collaborate on testing; the excerpt does not say either company supplies the other."
+  },
+  {
+   "edge_id": 4027,
+   "source_ticker": "GOOG",
+   "target_ticker": "ASAN",
+   "type": "Software/Infrastructure",
+   "action": "reject",
+   "note": "Page footer text ('Google Microsoft or Continue ... Asana's Terms of Service'): a sign-in button, not a supply relationship."
+  },
+  {
+   "edge_id": 3983,
+   "source_ticker": "MXL",
+   "target_ticker": "NVDA",
+   "type": "Supply Chain",
+   "action": "reject",
+   "note": "A stock-move headline; no supply relationship stated."
+  },
+  {
+   "edge_id": 3984,
+   "source_ticker": "NVDA",
+   "target_ticker": "MXL",
+   "type": "Supply Chain",
+   "action": "reject",
+   "note": "A stock-move headline; no supply relationship stated."
+  },
+  {
+   "edge_id": 4017,
+   "source_ticker": "PLUS",
+   "target_ticker": "NVDA",
+   "type": "AI Partnership",
+   "action": "reject",
+   "note": "ePlus describes its own NVIDIA partner status; it does not say ePlus supplies NVIDIA."
+  },
+  {
+   "edge_id": 4043,
+   "source_ticker": "NVDA",
+   "target_ticker": "NVTS",
+   "type": "Collaboration Partners",
+   "action": "reject",
+   "note": "A collaboration on power delivery; the excerpt does not say who supplies whom."
+  },
+  {
+   "edge_id": 4057,
+   "source_ticker": "INFQ",
+   "target_ticker": "NVDA",
+   "type": "Quantum Computing Software Platform",
+   "action": "reject",
+   "note": "A joint research publication; not a supply relationship."
+  },
+  {
+   "edge_id": 4069,
+   "source_ticker": "NVDA",
+   "target_ticker": "SIFY",
+   "type": "Advanced Silicon Fabrication",
+   "action": "reject",
+   "note": "A certification badge for Sify; the excerpt says nothing about supplying NVIDIA or being supplied by it."
+  },
+  {
+   "edge_id": 3676,
+   "source_ticker": "MSFT",
+   "target_ticker": "EXTR",
+   "type": "Cloud Infrastructure Provider",
+   "action": "approve",
+   "note": "10-K sentence: Extreme Networks relies on third-party cloud providers including AWS, GCP and Azure to host its cloud solutions."
+  },
+  {
+   "edge_id": 3675,
+   "source_ticker": "AMZN",
+   "target_ticker": "AVPT",
+   "type": "Cloud Infrastructure Provider",
+   "action": "approve",
+   "note": "10-K sentence: AvePoint's platform services are hosted in environments operated by GCP, Azure and AWS."
+  },
+  {
+   "edge_id": 3970,
+   "source_ticker": "MSFT",
+   "target_ticker": "ITRI",
+   "type": "Software/Infrastructure Provider",
+   "action": "reject",
+   "note": "Itron is described as a partner in Microsoft's CityNext programme; no supply stated."
+  },
+  {
+   "edge_id": 4026,
+   "source_ticker": "MSFT",
+   "target_ticker": "VVX",
+   "type": "AI Collaboration Partner",
+   "action": "reject",
+   "note": "A collaboration combining V2X's work with Microsoft tools; no supply stated."
+  },
+  {
+   "edge_id": 4028,
+   "source_ticker": "MSFT",
+   "target_ticker": "ASAN",
+   "type": "Software/Infrastructure",
+   "action": "reject",
+   "note": "Page footer text ('Google Microsoft or Continue ...'): a sign-in button, not a supply relationship."
+  },
+  {
+   "edge_id": 3943,
+   "source_ticker": "AMZN",
+   "target_ticker": "HRB",
+   "type": "E-commerce Partner for Product Placement",
+   "action": "reject",
+   "note": "A 2017 product-placement deal; not a supply relationship in this direction."
+  },
+  {
+   "edge_id": 3942,
+   "source_ticker": "WMT",
+   "target_ticker": "HRB",
+   "type": "Retail Partner for Desktop Tax Preparation Software Sales",
+   "action": "reject",
+   "note": "A 2018 retail-shelf deal for tax software; retail and channel partnerships are not published as supply links, and the stored direction (Walmart supplying H&R Block) is backwards anyway."
+  },
+  {
+   "edge_id": 4071,
+   "source_ticker": "WMT",
+   "target_ticker": "GDRX",
+   "type": "Pharmacy Chain",
+   "action": "reject",
+   "note": "GoodRx discounts work at pharmacy chains; the pharmacies do not supply GoodRx."
+  },
+  {
+   "edge_id": 4099,
+   "source_ticker": "TSLA",
+   "target_ticker": "EVGO",
+   "type": "Vehicle Charging Adapters",
+   "action": "reject",
+   "note": "The sentence says EVgo sites offer Tesla's connector standard; Tesla is not shown supplying EVgo."
+  },
+  {
+   "edge_id": 3786,
+   "source_ticker": "META",
+   "target_ticker": "TASK",
+   "type": "Marketing and Advertising",
+   "action": "reject",
+   "note": "A Facebook page URL: no supply relationship stated."
+  },
+  {
+   "edge_id": 4180,
+   "source_ticker": "META",
+   "target_ticker": "OKLO",
+   "type": "Energy Supply Agreement",
+   "action": "reverse",
+   "note": "Oklo's order book comes from agreements with Meta to provide electricity, so Oklo supplies Meta, not the reverse."
+  },
+  {
+   "edge_id": 4153,
+   "source_ticker": "PACK",
+   "target_ticker": "WMT",
+   "type": "Protective Paper-Based Packing Materials and Automation Solutions",
+   "action": "approve",
+   "note": "Ranpak names Walmart among its customers; Ranpak supplies packaging to Walmart."
+  },
+  {
+   "edge_id": 240,
+   "source_ticker": "INTC",
+   "target_ticker": "DELL",
+   "type": "Semiconductor Sales",
+   "action": "approve",
+   "note": "Dell accounted for about 19% of Intel's total revenues in 2023: Intel sells microprocessors to Dell."
+  },
+  {
+   "edge_id": 3764,
+   "source_ticker": "ACMR",
+   "target_ticker": "INTC",
+   "type": "Supply Relationship",
+   "action": "reject",
+   "note": "The sentence only says Intel tested ACM Research's wet etch tools; no purchase or supply is stated."
+  },
+  {
+   "edge_id": 3927,
+   "source_ticker": "INTC",
+   "target_ticker": "AVT",
+   "type": "Computer Peripherals, Complete Systems, and Software",
+   "action": "approve",
+   "note": "Avnet and its supplier Intel began selling computer peripherals, systems and software together: Intel is named as Avnet's supplier."
+  },
+  {
+   "edge_id": 4164,
+   "source_ticker": "INTC",
+   "target_ticker": "AMAT",
+   "type": "Research Collaboration",
+   "action": "reject",
+   "note": "Applied Materials' EPIC Center research collaborations; Intel is not shown supplying Applied Materials."
+  },
+  {
+   "edge_id": 3742,
+   "source_ticker": "AZN",
+   "target_ticker": "MREO",
+   "type": "Supply Relationship",
+   "action": "reject",
+   "note": "An IP licence and asset purchase from AstraZeneca; not a supply relationship."
+  },
+  {
+   "edge_id": 241,
+   "source_ticker": "MRNA",
+   "target_ticker": "TMO",
+   "type": "Vaccine Manufacturing",
+   "action": "reverse",
+   "note": "Thermo Fisher's collaboration with Moderna scales up manufacturing of Moderna's vaccines: Thermo Fisher supplies Moderna."
+  },
+  {
+   "edge_id": 3944,
+   "source_ticker": "IBM",
+   "target_ticker": "HRB",
+   "type": "Artificial Intelligence Technology Provider",
+   "action": "approve",
+   "note": "H&R Block brought IBM Watson technology into its retail offices (2017): IBM supplies the technology."
+  },
+  {
+   "edge_id": 3860,
+   "source_ticker": "TMUS",
+   "target_ticker": "BBY",
+   "type": "Cellular Phones",
+   "action": "reject",
+   "note": "Best Buy sells carrier phones and plans at retail; a retail channel, not a supply link."
+  },
+  {
+   "edge_id": 3690,
+   "source_ticker": "QCOM",
+   "target_ticker": "ARLO",
+   "type": "Supply Relationship",
+   "action": "approve",
+   "note": "10-K sentence names Qualcomm among Arlo's 'key suppliers' (with Infineon, OmniVision and Realtek)."
+  },
+  {
+   "edge_id": 4020,
+   "source_ticker": "PFE",
+   "target_ticker": "BEAM",
+   "type": "Collaboration Partner",
+   "action": "reject",
+   "note": "A research collaboration announcement; no supply stated."
+  },
+  {
+   "edge_id": 3867,
+   "source_ticker": "T",
+   "target_ticker": "ITT",
+   "type": "Network Services",
+   "action": "reject",
+   "note": "'The ITT team includes its partners AT&T': a bid team, not a supply relationship."
+  },
+  {
+   "edge_id": 3868,
+   "source_ticker": "SAIC",
+   "target_ticker": "ITT",
+   "type": "System Integration Services",
+   "action": "reject",
+   "note": "'The ITT team includes its partners SAIC': a bid team, not a supply relationship."
+  },
+  {
+   "edge_id": 3903,
+   "source_ticker": "T",
+   "target_ticker": "ASTS",
+   "type": "Collaboration for Product Development",
+   "action": "reject",
+   "note": "A partnership to collaborate on testing; the excerpt does not say either company supplies the other."
+  },
+  {
+   "edge_id": 3813,
+   "source_ticker": "ACN",
+   "target_ticker": "NOW",
+   "type": "Implementation Partner",
+   "action": "reject",
+   "note": "Accenture is an implementation partner with ServiceNow-trained consultants; it does not supply ServiceNow."
+  },
+  {
+   "edge_id": 3891,
+   "source_ticker": "UL",
+   "target_ticker": "MICC",
+   "type": "Parent-Subsidiary",
+   "action": "reject",
+   "note": "A corporate spin-off (parent and subsidiary), not a supply relationship."
+  },
+  {
+   "edge_id": 4068,
+   "source_ticker": "BMY",
+   "target_ticker": "PRME",
+   "type": "Manufacturing Partner",
+   "action": "reject",
+   "note": "A development partnership on prime-editing reagents; not a supply link in this direction."
+  },
+  {
+   "edge_id": 4102,
+   "source_ticker": "UBER",
+   "target_ticker": "EVGO",
+   "type": "Ridesharing Discounts and Charging Rates",
+   "action": "reject",
+   "note": "Ride-share discount programmes on a charging network; no supply stated."
+  },
+  {
+   "edge_id": 3913,
+   "source_ticker": "SCCO",
+   "target_ticker": "HBM",
+   "type": "Competition or Market Positioning",
+   "action": "reject",
+   "note": "A copper-miners share-price headline; no relationship stated."
+  },
+  {
+   "edge_id": 4172,
+   "source_ticker": "NEM",
+   "target_ticker": "OGC",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "OceanaGold bought the Waihi mine from Newmont (2015): an acquisition, not a supply link."
+  },
+  {
+   "edge_id": 4040,
+   "source_ticker": "GSK",
+   "target_ticker": "ZYME",
+   "type": "Licensing and Collaboration Agreement",
+   "action": "reject",
+   "note": "A licensing and collaboration agreement for antibody research; not a supply relationship."
+  },
+  {
+   "edge_id": 3934,
+   "source_ticker": "NOW",
+   "target_ticker": "PATH",
+   "type": "Software-As-A-Service",
+   "action": "reject",
+   "note": "A share-price comparison article; the two software companies compete."
+  },
+  {
+   "edge_id": 3937,
+   "source_ticker": "PATH",
+   "target_ticker": "NOW",
+   "type": "Software-As-A-Service",
+   "action": "reject",
+   "note": "A share-price comparison article; the two software companies compete."
+  },
+  {
+   "edge_id": 4048,
+   "source_ticker": "NOC",
+   "target_ticker": "LUNR",
+   "type": "Design Partner",
+   "action": "reject",
+   "note": "Northrop Grumman teamed with Lunar Outpost and Intuitive Machines to design a vehicle: a bid team, not a supply link."
+  },
+  {
+   "edge_id": 3994,
+   "source_ticker": "TGT",
+   "target_ticker": "NATL",
+   "type": "ATM Services via NCR Atleos ATMs in Target Stores",
+   "action": "reject",
+   "note": "The sentence is about a bank offering services at ATMs in Target stores; it says nothing about NCR Atleos supplying Target."
+  },
+  {
+   "edge_id": 4049,
+   "source_ticker": "MQ",
+   "target_ticker": "DASH",
+   "type": "Payment Processing",
+   "action": "approve",
+   "note": "DoorDash's own quote says Marqeta's platform scaled alongside it: Marqeta supplies DoorDash's card-issuing platform."
+  },
+  {
+   "edge_id": 4074,
+   "source_ticker": "DASH",
+   "target_ticker": "GDRX",
+   "type": "Logistics Provider",
+   "action": "reject",
+   "note": "GoodRx integrates DoorDash's service; the stored direction (DoorDash supplying GoodRx) is not what the sentence says."
+  },
+  {
+   "edge_id": 3874,
+   "source_ticker": "HPE",
+   "target_ticker": "SNX",
+   "type": "Server and Storage Solutions",
+   "action": "approve",
+   "note": "TD SYNNEX extended its distribution relationship with Hewlett Packard Enterprise in 2026: HPE is a vendor supplying the distributor."
+  },
+  {
+   "edge_id": 3756,
+   "source_ticker": "INFY",
+   "target_ticker": "LBTYB",
+   "type": "Intellectual property licensing",
+   "action": "reject",
+   "note": "Liberty Global licensing intellectual property to Infosys; a licence, not a supply relationship."
+  },
+  {
+   "edge_id": 3930,
+   "source_ticker": "BIP",
+   "target_ticker": "GATX",
+   "type": "Railcar Portfolio Acquisition",
+   "action": "reject",
+   "note": "GATX and Brookfield jointly acquired a railcar portfolio: an acquisition, not a supply link."
+  },
+  {
+   "edge_id": 3901,
+   "source_ticker": "NOK",
+   "target_ticker": "ASTS",
+   "type": "Telecommunications Services",
+   "action": "approve",
+   "note": "Nokia won a five-year 4G and 5G deal from AST SpaceMobile: Nokia supplies the network technology."
+  },
+  {
+   "edge_id": 3776,
+   "source_ticker": "WDAY",
+   "target_ticker": "NSP",
+   "type": "Enterprise Software/Infrastructure",
+   "action": "reject",
+   "note": "A software partnership; the three reviewing models all rejected it and the sentence does not say Workday supplies Insperity."
+  },
+  {
+   "edge_id": 3738,
+   "source_ticker": "SLNG",
+   "target_ticker": "CCL",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Carnival Corporation, Aggreko and SpaceX each accounted for more than 10% of Stabilis' 2025 revenues."
+  },
+  {
+   "edge_id": 4084,
+   "source_ticker": "ILMN",
+   "target_ticker": "SOPH",
+   "type": "Next-generation DNA sequencing platform",
+   "action": "reject",
+   "note": "A co-marketing agreement; not a supply relationship."
+  },
+  {
+   "edge_id": 3729,
+   "source_ticker": "KLTR",
+   "target_ticker": "VOD",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Vodafone accounted for about 10.1% of Kaltura's 2025 revenue."
+  },
+  {
+   "edge_id": 4090,
+   "source_ticker": "WMT",
+   "target_ticker": "HNST",
+   "type": "Retail Distribution",
+   "action": "reject",
+   "note": "A retail partnership (Honest's products sold at Walmart); channel partnerships are not published as supply links, and the stored direction is backwards."
+  },
+  {
+   "edge_id": 4091,
+   "source_ticker": "ULTA",
+   "target_ticker": "HNST",
+   "type": "Retail Distribution",
+   "action": "reject",
+   "note": "A retail partnership (Honest's products sold at Ulta Beauty); channel partnerships are not published as supply links, and the stored direction is backwards."
+  },
+  {
+   "edge_id": 126,
+   "source_ticker": "AVA",
+   "target_ticker": "TCOM",
+   "type": "Supply Relationship",
+   "action": "reject",
+   "note": "Wrong company: the sentence is about Avista, a valuation adviser to Trip.com, not Avista Corp, the utility."
+  },
+  {
+   "edge_id": 3964,
+   "source_ticker": "CHRW",
+   "target_ticker": "RXO",
+   "type": "Asset-light transportation solutions provider",
+   "action": "reject",
+   "note": "A headline about C.H. Robinson acquiring RXO: an acquisition, not a supply link."
+  },
+  {
+   "edge_id": 3976,
+   "source_ticker": "HAS",
+   "target_ticker": "MAT",
+   "type": "Toy Manufacturing Partner",
+   "action": "reject",
+   "note": "A share-price comparison; Hasbro and Mattel compete."
+  },
+  {
+   "edge_id": 3790,
+   "source_ticker": "NWSA",
+   "target_ticker": "PUBM",
+   "type": "Advertising Demand Partner",
+   "action": "reverse",
+   "note": "PubMatic's 2020 clients included News Corp: PubMatic supplies News Corp, not the other way round."
+  },
+  {
+   "edge_id": 3972,
+   "source_ticker": "GSAT",
+   "target_ticker": "MDA",
+   "type": "Satellite Manufacturing",
+   "action": "reverse",
+   "note": "MDA Space is prime contractor for Globalstar's replenishment satellites: MDA supplies Globalstar, not the other way round."
+  },
+  {
+   "edge_id": 3725,
+   "source_ticker": "XMAX",
+   "target_ticker": "NVMI",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "'Diamond Bar's revenues' is a subsidiary's share of XMAX's own sales; Nova Ltd. is not named as a customer."
+  },
+  {
+   "edge_id": 3916,
+   "source_ticker": "LEVI",
+   "target_ticker": "GAP",
+   "type": "Manufacturing Partner",
+   "action": "reject",
+   "note": "Describes the Gap's 1969 founding arrangement to stock only Levi's; not a current supply relationship."
+  },
+  {
+   "edge_id": 4037,
+   "source_ticker": "APTV",
+   "target_ticker": "VC",
+   "type": "Automotive Technology",
+   "action": "reject",
+   "note": "A proxy-statement peer-group list that includes Visteon; no supply relationship."
+  },
+  {
+   "edge_id": 4034,
+   "source_ticker": "LCII",
+   "target_ticker": "VC",
+   "type": "Automotive Technology",
+   "action": "reject",
+   "note": "A proxy-statement peer-group list that includes Visteon; no supply relationship."
+  },
+  {
+   "edge_id": 4032,
+   "source_ticker": "ADNT",
+   "target_ticker": "VC",
+   "type": "Automotive Technology",
+   "action": "reject",
+   "note": "A proxy-statement peer-group list that includes Visteon; no supply relationship."
+  },
+  {
+   "edge_id": 4033,
+   "source_ticker": "CPS",
+   "target_ticker": "VC",
+   "type": "Automotive Technology",
+   "action": "reject",
+   "note": "A proxy-statement peer-group list that includes Visteon; no supply relationship."
+  },
+  {
+   "edge_id": 3917,
+   "source_ticker": "BZUN",
+   "target_ticker": "GAP",
+   "type": "Contract Manufacturing Partner",
+   "action": "reject",
+   "note": "A transfer of Gap's Taiwan operations to Baozun; a business transfer, not a supply relationship."
+  },
+  {
+   "edge_id": 3788,
+   "source_ticker": "TTD",
+   "target_ticker": "PUBM",
+   "type": "Identity Management Partner",
+   "action": "reject",
+   "note": "PubMatic integrates identity partners' IDs; no supply of goods or services stated."
+  },
+  {
+   "edge_id": 4132,
+   "source_ticker": "DATABRICKS",
+   "target_ticker": "EXLS",
+   "type": "Data Analytics Platform",
+   "action": "reject",
+   "note": "A joint analytics solution announcement; no supply relationship stated."
+  },
+  {
+   "edge_id": 4103,
+   "source_ticker": "LYFT",
+   "target_ticker": "EVGO",
+   "type": "Ridesharing Discounts and Charging Rates",
+   "action": "reject",
+   "note": "Ride-share discount programmes on a charging network; no supply stated."
+  },
+  {
+   "edge_id": 4149,
+   "source_ticker": "EGHT",
+   "target_ticker": "RNG",
+   "type": "Business Phone System Comparison",
+   "action": "reject",
+   "note": "A pricing-comparison article about phone providers; they compete."
+  },
+  {
+   "edge_id": 4060,
+   "source_ticker": "WLTH",
+   "target_ticker": "PATH",
+   "type": "Operational",
+   "action": "reject",
+   "note": "Wealthfront launched a planning tool for a product called Path; unrelated to the company with this ticker."
+  },
+  {
+   "edge_id": 4105,
+   "source_ticker": "GRFS",
+   "target_ticker": "CERS",
+   "type": "Commercialization Agreement",
+   "action": "reject",
+   "note": "A commercialisation (marketing) agreement; channel partnerships are not published as supply links."
+  },
+  {
+   "edge_id": 4081,
+   "source_ticker": "APLD",
+   "target_ticker": "BW",
+   "type": "Supply Relationship",
+   "action": "reject",
+   "note": "A letter agreement about issuing shares and warrants; an investment, not a supply link."
+  },
+  {
+   "edge_id": 3982,
+   "source_ticker": "ATRO",
+   "target_ticker": "BETA",
+   "type": "CorePower systems supply",
+   "action": "approve",
+   "note": "Astronics signed a production agreement to supply CorePower systems to BETA Technologies."
+  },
+  {
+   "edge_id": 4015,
+   "source_ticker": "BETA",
+   "target_ticker": "ATRO",
+   "type": "Critical Components",
+   "action": "reject",
+   "note": "Same sentence as edge 3982 stored backwards; Astronics supplies BETA, so this reversed copy is wrong."
+  },
+  {
+   "edge_id": 4008,
+   "source_ticker": "MDU",
+   "target_ticker": "KNF",
+   "type": "Parent Company",
+   "action": "reject",
+   "note": "A parent and spin-off relationship, not a supply link."
+  },
+  {
+   "edge_id": 4005,
+   "source_ticker": "FRSH",
+   "target_ticker": "MNDY",
+   "type": "Customer Relationship Management (CRM) Software",
+   "action": "reject",
+   "note": "A market-report headline listing competing CRM vendors."
+  },
+  {
+   "edge_id": 3677,
+   "source_ticker": "VERX",
+   "target_ticker": "ZLAB",
+   "type": "Supply Relationship",
+   "action": "reject",
+   "note": "Wrong company: the licence is from Vertex Pharmaceuticals, not Vertex, Inc.; it is also a licence, not supply."
+  },
+  {
+   "edge_id": 4007,
+   "source_ticker": "VERX",
+   "target_ticker": "ASUR",
+   "type": "Partnership for Payroll Tax Compliance Services",
+   "action": "reject",
+   "note": "A partnership on payroll tax compliance; the earnings article does not say who supplies whom."
+  },
+  {
+   "edge_id": 3685,
+   "source_ticker": "CRBU",
+   "target_ticker": "NTLA",
+   "type": "Supply Relationship",
+   "action": "reject",
+   "note": "Intellia in-licensed patents from Caribou; a licence, not a supply relationship."
+  },
+  {
+   "edge_id": 3715,
+   "source_ticker": "MBUU",
+   "target_ticker": "HZO",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "A forward-looking remark about one acquired product line's customer, not Malibu's own revenue concentration."
+  },
+  {
+   "edge_id": 3747,
+   "source_ticker": "PAVM",
+   "target_ticker": "LCID",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "'3% commissions' on Lucid's share sales; not a customer of PAVmed."
+  },
+  {
+   "edge_id": 3730,
+   "source_ticker": "OPENAI",
+   "target_ticker": "EXFY",
+   "type": "Supply Relationship",
+   "action": "approve",
+   "note": "10-K sentence: Expensify uses AI technologies licensed from third parties such as OpenAI and depends on access to them."
+  },
+  {
+   "edge_id": 3806,
+   "source_ticker": "AAPL",
+   "target_ticker": "AVGO",
+   "type": "Manufacturing Partners",
+   "action": "reverse",
+   "note": "Apple uses Broadcom network cards: Broadcom supplies Apple, not the other way round."
+  },
+  {
+   "edge_id": 4012,
+   "source_ticker": "GOOG",
+   "target_ticker": "FRVO",
+   "type": "Power Purchase Agreement",
+   "action": "reverse",
+   "note": "Fervo signed a power purchase agreement to supply baseload electricity for Google's Nevada data centers: Fervo supplies Google."
+  },
+  {
+   "edge_id": 3850,
+   "source_ticker": "NVDA",
+   "target_ticker": "CRWV",
+   "type": "Advanced Silicon Fabrication",
+   "action": "approve",
+   "note": "CoreWeave received shipments of Nvidia's Blackwell hardware: Nvidia supplies CoreWeave, which is the stored direction."
+  },
+  {
+   "edge_id": 4161,
+   "source_ticker": "TSM",
+   "target_ticker": "NXP",
+   "type": "Wafer Foundry Services",
+   "action": "approve",
+   "note": "NXP outsources some production to TSMC: TSMC supplies NXP, which is the stored direction."
+  },
+  {
+   "edge_id": 4046,
+   "source_ticker": "ERIC",
+   "target_ticker": "IDT",
+   "type": "Cloud-based Storage and Computing Platform",
+   "action": "reject",
+   "note": "IDT sold Fabrix Systems to Ericsson: an acquisition, not a supply relationship."
+  },
+  {
+   "edge_id": 3897,
+   "source_ticker": "BECHTEL",
+   "target_ticker": "BWXT",
+   "type": "Manufacturing Partner",
+   "action": "reject",
+   "note": "A terminated alliance (Generation mPower, ended 2017); not a supply relationship."
+  },
+  {
+   "edge_id": 3748,
+   "source_ticker": "FLOC",
+   "target_ticker": "AROC",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "An asset sale (Archrock sold compressors and contracts to Flowco), not an ongoing supply link."
+  },
+  {
+   "edge_id": 4181,
+   "source_ticker": "TVE",
+   "target_ticker": "OKLO",
+   "type": "Fuel Recycling Service Agreement",
+   "action": "reject",
+   "note": "Oklo says it is 'exploring opportunities' with TVA; nothing is stated as agreed."
+  },
+  {
+   "edge_id": 3771,
+   "source_ticker": "HLIT",
+   "target_ticker": "AMBA",
+   "type": "High-end Broadcasting Encoders",
+   "action": "reverse",
+   "note": "Ambarella chips are used in Harmonic's broadcast encoders: Ambarella supplies Harmonic, not the other way round."
+  },
+  {
+   "edge_id": 3781,
+   "source_ticker": "WHG",
+   "target_ticker": "QNST",
+   "type": "For-profit education services",
+   "action": "reject",
+   "note": "Wrong company: Westwood is a for-profit college client of QuinStreet, not Westwood Holdings Group (WHG)."
+  },
+  {
+   "edge_id": 3918,
+   "source_ticker": "GTLB",
+   "target_ticker": "MSFT",
+   "type": "Cloud Services",
+   "action": "reject",
+   "note": "GitLab moved away from Azure to Google Cloud in 2018; a past relationship that has ended."
+  },
+  {
+   "edge_id": 3893,
+   "source_ticker": "MCD",
+   "target_ticker": "GRAB",
+   "type": "Integrated Services",
+   "action": "reject",
+   "note": "A delivery and rewards integration partnership in Singapore; no supply stated."
+  },
+  {
+   "edge_id": 248,
+   "source_ticker": "GOOG",
+   "target_ticker": "MRVL",
+   "type": "System-on-Chip (SoC)",
+   "action": "reject",
+   "note": "Same sentence as the approved link MRVL -> GOOG (edge 1016); this is the backwards copy."
+  },
+  {
+   "edge_id": 3740,
+   "source_ticker": "FDX",
+   "target_ticker": "AIRT",
+   "type": "Supply Relationship",
+   "action": "reject",
+   "note": "Air T's dependence on FedEx is already published the right way round (AIRT -> FDX, edge 3739); this is the backwards copy."
+  },
+  {
+   "edge_id": 3706,
+   "source_ticker": "WLK",
+   "target_ticker": "WLKP",
+   "type": "Supply Relationship",
+   "action": "approve",
+   "note": "10-K sentence: OpCo depends on Westlake for numerous services and its labor force. Both directions are true: it also sells ethylene to Westlake (edge 3107)."
+  },
+  {
+   "edge_id": 3753,
+   "source_ticker": "ORKT",
+   "target_ticker": "INGM",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "The 40% and 37% are shares of Orangekloud's purchases, so Ingram Micro is its supplier (already published as INGM -> ORKT, edge 3376); this is the backwards copy."
+  },
+  {
+   "edge_id": 3861,
+   "source_ticker": "AAPL",
+   "target_ticker": "U",
+   "type": "Manufacturing Partner",
+   "action": "reject",
+   "note": "Unity's engine supporting the iPhone; no supply relationship."
+  },
+  {
+   "edge_id": 3932,
+   "source_ticker": "AAPL",
+   "target_ticker": "MP",
+   "type": "Long-term Supply Agreement for Permanent Magnets",
+   "action": "reverse",
+   "note": "MP Materials has long-term supply agreements with GM and Apple: MP supplies Apple, not the other way round."
+  },
+  {
+   "edge_id": 3888,
+   "source_ticker": "NVDA",
+   "target_ticker": "BSY",
+   "type": "Advanced Silicon Fabrication",
+   "action": "reject",
+   "note": "A software partnership to bring digital twins to NVIDIA Omniverse; no supply stated."
+  },
+  {
+   "edge_id": 3906,
+   "source_ticker": "NVDA",
+   "target_ticker": "AMKR",
+   "type": "Packaging Services",
+   "action": "reject",
+   "note": "An event invitation; no supply relationship."
+  },
+  {
+   "edge_id": 4170,
+   "source_ticker": "NVDA",
+   "target_ticker": "BABA",
+   "type": "Advanced Silicon Fabrication",
+   "action": "reject",
+   "note": "Chinese firms shifting spending away from Nvidia; Alibaba is a customer story, not a supply sentence about this link."
+  },
+  {
+   "edge_id": 162,
+   "source_ticker": "MSFT",
+   "target_ticker": "CX",
+   "type": "Supply Relationship",
+   "action": "approve",
+   "note": "20-F sentence: Cemex's systems and technology include those provided by third-party service providers such as IBM, Microsoft and HCL."
+  },
+  {
+   "edge_id": 161,
+   "source_ticker": "IBM",
+   "target_ticker": "CX",
+   "type": "Supply Relationship",
+   "action": "approve",
+   "note": "20-F sentence: Cemex's systems and technology include those provided by third-party service providers such as IBM, Microsoft and HCL."
+  },
+  {
+   "edge_id": 3768,
+   "source_ticker": "MSFT",
+   "target_ticker": "EEFT",
+   "type": "Monthly Recurring Billing Service",
+   "action": "reverse",
+   "note": "Euronet's epay agreed with Microsoft to manage its monthly recurring billing: Euronet supplies the billing service."
+  },
+  {
+   "edge_id": 4125,
+   "source_ticker": "PERI",
+   "target_ticker": "MSFT",
+   "type": "Search Partnership",
+   "action": "reverse",
+   "note": "Perion extended its agreement with Microsoft's Bing search service, which powers search in Perion's products: Microsoft supplies Perion."
+  },
+  {
+   "edge_id": 3760,
+   "source_ticker": "ALRM",
+   "target_ticker": "AMZN",
+   "type": "Integration partner",
+   "action": "reject",
+   "note": "An integration with Amazon's Echo; no supply stated."
+  },
+  {
+   "edge_id": 4152,
+   "source_ticker": "PACK",
+   "target_ticker": "AMZN",
+   "type": "Protective Paper-Based Packing Materials and Automation Solutions",
+   "action": "approve",
+   "note": "Ranpak names Amazon among its customers; Ranpak supplies packaging to Amazon."
+  },
+  {
+   "edge_id": 4160,
+   "source_ticker": "TSM",
+   "target_ticker": "MRVL",
+   "type": "Wafer Foundry Services",
+   "action": "approve",
+   "note": "Marvell is named among the fabless companies that are customers of TSMC."
+  },
+  {
+   "edge_id": 3862,
+   "source_ticker": "META",
+   "target_ticker": "U",
+   "type": "Critical Enterprise Software/Infrastructure",
+   "action": "reject",
+   "note": "Facebook integrated a Unity-based SDK; an integration, not a supply link."
+  },
+  {
+   "edge_id": 4147,
+   "source_ticker": "LLY",
+   "target_ticker": "DTIL",
+   "type": "Partnership for Gene Editing Research",
+   "action": "reject",
+   "note": "A research partnership on gene editing; no supply stated."
+  },
+  {
+   "edge_id": 4155,
+   "source_ticker": "FVRR",
+   "target_ticker": "JPM",
+   "type": "Financial Services",
+   "action": "reject",
+   "note": "A research-note mention of JPMorgan; no supply relationship."
+  },
+  {
+   "edge_id": 4165,
+   "source_ticker": "MU",
+   "target_ticker": "AMAT",
+   "type": "Research Collaboration",
+   "action": "reject",
+   "note": "Applied Materials' research collaborations with Intel, TSMC and Micron; no supply stated."
+  },
+  {
+   "edge_id": 238,
+   "source_ticker": "HALO",
+   "target_ticker": "ABBV",
+   "type": "Licensing Partner",
+   "action": "reject",
+   "note": "A collaboration and licensing agreement; not a supply relationship."
+  },
+  {
+   "edge_id": 3873,
+   "source_ticker": "CSCO",
+   "target_ticker": "SNX",
+   "type": "Networking and Security Solutions",
+   "action": "approve",
+   "note": "TD SYNNEX extended its distribution relationship with Cisco in 2026: Cisco is a vendor supplying the distributor."
+  },
+  {
+   "edge_id": 3969,
+   "source_ticker": "CSCO",
+   "target_ticker": "ITRI",
+   "type": "Software/Infrastructure Provider",
+   "action": "reject",
+   "note": "An alliance to deliver IP networking to smart grids; no supply stated."
+  },
+  {
+   "edge_id": 239,
+   "source_ticker": "NATO",
+   "target_ticker": "PLTR",
+   "type": "Software Development",
+   "action": "reject",
+   "note": "Wrong entity: the 'NATO' ticker is an ETF, not the alliance that acquired Palantir's system."
+  },
+  {
+   "edge_id": 3880,
+   "source_ticker": "KO",
+   "target_ticker": "COKE",
+   "type": "Raw Materials",
+   "action": "approve",
+   "note": "Coca-Cola Consolidated's 10-K: it distributes and sells The Coca-Cola Company's beverages under comprehensive beverage agreements; KO supplies the concentrates."
+  },
+  {
+   "edge_id": 3881,
+   "source_ticker": "KO",
+   "target_ticker": "COKE",
+   "type": "Manufacturing",
+   "action": "reject",
+   "note": "Duplicate of the Coca-Cola Company -> Coca-Cola Consolidated link (edge 3880) under a different label."
+  },
+  {
+   "edge_id": 3882,
+   "source_ticker": "KO",
+   "target_ticker": "COKE",
+   "type": "Logistics",
+   "action": "reject",
+   "note": "Duplicate of the Coca-Cola Company -> Coca-Cola Consolidated link (edge 3880) under a different label."
+  },
+  {
+   "edge_id": 3883,
+   "source_ticker": "KO",
+   "target_ticker": "COKE",
+   "type": "Manufacturing Agreement",
+   "action": "reject",
+   "note": "Duplicate of the Coca-Cola Company -> Coca-Cola Consolidated link (edge 3880) under a different label."
+  },
+  {
+   "edge_id": 3884,
+   "source_ticker": "KO",
+   "target_ticker": "COKE",
+   "type": "Distribution Agreement",
+   "action": "reject",
+   "note": "Duplicate of the Coca-Cola Company -> Coca-Cola Consolidated link (edge 3880) under a different label."
+  },
+  {
+   "edge_id": 3803,
+   "source_ticker": "INTC",
+   "target_ticker": "ARQQ",
+   "type": "Quantum Safe Encryption Software Integration",
+   "action": "reverse",
+   "note": "Arqit signed an ISV contract and its encryption software is integrated onto Xeon devices for sale by Intel: Arqit supplies Intel."
+  },
+  {
+   "edge_id": 3985,
+   "source_ticker": "INTC",
+   "target_ticker": "MBLY",
+   "type": "Manufacturing/Supply",
+   "action": "reject",
+   "note": "Intel's acquisition of Moovit; an acquisition, not a supply link."
+  },
+  {
+   "edge_id": 3799,
+   "source_ticker": "NVS",
+   "target_ticker": "TLRY",
+   "type": "Supply Agreement",
+   "action": "reject",
+   "note": "Sandoz distributing Tilray's products; a distribution partnership, not published as a supply link."
+  },
+  {
+   "edge_id": 139,
+   "source_ticker": "DINO",
+   "target_ticker": "SHEL",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Shell, with certain of its affiliates, was a customer at 10% or more of HF Sinclair's revenues (about 11%)."
+  },
+  {
+   "edge_id": 213,
+   "source_ticker": "PBF",
+   "target_ticker": "SHEL",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Shell plc was the only customer at 10% or more of PBF's revenues (about 13%)."
+  },
+  {
+   "edge_id": 230,
+   "source_ticker": "RIG",
+   "target_ticker": "SHEL",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Shell represented 27% of Transocean's consolidated operating revenues in 2024."
+  },
+  {
+   "edge_id": 3684,
+   "source_ticker": "GEL",
+   "target_ticker": "SHEL",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Shell was Genesis Energy's largest customer at about 11% of 2024 revenues."
+  },
+  {
+   "edge_id": 3711,
+   "source_ticker": "WTI",
+   "target_ticker": "SHEL",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: Shell Trading (US) Company, a Shell plc affiliate, was 17% of W&T Offshore's 2025 revenues."
+  },
+  {
+   "edge_id": 3919,
+   "source_ticker": "SHEL",
+   "target_ticker": "PBF",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "PBF's 2019 purchase of Shell's Martinez refinery: an asset acquisition, not a supply link."
+  },
+  {
+   "edge_id": 4070,
+   "source_ticker": "TMO",
+   "target_ticker": "CTKB",
+   "type": "Reagents and Supplies",
+   "action": "reject",
+   "note": "A product-page menu; no supply relationship stated."
+  },
+  {
+   "edge_id": 3931,
+   "source_ticker": "FORM",
+   "target_ticker": "AMAT",
+   "type": "AI Infrastructure Demand",
+   "action": "reject",
+   "note": "A comparison of two competitors; no supply stated."
+  },
+  {
+   "edge_id": 3830,
+   "source_ticker": "HMC",
+   "target_ticker": "TM",
+   "type": "Manufacturing Partnerships",
+   "action": "reject",
+   "note": "A history sentence about Honda entering car manufacturing; no relationship."
+  },
+  {
+   "edge_id": 3986,
+   "source_ticker": "TM",
+   "target_ticker": "MBLY",
+   "type": "ADAS development and supply partnership",
+   "action": "reverse",
+   "note": "Toyota selected Mobileye to develop and supply ADAS: Mobileye supplies Toyota, not the other way round."
+  },
+  {
+   "edge_id": 4062,
+   "source_ticker": "TM",
+   "target_ticker": "PONY",
+   "type": "Partnership for Robotaxi Production",
+   "action": "reject",
+   "note": "A joint venture to mass-produce robotaxis; not a supply relationship."
+  },
+  {
+   "edge_id": 4098,
+   "source_ticker": "TM",
+   "target_ticker": "EVGO",
+   "type": "Automaker Discounts and Charging Rates",
+   "action": "reject",
+   "note": "Charging-network discount agreements with automakers; no supply stated."
+  },
+  {
+   "edge_id": 4154,
+   "source_ticker": "FVRR",
+   "target_ticker": "GS",
+   "type": "Financial Services",
+   "action": "reject",
+   "note": "A research-note mention of Goldman Sachs; no supply relationship."
+  },
+  {
+   "edge_id": 3766,
+   "source_ticker": "AD",
+   "target_ticker": "VZ",
+   "type": "Colocation Services",
+   "action": "approve",
+   "note": "Array's largest tenants include Verizon: Array supplies tower space to Verizon."
+  },
+  {
+   "edge_id": 3765,
+   "source_ticker": "AD",
+   "target_ticker": "T",
+   "type": "Colocation Services",
+   "action": "approve",
+   "note": "Array's largest tenants include AT&T: Array supplies tower space to AT&T."
+  },
+  {
+   "edge_id": 3789,
+   "source_ticker": "VZ",
+   "target_ticker": "PUBM",
+   "type": "Advertising Demand Partner",
+   "action": "reverse",
+   "note": "PubMatic's 2020 clients included Verizon: PubMatic supplies Verizon, not the other way round."
+  },
+  {
+   "edge_id": 3808,
+   "source_ticker": "SHOP",
+   "target_ticker": "APP",
+   "type": "Integration/partnership",
+   "action": "reject",
+   "note": "Page navigation text; no supply relationship."
+  },
+  {
+   "edge_id": 3838,
+   "source_ticker": "SHOP",
+   "target_ticker": "NBIS",
+   "type": "Managed Inference and AI Orchestration Services for Production AI Workloads",
+   "action": "reverse",
+   "note": "Nebius's article 'Inside Shopify's AI Foundation Model Training on Nebius': Nebius supplies the compute, not the other way round."
+  },
+  {
+   "edge_id": 3924,
+   "source_ticker": "SHOP",
+   "target_ticker": "KVYO",
+   "type": "Email Solution Partner",
+   "action": "reject",
+   "note": "Shopify naming Klaviyo a recommended partner; a partner programme, not a supply link."
+  },
+  {
+   "edge_id": 3718,
+   "source_ticker": "MEC",
+   "target_ticker": "DE",
+   "type": "Revenue Concentration",
+   "action": "approve",
+   "note": "10-K sentence: John Deere accounted for 10.0% of Mayville Engineering's 2025 net sales."
+  },
+  {
+   "edge_id": 3824,
+   "source_ticker": "BLK",
+   "target_ticker": "OXY",
+   "type": "Financial Support",
+   "action": "reject",
+   "note": "A joint venture to build STRATOS; not a supply relationship."
+  },
+  {
+   "edge_id": 4171,
+   "source_ticker": "PFE",
+   "target_ticker": "COGT",
+   "type": "Employee Hire",
+   "action": "reject",
+   "note": "A hire's CV; no relationship between the companies."
+  },
+  {
+   "edge_id": 3826,
+   "source_ticker": "COP",
+   "target_ticker": "CVE",
+   "type": "Seller",
+   "action": "reject",
+   "note": "Cenovus took over ConocoPhillips' assets (2017): an asset sale, not a supply link."
+  },
+  {
+   "edge_id": 3770,
+   "source_ticker": "FLY",
+   "target_ticker": "LMT",
+   "type": "Supply Relationship",
+   "action": "approve",
+   "note": "Firefly's upcoming Alpha launches include missions for Lockheed Martin: Firefly supplies launch services."
+  },
+  {
+   "edge_id": 3833,
+   "source_ticker": "LMT",
+   "target_ticker": "MLM",
+   "type": "Supply Relationship",
+   "action": "reject",
+   "note": "Martin Marietta was formed in 1993 from Lockheed Martin's materials group: a corporate history, not supply."
+  },
+  {
+   "edge_id": 3775,
+   "source_ticker": "BA",
+   "target_ticker": "AIN",
+   "type": "Advanced Silicon Fabrication",
+   "action": "reject",
+   "note": "A sentence about aircraft production rates; no supply link between these companies."
+  },
+  {
+   "edge_id": 4025,
+   "source_ticker": "SNY",
+   "target_ticker": "STOK",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "A share-price headline about Sanofi's acquisition of Insmed; no relationship stated."
+  },
+  {
+   "edge_id": 3780,
+   "source_ticker": "BP",
+   "target_ticker": "KOS",
+   "type": "Exploration Partnership",
+   "action": "reject",
+   "note": "A 2016 exploration partnership where BP became operator of Kosmos's blocks; not a supply link."
+  },
+  {
+   "edge_id": 3911,
+   "source_ticker": "BP",
+   "target_ticker": "QNT",
+   "type": "Quantum computing technology",
+   "action": "reject",
+   "note": "A joint research project; no supply stated."
+  },
+  {
+   "edge_id": 136,
+   "source_ticker": "UPS",
+   "target_ticker": "BR",
+   "type": "Supply Relationship",
+   "action": "approve",
+   "note": "10-K sentence: Broadridge relies on third-party carriers such as UPS for delivery of its clients' communications."
+  },
+  {
+   "edge_id": 3904,
+   "source_ticker": "VLO",
+   "target_ticker": "DAR",
+   "type": "Renewable Fuel Producers",
+   "action": "reject",
+   "note": "Darling and Valero are partners in the Diamond Green Diesel joint venture; not a supply link."
+  },
+  {
+   "edge_id": 3797,
+   "source_ticker": "RMNI",
+   "target_ticker": "NOW",
+   "type": "Software support services",
+   "action": "reject",
+   "note": "A development partnership; no supply stated."
+  },
+  {
+   "edge_id": 3831,
+   "source_ticker": "CMCSA",
+   "target_ticker": "OPTU",
+   "type": "Hotspots",
+   "action": "reject",
+   "note": "Wi-Fi hotspot access shared between cable providers; no supply stated."
+  },
+  {
+   "edge_id": 3842,
+   "source_ticker": "MDLZ",
+   "target_ticker": "KHC",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "Mondelez sold its European sauce business to Kraft Heinz: a divestiture, not a supply link."
+  },
+  {
+   "edge_id": 3769,
+   "source_ticker": "NOC",
+   "target_ticker": "FLY",
+   "type": "Manufacturing Partner",
+   "action": "reject",
+   "note": "A collaboration to build a rocket stage; no supply stated."
+  },
+  {
+   "edge_id": 4002,
+   "source_ticker": "HLT",
+   "target_ticker": "HGV",
+   "type": "Timeshare Brands and Portfolio",
+   "action": "reject",
+   "note": "A brand licence for timeshare brands; not a supply relationship."
+  },
+  {
+   "edge_id": 3816,
+   "source_ticker": "AWR",
+   "target_ticker": "CDNS",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "Cadence offers its own AWR design software; unrelated to AWR the water utility."
+  },
+  {
+   "edge_id": 3905,
+   "source_ticker": "CI",
+   "target_ticker": "OSCR",
+   "type": "Partnership for small group insurance",
+   "action": "reject",
+   "note": "Oscar chose not to renew the Cigna small-group arrangement after 2024: an ended relationship."
+  },
+  {
+   "edge_id": 3957,
+   "source_ticker": "SLB",
+   "target_ticker": "ORA",
+   "type": "Integrated Geothermal Project Solutions",
+   "action": "reject",
+   "note": "A partnership to deliver geothermal solutions; no supply stated."
+  },
+  {
+   "edge_id": 4096,
+   "source_ticker": "GM",
+   "target_ticker": "EVGO",
+   "type": "Automaker Discounts and Charging Rates",
+   "action": "reject",
+   "note": "Charging-network discount agreements with automakers; no supply stated."
+  },
+  {
+   "edge_id": 4097,
+   "source_ticker": "HMC",
+   "target_ticker": "EVGO",
+   "type": "Automaker Discounts and Charging Rates",
+   "action": "reject",
+   "note": "Charging-network discount agreements with automakers; no supply stated."
+  },
+  {
+   "edge_id": 4109,
+   "source_ticker": "JEF",
+   "target_ticker": "DEO",
+   "type": "Investment Banker",
+   "action": "reject",
+   "note": "An analyst's opinion; no supply relationship."
+  },
+  {
+   "edge_id": 3732,
+   "source_ticker": "DSGX",
+   "target_ticker": "DAL",
+   "type": "Logistics Software",
+   "action": "approve",
+   "note": "Descartes supplies logistics software and services to businesses including Delta Air Lines (named as a customer)."
+  },
+  {
+   "edge_id": 3958,
+   "source_ticker": "DVN",
+   "target_ticker": "CRGY",
+   "type": "Royalty Provider",
+   "action": "reject",
+   "note": "A takeover story about Devon and Crescent; no supply relationship."
+  },
+  {
+   "edge_id": 3933,
+   "source_ticker": "CVLT",
+   "target_ticker": "ZS",
+   "type": "Data Recovery Tooling",
+   "action": "reject",
+   "note": "A security collaboration; no supply stated."
+  },
+  {
+   "edge_id": 3834,
+   "source_ticker": "TME",
+   "target_ticker": "RBLX",
+   "type": "Cloud Computing Service",
+   "action": "reject",
+   "note": "Roblox's China launch with Tencent; no supply stated for this company pair."
+  },
+  {
+   "edge_id": 3829,
+   "source_ticker": "JAN",
+   "target_ticker": "WDAY",
+   "type": "Funding Provider",
+   "action": "reject",
+   "note": "Funding round investors; no supply relationship."
+  },
+  {
+   "edge_id": 4110,
+   "source_ticker": "ODFL",
+   "target_ticker": "CUBI",
+   "type": "Transportation Services",
+   "action": "reject",
+   "note": "A product launch announcement; the other company is not named as a customer."
+  },
+  {
+   "edge_id": 4139,
+   "source_ticker": "ROIV",
+   "target_ticker": "IMVT",
+   "type": "Parent Company",
+   "action": "reject",
+   "note": "A parent and subsidiary, not a supply link."
+  },
+  {
+   "edge_id": 3680,
+   "source_ticker": "MAN",
+   "target_ticker": "NTRS",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "A revenue-change sentence about ManpowerGroup's own regions; the 8.9% is not a customer share and Northern Trust is not named."
+  },
+  {
+   "edge_id": 3787,
+   "source_ticker": "CTSH",
+   "target_ticker": "EVLV",
+   "type": "AI Intellectual Property",
+   "action": "reject",
+   "note": "Sale of AI assets after a company dissolved; not a supply link."
+  },
+  {
+   "edge_id": 3844,
+   "source_ticker": "TX",
+   "target_ticker": "TS",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "Tenaris is controlled by Techint; ownership, not supply."
+  },
+  {
+   "edge_id": 3849,
+   "source_ticker": "FIS",
+   "target_ticker": "CPNG",
+   "type": "Investment Capital",
+   "action": "reject",
+   "note": "Fund investors in Coupang; no supply relationship."
+  },
+  {
+   "edge_id": 3750,
+   "source_ticker": "PPL",
+   "target_ticker": "NWE",
+   "type": "Generation Assets",
+   "action": "reject",
+   "note": "NorthWestern's 2014 purchase of PPL's dams: an asset acquisition, not a supply link."
+  },
+  {
+   "edge_id": 3852,
+   "source_ticker": "LOGI",
+   "target_ticker": "ZM",
+   "type": "Advanced Silicon Fabrication",
+   "action": "reject",
+   "note": "A 'Works with Zoom' partner programme; no supply stated."
+  },
+  {
+   "edge_id": 3854,
+   "source_ticker": "DD",
+   "target_ticker": "INCY",
+   "type": "Research Partner",
+   "action": "reject",
+   "note": "Scientists recruited from DuPont to Incyte; a hiring story."
+  },
+  {
+   "edge_id": 4126,
+   "source_ticker": "TSN",
+   "target_ticker": "SAIA",
+   "type": "LTL Carrier Services",
+   "action": "reverse",
+   "note": "Saia was named Tyson's LTL carrier of the year: Saia supplies freight service to Tyson, not the other way round."
+  },
+  {
+   "edge_id": 3865,
+   "source_ticker": "DOW",
+   "target_ticker": "DD",
+   "type": "Manufacturing Partner",
+   "action": "reject",
+   "note": "The 2017 merger of Dow and DuPont; not a supply link."
+  },
+  {
+   "edge_id": 3947,
+   "source_ticker": "DD",
+   "target_ticker": "CTVA",
+   "type": "Seed Production",
+   "action": "reject",
+   "note": "Corteva was spun out of DowDuPont; parent and subsidiary, not supply."
+  },
+  {
+   "edge_id": 3948,
+   "source_ticker": "DD",
+   "target_ticker": "CTVA",
+   "type": "Crop Protection Production",
+   "action": "reject",
+   "note": "Corteva was spun out of DowDuPont; parent and subsidiary, not supply."
+  },
+  {
+   "edge_id": 3755,
+   "source_ticker": "BIDU",
+   "target_ticker": "JOYY",
+   "type": "Acquired Platform",
+   "action": "reject",
+   "note": "Baidu's acquisition of Joyy's live-streaming platform; an acquisition."
+  },
+  {
+   "edge_id": 4177,
+   "source_ticker": "TPG",
+   "target_ticker": "LFST",
+   "type": "Private Equity Firm",
+   "action": "reject",
+   "note": "A private-equity buyout of Lifestance; an investment, not a supply link."
+  },
+  {
+   "edge_id": 3875,
+   "source_ticker": "MGM",
+   "target_ticker": "H",
+   "type": "Partnership/Marketing",
+   "action": "reject",
+   "note": "A booking-channel and loyalty partnership; not a supply link."
+  },
+  {
+   "edge_id": 3974,
+   "source_ticker": "HAS",
+   "target_ticker": "LION",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "Lionsgate's acquisition of Entertainment One from Hasbro; an acquisition."
+  },
+  {
+   "edge_id": 3987,
+   "source_ticker": "AKAM",
+   "target_ticker": "LUMN",
+   "type": "CDN Services",
+   "action": "reject",
+   "note": "Lumen sold CDN customer contracts to Akamai; a contract sale, not a supply link."
+  },
+  {
+   "edge_id": 138,
+   "source_ticker": "DINO",
+   "target_ticker": "SHEH",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "Duplicate listing: 'Shell plc ADRhedged' is a second listing of Shell. The same disclosure is approved once, against SHEL (the Shell plc ADS)."
+  },
+  {
+   "edge_id": 229,
+   "source_ticker": "RIG",
+   "target_ticker": "SHEH",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "Duplicate listing: 'Shell plc ADRhedged' is a second listing of Shell. The same disclosure is approved once, against SHEL (the Shell plc ADS)."
+  },
+  {
+   "edge_id": 212,
+   "source_ticker": "PBF",
+   "target_ticker": "SHEH",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "Duplicate listing: 'Shell plc ADRhedged' is a second listing of Shell. The same disclosure is approved once, against SHEL (the Shell plc ADS)."
+  },
+  {
+   "edge_id": 3683,
+   "source_ticker": "GEL",
+   "target_ticker": "SHEH",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "Duplicate listing: 'Shell plc ADRhedged' is a second listing of Shell. The same disclosure is approved once, against SHEL (the Shell plc ADS)."
+  },
+  {
+   "edge_id": 3710,
+   "source_ticker": "WTI",
+   "target_ticker": "SHEH",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "Duplicate listing: 'Shell plc ADRhedged' is a second listing of Shell. The same disclosure is approved once, against SHEL (the Shell plc ADS)."
+  },
+  {
+   "edge_id": 3795,
+   "source_ticker": "CX",
+   "target_ticker": "NRGV",
+   "type": "Investment Partner",
+   "action": "reject",
+   "note": "Cemex's 2019 funding of Energy Vault; an investment, not a supply link."
+  },
+  {
+   "edge_id": 4056,
+   "source_ticker": "TEM",
+   "target_ticker": "PSNL",
+   "type": "Manufacturing Partner",
+   "action": "reject",
+   "note": "Tempus's planned acquisition of Personalis; an acquisition, not a supply link."
+  },
+  {
+   "edge_id": 3889,
+   "source_ticker": "WOOF",
+   "target_ticker": "FIVE",
+   "type": "CEO Hire",
+   "action": "reject",
+   "note": "A CEO's move from Five Below to Petco; a hiring story."
+  },
+  {
+   "edge_id": 4092,
+   "source_ticker": "SF",
+   "target_ticker": "OVID",
+   "type": "Investor Conference Sponsor",
+   "action": "reject",
+   "note": "An investor-conference announcement; no relationship."
+  },
+  {
+   "edge_id": 4093,
+   "source_ticker": "GOF",
+   "target_ticker": "OVID",
+   "type": "Investor Conference Sponsor",
+   "action": "reject",
+   "note": "An investor-conference announcement; no relationship."
+  },
+  {
+   "edge_id": 3762,
+   "source_ticker": "OSW",
+   "target_ticker": "NCLH",
+   "type": "Services",
+   "action": "approve",
+   "note": "OneSpaWorld announced a new contract with Norwegian Cruise Line Holdings: OneSpaWorld supplies spa services."
+  },
+  {
+   "edge_id": 3731,
+   "source_ticker": "DSGX",
+   "target_ticker": "AAL",
+   "type": "Logistics Software",
+   "action": "approve",
+   "note": "Descartes supplies logistics software and services to businesses including American Airlines (named as a customer)."
+  },
+  {
+   "edge_id": 4087,
+   "source_ticker": "TBLA",
+   "target_ticker": "LINE",
+   "type": "Content Recommendations and Advertising",
+   "action": "reject",
+   "note": "Wrong company: the LINE ticker is Lineage, Inc.; the sentence is about the Line messaging app."
+  },
+  {
+   "edge_id": 3920,
+   "source_ticker": "WOR",
+   "target_ticker": "AWI",
+   "type": "Ceiling-grid components",
+   "action": "reject",
+   "note": "A joint venture between Worthington and Armstrong; not a supply link."
+  },
+  {
+   "edge_id": 4176,
+   "source_ticker": "BLCO",
+   "target_ticker": "CON",
+   "type": "Healthcare Services",
+   "action": "reject",
+   "note": "A stock-picks article; no relationship."
+  },
+  {
+   "edge_id": 3956,
+   "source_ticker": "ACI",
+   "target_ticker": "TREX",
+   "type": "Raw Materials - Plastic Film",
+   "action": "approve",
+   "note": "Trex procures recycled plastic film from grocery chains such as Albertsons, which has contributed over 200 million pounds."
+  },
+  {
+   "edge_id": 3960,
+   "source_ticker": "WH",
+   "target_ticker": "TNL",
+   "type": "Partnership for Hotel Development",
+   "action": "reject",
+   "note": "A partnership to develop hotels under a brand; not a supply link."
+  },
+  {
+   "edge_id": 3801,
+   "source_ticker": "BYD",
+   "target_ticker": "ENRD",
+   "type": "Manufacturing Partner",
+   "action": "reject",
+   "note": "Wrong company: the BYD ticker is Boyd Gaming; the sentence is about BYD, the Chinese vehicle maker."
+  },
+  {
+   "edge_id": 3951,
+   "source_ticker": "BBC",
+   "target_ticker": "DLB",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "Wrong company: the BBC ticker is a biotech ETF; the sentence is about the British broadcaster."
+  },
+  {
+   "edge_id": 3971,
+   "source_ticker": "TSAT",
+   "target_ticker": "MDA",
+   "type": "Satellite Manufacturing",
+   "action": "reverse",
+   "note": "Telesat chose MDA to build 198 small satellites for its Lightspeed constellation: MDA supplies Telesat, not the other way round."
+  },
+  {
+   "edge_id": 3757,
+   "source_ticker": "RHLD",
+   "target_ticker": "GPGI",
+   "type": "Management Services",
+   "action": "reject",
+   "note": "Describes a company's operating system for its own businesses; no supply link."
+  },
+  {
+   "edge_id": 4052,
+   "source_ticker": "CCSI",
+   "target_ticker": "ZD",
+   "type": "Transition Services",
+   "action": "approve",
+   "note": "Exhibit sentence: Consensus agrees to provide Ziff Davis continued use of BT internet services and help with restoring its dedicated internet access (transition services)."
+  },
+  {
+   "edge_id": 4182,
+   "source_ticker": "LEU",
+   "target_ticker": "OKLO",
+   "type": "Fuel Supply Agreement",
+   "action": "approve",
+   "note": "Press-release headline: Oklo and Centrus secure fuel supply for Oklo's Ohio deployment; Centrus supplies the fuel."
+  },
+  {
+   "edge_id": 3783,
+   "source_ticker": "IRT",
+   "target_ticker": "SMP",
+   "type": "Manufacturing Facility",
+   "action": "reject",
+   "note": "A sentence about SMP's plant locations; IRT is not named or supplying."
+  },
+  {
+   "edge_id": 3754,
+   "source_ticker": "PBT",
+   "target_ticker": "DK",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "Wrong company: PBT is Permian Basin Royalty Trust; the sentence only names the Permian Basin as a crude-oil region."
+  },
+  {
+   "edge_id": 3758,
+   "source_ticker": "TGS",
+   "target_ticker": "PAM",
+   "type": "Gas Pipeline Network",
+   "action": "reject",
+   "note": "Pampa's ownership stake in TGS; ownership, not supply."
+  },
+  {
+   "edge_id": 4009,
+   "source_ticker": "VECO",
+   "target_ticker": "ACLS",
+   "type": "Supply of Advanced Ion Implantation Solutions",
+   "action": "reject",
+   "note": "A merger story (Veeco and Axcelis); not a supply link."
+  },
+  {
+   "edge_id": 4019,
+   "source_ticker": "EH",
+   "target_ticker": "ACHR",
+   "type": "Competition in Market",
+   "action": "reject",
+   "note": "A stock-move article about competing air-taxi companies."
+  },
+  {
+   "edge_id": 4188,
+   "source_ticker": "GCT",
+   "target_ticker": "KYIV",
+   "type": "Enterprise Cloud Expertise",
+   "action": "reject",
+   "note": "A business-combination announcement; not a supply relationship."
+  },
+  {
+   "edge_id": 4066,
+   "source_ticker": "MRTN",
+   "target_ticker": "CUBI",
+   "type": "Logistics Services",
+   "action": "reject",
+   "note": "Marten Transport's own brokerage segment description; no other company is named."
+  },
+  {
+   "edge_id": 3774,
+   "source_ticker": "VRRM",
+   "target_ticker": "BKV",
+   "type": "Carbon Credits Provider",
+   "action": "reject",
+   "note": "Wrong company: Verra here is the carbon-credit registry, not Verra Mobility (VRRM)."
+  },
+  {
+   "edge_id": 4051,
+   "source_ticker": "SLDB",
+   "target_ticker": "CTS",
+   "type": "In-Building DAS Solutions",
+   "action": "reject",
+   "note": "A partnership to deliver in-building wireless; no supply stated, and the CTS in the article may not be this company."
+  },
+  {
+   "edge_id": 3794,
+   "source_ticker": "CRESY",
+   "target_ticker": "IRS",
+   "type": "Parent Company",
+   "action": "reject",
+   "note": "Cresud's 64% stake in IRSA; ownership, not supply."
+  },
+  {
+   "edge_id": 3791,
+   "source_ticker": "OTAI",
+   "target_ticker": "JMIA",
+   "type": "Satellite Internet Services",
+   "action": "reject",
+   "note": "A retail partnership between Jumia and Starlink; the OTAI ticker is a different company."
+  },
+  {
+   "edge_id": 3798,
+   "source_ticker": "OBT",
+   "target_ticker": "ADTN",
+   "type": "Quantum Key Distribution",
+   "action": "reject",
+   "note": "A joint demonstration; no supply relationship stated."
+  },
+  {
+   "edge_id": 4101,
+   "source_ticker": "HTZ",
+   "target_ticker": "EVGO",
+   "type": "Rental Car Discounts and Charging Rates",
+   "action": "reject",
+   "note": "A charging-rate partnership with Hertz; no supply stated."
+  },
+  {
+   "edge_id": 4148,
+   "source_ticker": "TLSA",
+   "target_ticker": "DTIL",
+   "type": "Research Collaboration",
+   "action": "reject",
+   "note": "A research collaboration; no supply stated."
+  },
+  {
+   "edge_id": 3741,
+   "source_ticker": "SWBI",
+   "target_ticker": "PEW",
+   "type": "Supply Relationship",
+   "action": "approve",
+   "note": "10-K sentence: GrabAGun's sales include products manufactured by Smith & Wesson Brands (about 8% of 2025 sales); Smith & Wesson supplies GrabAGun."
+  },
+  {
+   "edge_id": 3298,
+   "source_ticker": "PEW",
+   "target_ticker": "SWBI",
+   "type": "sales",
+   "action": "reject",
+   "note": "Published backwards: the 10-K sentence says GrabAGun sells products manufactured by Smith & Wesson, so Smith & Wesson supplies GrabAGun (approved as SWBI -> PEW, edge 3741)."
+  },
+  {
+   "edge_id": 3529,
+   "source_ticker": "PEW",
+   "target_ticker": "SWBI",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "Published backwards: GrabAGun is the retailer and Smith & Wesson the manufacturer; see edge 3741 for the correct direction."
+  }
+ ]
+}
