@@ -409,16 +409,35 @@ def strong_aliases(node):
     return [alias for alias in dict.fromkeys(aliases) if len(alias) >= 2]
 
 
+# What a listing adds to a company's name, none of which is how a filing names the company:
+# "Shell plc American Depositary Shares (Each represents two Ordinary shares)", "Docebo Inc. Common
+# Shares", "BP p.l.c. ADRhedged". Left in, the cleaned name of Shell was "shell each represents two",
+# so a filing that said "Shell" never counted as naming it (306 of the ~4,000 listed names were
+# affected). A parenthesis is dropped only when it describes the shares: "(DE)" and "(SGHC)" stay.
+_SHARE_WORDS = r"(?:each|every|representing|represents?|ordinary|common|shares?|ads|adr|class|depos\w+)"
+_SHARE_PARENTHETICAL = re.compile(r"\((?=[^)]*\b" + _SHARE_WORDS + r"\b)[^)]*(?:\)|$)", re.IGNORECASE)
+_SHARE_TAIL = re.compile(
+    r"[,\s]*\b(?:amer(?:ican)?\s+|global\s+)?dep(?:os\w*)?\s+(?:shares?|receipts?)\b.*"
+    r"|\badr\s*hedged\b.*|\bsponsored\s+ad[rs]\b.*|\bads\b(?!-).*"
+    r"|[,\s]+(?:each|every)\s+(?:representing|represents?|\w+\s+(?:\w+\s+)?of\s+which)\b.*",
+    re.IGNORECASE,
+)
+_SHARE_CLASS = re.compile(r"\b(?:common|ordinary)\s+shares?\b", re.IGNORECASE)
+
+
 def cleaned_company_name(node):
     """Lowercase company name without share-class, legal-form and punctuation noise."""
+    name = getattr(node, "name", None) or ""
+    name = _SHARE_CLASS.sub(" ", _SHARE_TAIL.sub(" ", _SHARE_PARENTHETICAL.sub(" ", name)))
     cleaned = re.sub(
         r"\b(common stock|ordinary shares|american depositary shares|class a|class b|incorporated|inc\.?|corporation|corp\.?|company|co\.?|limited|ltd\.?|plc|holdings?|group|n\.?v\.?|s\.?a\.?|a\.?g\.?|s\.?e\.?|the)\b",
         "",
-        getattr(node, "name", None) or "",
+        name,
         flags=re.I,
     )
     cleaned = re.sub(r"[^a-z0-9& ]+", " ", cleaned.lower())
-    return re.sub(r"\s+", " ", cleaned).strip()
+    # "Deere & Company" leaves a dangling "&" once the legal form is gone.
+    return re.sub(r"\s+", " ", cleaned).strip().rstrip("& ").strip()
 
 
 def normalize_for_alias_match(text):
