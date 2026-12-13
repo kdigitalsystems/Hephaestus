@@ -1,8 +1,21 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-12T07:53:34+00:00",
+  "generated_at": "2026-12-13T06:22:57+00:00",
   "unique_links": 916,
   "days": [
+    {
+      "date": "2026-12-13",
+      "generated_at": "2026-12-13T06:22:57+00:00",
+      "previous_date": "2026-12-12",
+      "unique_links": 916,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
+    },
     {
       "date": "2026-12-12",
       "generated_at": "2026-12-12T07:53:34+00:00",
@@ -727,38 +740,6 @@
           "product": "corporate card",
           "review_status": "approved",
           "confidence": 0.95
-        }
-      ],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-11-28",
-      "generated_at": "2026-11-28T11:26:41+00:00",
-      "previous_date": "2026-11-27",
-      "unique_links": 835,
-      "net_change": 2,
-      "new_count": 2,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [
-        {
-          "relationship_key": "ALV->VC:OPERATIONAL SUPPLY-CHAIN DEPENDENCY",
-          "source_ticker": "ALV",
-          "target_ticker": "VC",
-          "type": "operational supply-chain dependency",
-          "product": "Safety components",
-          "review_status": "approved",
-          "confidence": 0.925
-        },
-        {
-          "relationship_key": "PFE->BEAM:MANUFACTURING PARTNER",
-          "source_ticker": "PFE",
-          "target_ticker": "BEAM",
-          "type": "Manufacturing Partner",
-          "product": "CRISPR-based gene therapies for rare diseases",
-          "review_status": "approved",
-          "confidence": 0.9
         }
       ],
       "removed_links": [],
