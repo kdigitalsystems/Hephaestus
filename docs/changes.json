@@ -1,8 +1,40 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-13T06:22:57+00:00",
-  "unique_links": 916,
+  "generated_at": "2026-12-14T05:54:20+00:00",
+  "unique_links": 918,
   "days": [
+    {
+      "date": "2026-12-14",
+      "generated_at": "2026-12-14T05:54:20+00:00",
+      "previous_date": "2026-12-13",
+      "unique_links": 918,
+      "net_change": 2,
+      "new_count": 2,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [
+        {
+          "relationship_key": "HUM->ANGO:INSURANCE COVERAGE",
+          "source_ticker": "HUM",
+          "target_ticker": "ANGO",
+          "type": "Insurance Coverage",
+          "product": "Medicare Advantage coverage policy for irreversible electroporation (IRE)",
+          "review_status": "approved",
+          "confidence": 0.925
+        },
+        {
+          "relationship_key": "NVDA->BRUN:GPU PROVIDER",
+          "source_ticker": "NVDA",
+          "target_ticker": "BRUN",
+          "type": "GPU provider",
+          "product": "GPUs",
+          "review_status": "approved",
+          "confidence": 0.925
+        }
+      ],
+      "removed_links": [],
+      "changed_links": []
+    },
     {
       "date": "2026-12-13",
       "generated_at": "2026-12-13T06:22:57+00:00",
@@ -717,29 +749,6 @@
           "product": "Semaglutide",
           "review_status": "approved",
           "confidence": 0.9167
-        }
-      ],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-11-29",
-      "generated_at": "2026-11-29T11:41:43+00:00",
-      "previous_date": "2026-11-28",
-      "unique_links": 836,
-      "net_change": 1,
-      "new_count": 1,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [
-        {
-          "relationship_key": "RAMP->MQ:PAYMENT PROCESSING PLATFORM",
-          "source_ticker": "RAMP",
-          "target_ticker": "MQ",
-          "type": "Payment Processing Platform",
-          "product": "corporate card",
-          "review_status": "approved",
-          "confidence": 0.95
         }
       ],
       "removed_links": [],
