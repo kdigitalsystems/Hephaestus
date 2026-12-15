@@ -1,8 +1,21 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-14T05:54:20+00:00",
+  "generated_at": "2026-12-15T12:23:06+00:00",
   "unique_links": 918,
   "days": [
+    {
+      "date": "2026-12-15",
+      "generated_at": "2026-12-15T12:23:06+00:00",
+      "previous_date": "2026-12-14",
+      "unique_links": 918,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
+    },
     {
       "date": "2026-12-14",
       "generated_at": "2026-12-14T05:54:20+00:00",
@@ -717,38 +730,6 @@
           "product": "Anime and VTuber Collectibles",
           "review_status": "approved",
           "confidence": 0.925
-        }
-      ],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-11-30",
-      "generated_at": "2026-11-30T12:38:10+00:00",
-      "previous_date": "2026-11-29",
-      "unique_links": 838,
-      "net_change": 2,
-      "new_count": 2,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [
-        {
-          "relationship_key": "ANDE->GPRE:GRAIN ELEVATORS SALE",
-          "source_ticker": "ANDE",
-          "target_ticker": "GPRE",
-          "type": "Grain Elevators Sale",
-          "product": "12 grain elevators",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "NVO->GDRX:PHARMA MANUFACTURER",
-          "source_ticker": "NVO",
-          "target_ticker": "GDRX",
-          "type": "Pharma Manufacturer",
-          "product": "Semaglutide",
-          "review_status": "approved",
-          "confidence": 0.9167
         }
       ],
       "removed_links": [],

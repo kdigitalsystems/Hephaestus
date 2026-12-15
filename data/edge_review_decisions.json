@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-14T05:51:32.621508+00:00",
+  "exported_at": "2026-12-15T12:20:17.008780+00:00",
   "decisions": [
     {
       "edge_id": 1,
@@ -71383,6 +71383,23 @@
       "review_status": "rejected",
       "review_note": "Ollama consensus review: The evidence excerpt does not support this link: the excerpt describes a past relationship.",
       "reviewed_at": "2026-12-14T05:48:17.464950"
+    },
+    {
+      "edge_id": 4268,
+      "source_ticker": "HON",
+      "target_ticker": "ASIX",
+      "source_name": "Honeywell International Inc. Common Stock",
+      "target_name": "AdvanSix Inc.",
+      "dependency_type": "Parent Company",
+      "product": "None",
+      "confidence_score": 0.85,
+      "revenue_share": null,
+      "source_url": "AI Multi-Source Research",
+      "source_title": "AI Multi-Source Research",
+      "evidence_excerpt": "On October 1, 2016, Honeywell International Inc. (\u201cHoneywell\u201d) completed the separation of AdvanSix.",
+      "review_status": "rejected",
+      "review_note": "Ollama consensus review: Consensus 2/3 for reject (avg confidence 0.85; votes reject:2, approve:1). Lead rationale from llama3.1:8b: The relationship is a corporate separation, not an operational supply-chain dependency.",
+      "reviewed_at": "2026-12-15T12:16:08.870711"
     },
     {
       "edge_id": 97,
