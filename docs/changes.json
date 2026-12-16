@@ -1,8 +1,21 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-15T12:23:06+00:00",
+  "generated_at": "2026-12-16T07:52:35+00:00",
   "unique_links": 918,
   "days": [
+    {
+      "date": "2026-12-16",
+      "generated_at": "2026-12-16T07:52:35+00:00",
+      "previous_date": "2026-12-15",
+      "unique_links": 918,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
+    },
     {
       "date": "2026-12-15",
       "generated_at": "2026-12-15T12:23:06+00:00",
@@ -709,29 +722,6 @@
       "removed_count": 0,
       "changed_count": 0,
       "new_links": [],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-12-01",
-      "generated_at": "2026-12-01T06:08:21+00:00",
-      "previous_date": "2026-11-30",
-      "unique_links": 839,
-      "net_change": 1,
-      "new_count": 1,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [
-        {
-          "relationship_key": "AENT->JAKK:DISTRIBUTION PARTNER FOR ANIME AND VTUBER COLLECTIBLES",
-          "source_ticker": "AENT",
-          "target_ticker": "JAKK",
-          "type": "Distribution Partner for Anime and VTuber Collectibles",
-          "product": "Anime and VTuber Collectibles",
-          "review_status": "approved",
-          "confidence": 0.925
-        }
-      ],
       "removed_links": [],
       "changed_links": []
     }
