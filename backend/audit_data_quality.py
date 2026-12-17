@@ -229,7 +229,7 @@ def non_company_reason(edge):
     for node in (source, target):
         # A registry company is vetted by hand: "Preferred Networks" is not a preferred share.
         if not is_private(node) and is_non_common_security(node.name):
-            return f"{node.ticker} ({node.name}) is a warrant, preferred or rights line, not a company"
+            return f"{node.ticker} ({node.name}) is a warrant, preferred, rights or hedged-ADR line, not a company"
     if source.id != target.id and same_company(source.name, target.name):
         return f"{source.ticker} and {target.ticker} are two listings of one company"
     return None
