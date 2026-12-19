@@ -1,8 +1,31 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-18T10:32:12+00:00",
-  "unique_links": 918,
+  "generated_at": "2026-12-19T09:14:12+00:00",
+  "unique_links": 919,
   "days": [
+    {
+      "date": "2026-12-19",
+      "generated_at": "2026-12-19T09:14:12+00:00",
+      "previous_date": "2026-12-18",
+      "unique_links": 919,
+      "net_change": 1,
+      "new_count": 1,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [
+        {
+          "relationship_key": "BA->UPS:AEROSPACE & DEFENSE MANUFACTURING",
+          "source_ticker": "BA",
+          "target_ticker": "UPS",
+          "type": "Aerospace & Defense Manufacturing",
+          "product": "777 freighters",
+          "review_status": "approved",
+          "confidence": 1.0
+        }
+      ],
+      "removed_links": [],
+      "changed_links": []
+    },
     {
       "date": "2026-12-18",
       "generated_at": "2026-12-18T10:32:12+00:00",
@@ -688,38 +711,6 @@
           "product": "AI Code (Claude)",
           "review_status": "approved",
           "confidence": 0.9333
-        }
-      ],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-12-04",
-      "generated_at": "2026-12-04T04:08:05+00:00",
-      "previous_date": "2026-12-03",
-      "unique_links": 841,
-      "net_change": 2,
-      "new_count": 2,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [
-        {
-          "relationship_key": "LRCX->AMAT:EQUIPMENT SUPPLIER",
-          "source_ticker": "LRCX",
-          "target_ticker": "AMAT",
-          "type": "Equipment Supplier",
-          "product": "Semiconductor Processing Equipment",
-          "review_status": "approved",
-          "confidence": 0.95
-        },
-        {
-          "relationship_key": "TSM->ARM:WAFER FOUNDRY SERVICES",
-          "source_ticker": "TSM",
-          "target_ticker": "ARM",
-          "type": "Wafer Foundry Services",
-          "product": "ARM chips (semiconductor products)",
-          "review_status": "approved",
-          "confidence": 1.0
         }
       ],
       "removed_links": [],
