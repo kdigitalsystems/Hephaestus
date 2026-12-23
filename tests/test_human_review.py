@@ -290,11 +290,87 @@ def test_the_edge_is_found_by_its_companies_after_a_rebuild_changed_the_ids(db, 
     assert row.dependency_type == "Supply Relationship"
 
 
+def reversed_with_type(row, source, target, set_type, note="The excerpt names the supplier the other way."):
+    return {**decision(row, source, target, "reverse", note), "set_type": set_type}
+
+
+def test_a_reversal_can_correct_the_label_and_a_rerun_changes_nothing(db, tmp_path):
+    """A backwards link's label was written for the wrong supplier: 'Health Plans' on insurer -> telehealth vendor."""
+    from apply_human_review import apply_human_review
+
+    session, nodes = db
+    row = edge(session, nodes, "AAPL", "GLW", "Phones")
+    write(tmp_path, "review-20261223-100000.json", [reversed_with_type(row, "AAPL", "GLW", "Cover glass")])
+
+    assert apply_human_review(tmp_path, session=session) == {"reversed": 1}
+    assert (row.source_id, row.target_id) == (nodes["GLW"].id, nodes["AAPL"].id)
+    assert (row.dependency_type, row.review_status) == ("Cover glass", "approved")
+    assert row.review_note == "Human review (2026-09-29): reversed and approved. The excerpt names the supplier the other way."
+    # The second night finds the edge turned round under its NEW label: not "missing", and not flipped back.
+    assert apply_human_review(tmp_path, session=session) == {"unchanged": 1}
+    assert (row.source_id, row.target_id, row.dependency_type) == (nodes["GLW"].id, nodes["AAPL"].id, "Cover glass")
+
+
+def test_a_plain_reversal_keeps_the_label(db, tmp_path):
+    from apply_human_review import apply_human_review
+
+    session, nodes = db
+    row = edge(session, nodes, "AAPL", "GLW", "Cover glass")
+    write(tmp_path, "review-a.json", [decision(row, "AAPL", "GLW", "reverse")])
+    assert apply_human_review(tmp_path, session=session) == {"reversed": 1}
+    assert row.dependency_type == "Cover glass"
+
+
+def test_a_relabelled_reversal_into_an_existing_edge_keeps_one_under_the_chosen_label(db, tmp_path):
+    from apply_human_review import apply_human_review
+
+    session, nodes = db
+    backwards = edge(session, nodes, "URI", "MSI", "Rentals")
+    existing = edge(session, nodes, "MSI", "URI", "Rentals")  # right way round, wrong label
+    write(tmp_path, "review-a.json", [reversed_with_type(backwards, "URI", "MSI", "Radios")])
+
+    assert apply_human_review(tmp_path, session=session) == {"reversed_into_existing": 1}
+    assert (existing.review_status, existing.dependency_type) == ("approved", "Radios")
+    assert (backwards.review_status, backwards.dependency_type) == ("rejected", "Rentals")
+    assert (backwards.source_id, backwards.target_id) == (nodes["URI"].id, nodes["MSI"].id)
+    # A second night settles on the same two rows.
+    apply_human_review(tmp_path, session=session)
+    assert (existing.review_status, existing.dependency_type, backwards.review_status) == ("approved", "Radios", "rejected")
+
+
+def test_a_relabelled_reversal_prefers_the_edge_that_already_has_the_chosen_label(db, tmp_path):
+    """Two edges already run the right way, one under each label: the chosen label's edge is kept and nothing
+    is relabelled into it (which would break one-edge-per-label)."""
+    from apply_human_review import apply_human_review
+
+    session, nodes = db
+    backwards = edge(session, nodes, "URI", "MSI", "Rentals")
+    old_label = edge(session, nodes, "MSI", "URI", "Rentals")
+    chosen = edge(session, nodes, "MSI", "URI", "Radios")
+    write(tmp_path, "review-a.json", [reversed_with_type(backwards, "URI", "MSI", "Radios")])
+
+    assert apply_human_review(tmp_path, session=session) == {"reversed_into_existing": 1}
+    assert (chosen.review_status, chosen.dependency_type) == ("approved", "Radios")
+    assert (old_label.review_status, old_label.dependency_type) == ("pending", "Rentals")
+    assert backwards.review_status == "rejected"
+
+
+def test_set_type_is_accepted_on_a_reversal_and_refused_on_a_rejection():
+    from apply_human_review import validate_payload
+
+    entry = {"edge_id": 1, "source_ticker": "A", "target_ticker": "B", "type": "x", "set_type": "Supply Relationship"}
+    assert validate_payload({"decisions": [{**entry, "action": "reverse"}]}) == []
+    errors = validate_payload({"decisions": [{**entry, "action": "reject"}]})
+    assert any('can only be used with "approve" or "reverse"' in error for error in errors), errors
+    # A reversal's label is judged the way an approval's is.
+    errors = validate_payload({"decisions": [{**entry, "action": "reverse", "set_type": "strategic partnership"}]})
+    assert any("not a supply-chain label" in error for error in errors), errors
+
+
 @pytest.mark.parametrize(
     ("overrides", "fragment"),
     [
         ({"action": "reject"}, "can only be used with"),
-        ({"action": "reverse"}, "can only be used with"),
         ({"set_type": ""}, "1-80 characters"),
         ({"set_type": " Supply Relationship"}, "surrounding spaces"),
         ({"set_type": "x" * 81}, "1-80 characters"),
