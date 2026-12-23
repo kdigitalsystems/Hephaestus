@@ -2,16 +2,16 @@
   "companies": 3995,
   "companies_deferred": 0,
   "companies_researched": 85,
-  "data_as_of": "2026-12-22T09:58:42+00:00",
+  "data_as_of": "2026-12-23T09:52:06+00:00",
   "disclosures_found": 0,
   "discovery": "ran",
-  "discovery_at": "2026-12-22T09:50:22+00:00",
+  "discovery_at": "2026-12-23T09:42:43+00:00",
   "extraction_failures": 0,
   "filings_swept": 0,
-  "generated_at": "2026-12-22T09:58:44+00:00",
-  "linked_companies": 866,
+  "generated_at": "2026-12-23T09:52:08+00:00",
+  "linked_companies": 868,
   "new_links": 1,
   "private_companies": 41,
   "removed_links": 0,
-  "unique_links": 923
+  "unique_links": 924
 }
