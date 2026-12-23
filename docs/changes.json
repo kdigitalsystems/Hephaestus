@@ -1,658 +1,47 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-09T01:38:16+00:00",
-  "unique_links": 915,
+  "generated_at": "2026-12-23T09:52:06+00:00",
+  "unique_links": 924,
   "days": [
     {
-      "date": "2026-12-09",
-      "generated_at": "2026-12-09T01:38:16+00:00",
-      "previous_date": "2026-12-08",
-      "unique_links": 915,
-      "net_change": 73,
-      "new_count": 74,
-      "removed_count": 1,
-      "changed_count": 2,
-      "new_links": [
-        {
-          "relationship_key": "ACI->TREX:RAW MATERIALS - PLASTIC FILM",
-          "source_ticker": "ACI",
-          "target_ticker": "TREX",
-          "type": "Raw Materials - Plastic Film",
-          "product": "Recycled plastic film",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "AD->T:COLOCATION SERVICES",
-          "source_ticker": "AD",
-          "target_ticker": "T",
-          "type": "Colocation Services",
-          "product": "Tower Leases",
-          "review_status": "approved",
-          "confidence": 0.8
-        },
-        {
-          "relationship_key": "AD->VZ:COLOCATION SERVICES",
-          "source_ticker": "AD",
-          "target_ticker": "VZ",
-          "type": "Colocation Services",
-          "product": "Tower Leases",
-          "review_status": "approved",
-          "confidence": 0.8
-        },
-        {
-          "relationship_key": "ALTO->CVX:REVENUE CONCENTRATION",
-          "source_ticker": "ALTO",
-          "target_ticker": "CVX",
-          "type": "Revenue Concentration",
-          "product": "9% of ALTO revenue",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "AMBA->HLIT:HIGH-END BROADCASTING ENCODERS",
-          "source_ticker": "AMBA",
-          "target_ticker": "HLIT",
-          "type": "High-end Broadcasting Encoders",
-          "product": "Chips",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "AMZN->AVPT:CLOUD INFRASTRUCTURE PROVIDER",
-          "source_ticker": "AMZN",
-          "target_ticker": "AVPT",
-          "type": "Cloud Infrastructure Provider",
-          "product": "Supplier named in AVPT's 10-K",
-          "review_status": "approved",
-          "confidence": 0.85
-        },
-        {
-          "relationship_key": "ANIK->JNJ:REVENUE CONCENTRATION",
-          "source_ticker": "ANIK",
-          "target_ticker": "JNJ",
-          "type": "Revenue Concentration",
-          "product": "Not specified in the provided context, but likely medical devices or pharmaceuticals given the industry.",
-          "review_status": "approved",
-          "confidence": 0.9667
-        },
-        {
-          "relationship_key": "ARQQ->INTC:QUANTUM SAFE ENCRYPTION SOFTWARE INTEGRATION",
-          "source_ticker": "ARQQ",
-          "target_ticker": "INTC",
-          "type": "Quantum Safe Encryption Software Integration",
-          "product": "Symmetric Key Agreement",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "ATRO->BETA:COREPOWER SYSTEMS SUPPLY",
-          "source_ticker": "ATRO",
-          "target_ticker": "BETA",
-          "type": "CorePower systems supply",
-          "product": "CorePower systems",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "AUDC->SCSC:REVENUE CONCENTRATION",
-          "source_ticker": "AUDC",
-          "target_ticker": "SCSC",
-          "type": "Revenue Concentration",
-          "product": "9.3% of AUDC revenue",
-          "review_status": "approved",
-          "confidence": 0.9667
-        },
-        {
-          "relationship_key": "AVGO->AAPL:MANUFACTURING PARTNERS",
-          "source_ticker": "AVGO",
-          "target_ticker": "AAPL",
-          "type": "Manufacturing Partners",
-          "product": "NICs",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "CCSI->ZD:TRANSITION SERVICES",
-          "source_ticker": "CCSI",
-          "target_ticker": "ZD",
-          "type": "Transition Services",
-          "product": "Internet Connectivity",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "CRUS->AAPL:REVENUE CONCENTRATION",
-          "source_ticker": "CRUS",
-          "target_ticker": "AAPL",
-          "type": "Revenue Concentration",
-          "product": "Audio chips and other semiconductors",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "CSCO->SNX:NETWORKING AND SECURITY SOLUTIONS",
-          "source_ticker": "CSCO",
-          "target_ticker": "SNX",
-          "type": "Networking and Security Solutions",
-          "product": "Cisco Networking Solutions",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "CTS->CMI:REVENUE CONCENTRATION",
-          "source_ticker": "CTS",
-          "target_ticker": "CMI",
-          "type": "Revenue Concentration",
-          "product": "Not specified in the provided context, but likely related to electronic components based on CTS Corporation's industry.",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "DINO->SHEL:REVENUE CONCENTRATION",
-          "source_ticker": "DINO",
-          "target_ticker": "SHEL",
-          "type": "Revenue Concentration",
-          "product": "10% of DINO revenue",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "DMC->WMT:REVENUE CONCENTRATION",
-          "source_ticker": "DMC",
-          "target_ticker": "WMT",
-          "type": "Revenue Concentration",
-          "product": "7% of DMC revenue",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "DSGX->AAL:LOGISTICS SOFTWARE",
-          "source_ticker": "DSGX",
-          "target_ticker": "AAL",
-          "type": "Logistics Software",
-          "product": "Airline Logistics Services",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "DSGX->DAL:LOGISTICS SOFTWARE",
-          "source_ticker": "DSGX",
-          "target_ticker": "DAL",
-          "type": "Logistics Software",
-          "product": "Airline Logistics Services",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "DTIL->NVS:REVENUE CONCENTRATION",
-          "source_ticker": "DTIL",
-          "target_ticker": "NVS",
-          "type": "Revenue Concentration",
-          "product": "77% of DTIL revenue",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "EEFT->MSFT:MONTHLY RECURRING BILLING SERVICE",
-          "source_ticker": "EEFT",
-          "target_ticker": "MSFT",
-          "type": "Monthly Recurring Billing Service",
-          "product": "monthly recurring billing for select retailers within the mobile gaming market",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "FLY->LMT:SUPPLY RELATIONSHIP",
-          "source_ticker": "FLY",
-          "target_ticker": "LMT",
-          "type": "Supply Relationship",
-          "product": "Launch Services",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "FRVO->GOOG:POWER PURCHASE AGREEMENT",
-          "source_ticker": "FRVO",
-          "target_ticker": "GOOG",
-          "type": "Power Purchase Agreement",
-          "product": "Carbon-free baseload electricity",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "GEL->SHEL:REVENUE CONCENTRATION",
-          "source_ticker": "GEL",
-          "target_ticker": "SHEL",
-          "type": "Revenue Concentration",
-          "product": "11% of GEL revenue",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "GLOB->DIS:REVENUE CONCENTRATION",
-          "source_ticker": "GLOB",
-          "target_ticker": "DIS",
-          "type": "Revenue Concentration",
-          "product": "Services (Information Technology Services)",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "GSIT->NOK:REVENUE CONCENTRATION",
-          "source_ticker": "GSIT",
-          "target_ticker": "NOK",
-          "type": "Revenue Concentration",
-          "product": "6% of GSIT revenue",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "HPE->SNX:SERVER AND STORAGE SOLUTIONS",
-          "source_ticker": "HPE",
-          "target_ticker": "SNX",
-          "type": "Server and Storage Solutions",
-          "product": "HP Servers and Storage",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "IA->BA:REVENUE CONCENTRATION",
-          "source_ticker": "IA",
-          "target_ticker": "BA",
-          "type": "Revenue Concentration",
-          "product": "Aerospace & Defense products and services",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "IA->TXT:REVENUE CONCENTRATION",
-          "source_ticker": "IA",
-          "target_ticker": "TXT",
-          "type": "Revenue Concentration",
-          "product": "7% of IA revenue",
-          "review_status": "approved",
-          "confidence": 0.9667
-        },
-        {
-          "relationship_key": "IBM->CX:SUPPLY RELATIONSHIP",
-          "source_ticker": "IBM",
-          "target_ticker": "CX",
-          "type": "Supply Relationship",
-          "product": "Supplier named in CX's 20-F",
-          "review_status": "approved",
-          "confidence": 0.85
-        },
-        {
-          "relationship_key": "IBM->HRB:ARTIFICIAL INTELLIGENCE TECHNOLOGY PROVIDER",
-          "source_ticker": "IBM",
-          "target_ticker": "HRB",
-          "type": "Artificial Intelligence Technology Provider",
-          "product": "Software",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "INDI->APTV:REVENUE CONCENTRATION",
-          "source_ticker": "INDI",
-          "target_ticker": "APTV",
-          "type": "Revenue Concentration",
-          "product": "6% of INDI revenue",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "INTC->AVT:COMPUTER PERIPHERALS, COMPLETE SYSTEMS, AND SOFTWARE",
-          "source_ticker": "INTC",
-          "target_ticker": "AVT",
-          "type": "Computer Peripherals, Complete Systems, and Software",
-          "product": "None Specified",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "INTC->DELL:SEMICONDUCTOR SALES",
-          "source_ticker": "INTC",
-          "target_ticker": "DELL",
-          "type": "Semiconductor Sales",
-          "product": "Microprocessors",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "JBSS->WMT:REVENUE CONCENTRATION",
-          "source_ticker": "JBSS",
-          "target_ticker": "WMT",
-          "type": "Revenue Concentration",
-          "product": "41% of JBSS revenue",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "KLTR->VOD:REVENUE CONCENTRATION",
-          "source_ticker": "KLTR",
-          "target_ticker": "VOD",
-          "type": "Revenue Concentration",
-          "product": "10.1% of KLTR revenue",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "KMDA->MCK:REVENUE CONCENTRATION",
-          "source_ticker": "KMDA",
-          "target_ticker": "MCK",
-          "type": "Revenue Concentration",
-          "product": "8% of KMDA revenue",
-          "review_status": "approved",
-          "confidence": 0.9667
-        },
-        {
-          "relationship_key": "LEU->OKLO:FUEL SUPPLY AGREEMENT",
-          "source_ticker": "LEU",
-          "target_ticker": "OKLO",
-          "type": "Fuel Supply Agreement",
-          "product": "Nuclear Fuel",
-          "review_status": "approved",
-          "confidence": 0.8
-        },
-        {
-          "relationship_key": "LVO->TSLA:REVENUE CONCENTRATION",
-          "source_ticker": "LVO",
-          "target_ticker": "TSLA",
-          "type": "Revenue Concentration",
-          "product": "Services or Products from Tesla to LiveOne (generic due to lack of specific product details)",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "MBLY->TM:ADAS DEVELOPMENT AND SUPPLY PARTNERSHIP",
-          "source_ticker": "MBLY",
-          "target_ticker": "TM",
-          "type": "ADAS development and supply partnership",
-          "product": "ADAS technology",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "MDA->GSAT:SATELLITE MANUFACTURING",
-          "source_ticker": "MDA",
-          "target_ticker": "GSAT",
-          "type": "Satellite Manufacturing",
-          "product": "Replenishment satellites",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "MDA->TSAT:SATELLITE MANUFACTURING",
-          "source_ticker": "MDA",
-          "target_ticker": "TSAT",
-          "type": "Satellite Manufacturing",
-          "product": "198 small satellites",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "MEC->DE:REVENUE CONCENTRATION",
-          "source_ticker": "MEC",
-          "target_ticker": "DE",
-          "type": "Revenue Concentration",
-          "product": "10% of MEC revenue",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "MP->AAPL:LONG-TERM SUPPLY AGREEMENT FOR PERMANENT MAGNETS",
-          "source_ticker": "MP",
-          "target_ticker": "AAPL",
-          "type": "Long-term Supply Agreement for Permanent Magnets",
-          "product": "Permanent magnets",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "MQ->DASH:PAYMENT PROCESSING",
-          "source_ticker": "MQ",
-          "target_ticker": "DASH",
-          "type": "Payment Processing",
-          "product": "payment card programs",
-          "review_status": "approved",
-          "confidence": 0.8
-        },
-        {
-          "relationship_key": "MSFT->CX:SUPPLY RELATIONSHIP",
-          "source_ticker": "MSFT",
-          "target_ticker": "CX",
-          "type": "Supply Relationship",
-          "product": "Supplier named in CX's 20-F",
-          "review_status": "approved",
-          "confidence": 0.85
-        },
-        {
-          "relationship_key": "MSFT->EXTR:CLOUD INFRASTRUCTURE PROVIDER",
-          "source_ticker": "MSFT",
-          "target_ticker": "EXTR",
-          "type": "Cloud Infrastructure Provider",
-          "product": "Supplier named in EXTR's 10-K",
-          "review_status": "approved",
-          "confidence": 0.85
-        },
-        {
-          "relationship_key": "MSFT->PERI:SEARCH PARTNERSHIP",
-          "source_ticker": "MSFT",
-          "target_ticker": "PERI",
-          "type": "Search Partnership",
-          "product": "Bing Search Service",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "NBIS->SHOP:MANAGED INFERENCE AND AI ORCHESTRATION SERVICES FOR PRODUCTION AI WORKLOADS",
-          "source_ticker": "NBIS",
-          "target_ticker": "SHOP",
-          "type": "Managed Inference and AI Orchestration Services for Production AI Workloads",
-          "product": "Shopify Managed Inference and AI Orchestration Services",
-          "review_status": "approved",
-          "confidence": 0.9
-        },
-        {
-          "relationship_key": "NOK->ASTS:TELECOMMUNICATIONS SERVICES",
-          "source_ticker": "NOK",
-          "target_ticker": "ASTS",
-          "type": "Telecommunications Services",
-          "product": "4G and 5G deal",
-          "review_status": "approved",
-          "confidence": 0.9
-        }
-      ],
-      "removed_links": [
-        {
-          "relationship_key": "PEW->SWBI:SALES",
-          "source_ticker": "PEW",
-          "target_ticker": "SWBI",
-          "type": "sales / Revenue Concentration",
-          "product": "products manufactured by Sturm, Ruger & Co., Smith & Wesson Brands, Springfield Armory, and Sig Sauer",
-          "review_status": "approved",
-          "confidence": 1.0
-        }
-      ],
-      "changed_links": [
-        {
-          "relationship_key": "NVDA->CRWV:ADVANCED SILICON FABRICATION",
-          "source_ticker": "NVDA",
-          "target_ticker": "CRWV",
-          "type": "Advanced Silicon Fabrication / Hardware Leasing",
-          "product": "Blackwell hardware / H100 GPUs",
-          "review_status": "approved",
-          "confidence": 0.95,
-          "previous_type": "Hardware Leasing"
-        },
-        {
-          "relationship_key": "SWKS->AAPL:REVENUE CONCENTRATION",
-          "source_ticker": "SWKS",
-          "target_ticker": "AAPL",
-          "type": "Revenue Concentration / Radio Frequency (RF) Chips",
-          "product": "Semiconductors for smartphones, tablets, desktops, notebooks, watches and other devices / GSM Power Amplifier and RF Switch",
-          "review_status": "approved",
-          "confidence": 1.0,
-          "previous_type": "Radio Frequency (RF) Chips"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "generated_at": "2026-12-08T04:40:50+00:00",
-      "previous_date": "2026-12-07",
-      "unique_links": 842,
-      "net_change": 0,
-      "new_count": 0,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-12-07",
-      "generated_at": "2026-12-07T12:33:01+00:00",
-      "previous_date": "2026-12-06",
-      "unique_links": 842,
-      "net_change": 0,
-      "new_count": 0,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-12-06",
-      "generated_at": "2026-12-06T03:43:51+00:00",
-      "previous_date": "2026-12-04",
-      "unique_links": 842,
+      "date": "2026-12-23",
+      "generated_at": "2026-12-23T09:52:06+00:00",
+      "previous_date": "2026-12-22",
+      "unique_links": 924,
       "net_change": 1,
       "new_count": 1,
       "removed_count": 0,
       "changed_count": 0,
       "new_links": [
         {
-          "relationship_key": "QTWO->ANTHROPIC:DIGITAL TRANSFORMATION SOLUTIONS",
-          "source_ticker": "QTWO",
-          "target_ticker": "ANTHROPIC",
-          "type": "Digital Transformation Solutions",
-          "product": "AI Code (Claude)",
+          "relationship_key": "PFGC->JMKE:SUPPLY RELATIONSHIP",
+          "source_ticker": "PFGC",
+          "target_ticker": "JMKE",
+          "type": "Supply Relationship",
+          "product": "Food Products",
           "review_status": "approved",
-          "confidence": 0.9333
+          "confidence": 0.9
         }
       ],
       "removed_links": [],
       "changed_links": []
     },
     {
-      "date": "2026-12-04",
-      "generated_at": "2026-12-04T04:08:05+00:00",
-      "previous_date": "2026-12-03",
-      "unique_links": 841,
-      "net_change": 2,
-      "new_count": 2,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [
-        {
-          "relationship_key": "LRCX->AMAT:EQUIPMENT SUPPLIER",
-          "source_ticker": "LRCX",
-          "target_ticker": "AMAT",
-          "type": "Equipment Supplier",
-          "product": "Semiconductor Processing Equipment",
-          "review_status": "approved",
-          "confidence": 0.95
-        },
-        {
-          "relationship_key": "TSM->ARM:WAFER FOUNDRY SERVICES",
-          "source_ticker": "TSM",
-          "target_ticker": "ARM",
-          "type": "Wafer Foundry Services",
-          "product": "ARM chips (semiconductor products)",
-          "review_status": "approved",
-          "confidence": 1.0
-        }
-      ],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-12-03",
-      "generated_at": "2026-12-03T01:27:51+00:00",
-      "previous_date": "2026-12-02",
-      "unique_links": 839,
-      "net_change": 0,
-      "new_count": 0,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-12-02",
-      "generated_at": "2026-12-02T13:17:53+00:00",
-      "previous_date": "2026-12-01",
-      "unique_links": 839,
-      "net_change": 0,
-      "new_count": 0,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-12-01",
-      "generated_at": "2026-12-01T06:08:21+00:00",
-      "previous_date": "2026-11-30",
-      "unique_links": 839,
+      "date": "2026-12-22",
+      "generated_at": "2026-12-22T09:58:42+00:00",
+      "previous_date": "2026-12-21",
+      "unique_links": 923,
       "net_change": 1,
       "new_count": 1,
       "removed_count": 0,
       "changed_count": 0,
       "new_links": [
         {
-          "relationship_key": "AENT->JAKK:DISTRIBUTION PARTNER FOR ANIME AND VTUBER COLLECTIBLES",
-          "source_ticker": "AENT",
-          "target_ticker": "JAKK",
-          "type": "Distribution Partner for Anime and VTuber Collectibles",
-          "product": "Anime and VTuber Collectibles",
-          "review_status": "approved",
-          "confidence": 0.925
-        }
-      ],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-11-30",
-      "generated_at": "2026-11-30T12:38:10+00:00",
-      "previous_date": "2026-11-29",
-      "unique_links": 838,
-      "net_change": 2,
-      "new_count": 2,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [
-        {
-          "relationship_key": "ANDE->GPRE:GRAIN ELEVATORS SALE",
-          "source_ticker": "ANDE",
-          "target_ticker": "GPRE",
-          "type": "Grain Elevators Sale",
-          "product": "12 grain elevators",
-          "review_status": "approved",
-          "confidence": 1.0
-        },
-        {
-          "relationship_key": "NVO->GDRX:PHARMA MANUFACTURER",
-          "source_ticker": "NVO",
-          "target_ticker": "GDRX",
-          "type": "Pharma Manufacturer",
-          "product": "Semaglutide",
+          "relationship_key": "DGX->AAPL:OPERATIONAL SUPPLY-CHAIN DEPENDENCY",
+          "source_ticker": "DGX",
+          "target_ticker": "AAPL",
+          "type": "operational supply-chain dependency",
+          "product": "tailored laboratory test panel with over 50 biomarkers",
           "review_status": "approved",
           "confidence": 0.9167
         }
@@ -661,65 +50,171 @@
       "changed_links": []
     },
     {
-      "date": "2026-11-29",
-      "generated_at": "2026-11-29T11:41:43+00:00",
-      "previous_date": "2026-11-28",
-      "unique_links": 836,
-      "net_change": 1,
-      "new_count": 1,
+      "date": "2026-12-21",
+      "generated_at": "2026-12-21T10:02:54+00:00",
+      "previous_date": "2026-12-20",
+      "unique_links": 922,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
+    },
+    {
+      "date": "2026-12-20",
+      "generated_at": "2026-12-20T09:15:26+00:00",
+      "previous_date": "2026-12-19",
+      "unique_links": 922,
+      "net_change": 3,
+      "new_count": 3,
       "removed_count": 0,
       "changed_count": 0,
       "new_links": [
         {
-          "relationship_key": "RAMP->MQ:PAYMENT PROCESSING PLATFORM",
-          "source_ticker": "RAMP",
-          "target_ticker": "MQ",
-          "type": "Payment Processing Platform",
-          "product": "corporate card",
+          "relationship_key": "INTC->VRT:OPERATIONAL SUPPLY-CHAIN DEPENDENCY",
+          "source_ticker": "INTC",
+          "target_ticker": "VRT",
+          "type": "operational supply-chain dependency",
+          "product": "Gaudi3 AI Accelerator",
           "review_status": "approved",
           "confidence": 0.95
+        },
+        {
+          "relationship_key": "NVDA->VRT:CO-DEVELOPMENT OF A REFERENCE ARCHITECTURE FOR AI FACTORIES",
+          "source_ticker": "NVDA",
+          "target_ticker": "VRT",
+          "type": "co-development of a reference architecture for AI factories",
+          "product": "GB200 NVL72 platform",
+          "review_status": "approved",
+          "confidence": 0.95
+        },
+        {
+          "relationship_key": "WAB->CNI:MANUFACTURER",
+          "source_ticker": "WAB",
+          "target_ticker": "CNI",
+          "type": "manufacturer",
+          "product": "Battery-Electric Locomotives",
+          "review_status": "approved",
+          "confidence": 0.9667
         }
       ],
       "removed_links": [],
       "changed_links": []
     },
     {
-      "date": "2026-11-28",
-      "generated_at": "2026-11-28T11:26:41+00:00",
-      "previous_date": "2026-11-27",
-      "unique_links": 835,
+      "date": "2026-12-19",
+      "generated_at": "2026-12-19T09:14:12+00:00",
+      "previous_date": "2026-12-18",
+      "unique_links": 919,
+      "net_change": 1,
+      "new_count": 1,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [
+        {
+          "relationship_key": "BA->UPS:AEROSPACE & DEFENSE MANUFACTURING",
+          "source_ticker": "BA",
+          "target_ticker": "UPS",
+          "type": "Aerospace & Defense Manufacturing",
+          "product": "777 freighters",
+          "review_status": "approved",
+          "confidence": 1.0
+        }
+      ],
+      "removed_links": [],
+      "changed_links": []
+    },
+    {
+      "date": "2026-12-18",
+      "generated_at": "2026-12-18T10:32:12+00:00",
+      "previous_date": "2026-12-17",
+      "unique_links": 918,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
+    },
+    {
+      "date": "2026-12-17",
+      "generated_at": "2026-12-17T10:31:58+00:00",
+      "previous_date": "2026-12-16",
+      "unique_links": 918,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
+    },
+    {
+      "date": "2026-12-16",
+      "generated_at": "2026-12-16T07:52:35+00:00",
+      "previous_date": "2026-12-15",
+      "unique_links": 918,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
+    },
+    {
+      "date": "2026-12-15",
+      "generated_at": "2026-12-15T12:23:06+00:00",
+      "previous_date": "2026-12-14",
+      "unique_links": 918,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
+    },
+    {
+      "date": "2026-12-14",
+      "generated_at": "2026-12-14T05:54:20+00:00",
+      "previous_date": "2026-12-13",
+      "unique_links": 918,
       "net_change": 2,
       "new_count": 2,
       "removed_count": 0,
       "changed_count": 0,
       "new_links": [
         {
-          "relationship_key": "ALV->VC:OPERATIONAL SUPPLY-CHAIN DEPENDENCY",
-          "source_ticker": "ALV",
-          "target_ticker": "VC",
-          "type": "operational supply-chain dependency",
-          "product": "Safety components",
+          "relationship_key": "HUM->ANGO:INSURANCE COVERAGE",
+          "source_ticker": "HUM",
+          "target_ticker": "ANGO",
+          "type": "Insurance Coverage",
+          "product": "Medicare Advantage coverage policy for irreversible electroporation (IRE)",
           "review_status": "approved",
           "confidence": 0.925
         },
         {
-          "relationship_key": "PFE->BEAM:MANUFACTURING PARTNER",
-          "source_ticker": "PFE",
-          "target_ticker": "BEAM",
-          "type": "Manufacturing Partner",
-          "product": "CRISPR-based gene therapies for rare diseases",
+          "relationship_key": "NVDA->BRUN:GPU PROVIDER",
+          "source_ticker": "NVDA",
+          "target_ticker": "BRUN",
+          "type": "GPU provider",
+          "product": "GPUs",
           "review_status": "approved",
-          "confidence": 0.9
+          "confidence": 0.925
         }
       ],
       "removed_links": [],
       "changed_links": []
     },
     {
-      "date": "2026-11-27",
-      "generated_at": "2026-11-27T11:45:53+00:00",
-      "previous_date": "2026-11-26",
-      "unique_links": 833,
+      "date": "2026-12-13",
+      "generated_at": "2026-12-13T06:22:57+00:00",
+      "previous_date": "2026-12-12",
+      "unique_links": 916,
       "net_change": 0,
       "new_count": 0,
       "removed_count": 0,
@@ -729,51 +224,53 @@
       "changed_links": []
     },
     {
-      "date": "2026-11-26",
-      "generated_at": "2026-11-26T12:05:45+00:00",
-      "previous_date": "2026-11-25",
-      "unique_links": 833,
-      "net_change": 0,
-      "new_count": 0,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-11-25",
-      "generated_at": "2026-11-25T12:13:02+00:00",
-      "previous_date": "2026-11-24",
-      "unique_links": 833,
+      "date": "2026-12-12",
+      "generated_at": "2026-12-12T07:53:34+00:00",
+      "previous_date": "2026-12-11",
+      "unique_links": 916,
       "net_change": 1,
       "new_count": 1,
       "removed_count": 0,
-      "changed_count": 1,
+      "changed_count": 0,
       "new_links": [
         {
-          "relationship_key": "AQST->SUPN:MANUFACTURING PARTNER",
-          "source_ticker": "AQST",
-          "target_ticker": "SUPN",
-          "type": "Manufacturing Partner",
-          "product": "SUBOXONE Film",
+          "relationship_key": "NABL->GOOG:CLOUD PROVIDER",
+          "source_ticker": "NABL",
+          "target_ticker": "GOOG",
+          "type": "Cloud Provider",
+          "product": "Workspace Backup Solutions",
           "review_status": "approved",
-          "confidence": 1.0
+          "confidence": 0.9667
         }
       ],
       "removed_links": [],
-      "changed_links": [
-        {
-          "relationship_key": "BA->CPA:AEROSPACE MANUFACTURING AND SUPPLY CHAIN",
-          "source_ticker": "BA",
-          "target_ticker": "CPA",
-          "type": "Aerospace Manufacturing and Supply Chain / Aircraft Manufacturer",
-          "product": "737 MAX aircraft",
-          "review_status": "approved",
-          "confidence": 1.0,
-          "previous_type": "Aircraft Manufacturer"
-        }
-      ]
+      "changed_links": []
+    },
+    {
+      "date": "2026-12-11",
+      "generated_at": "2026-12-11T07:55:33+00:00",
+      "previous_date": "2026-12-10",
+      "unique_links": 915,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
+    },
+    {
+      "date": "2026-12-10",
+      "generated_at": "2026-12-10T06:10:06+00:00",
+      "previous_date": "2026-12-09",
+      "unique_links": 915,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
     }
   ]
 }
