@@ -1,8 +1,40 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-23T09:52:06+00:00",
-  "unique_links": 924,
+  "generated_at": "2026-12-24T09:50:54+00:00",
+  "unique_links": 926,
   "days": [
+    {
+      "date": "2026-12-24",
+      "generated_at": "2026-12-24T09:50:54+00:00",
+      "previous_date": "2026-12-23",
+      "unique_links": 926,
+      "net_change": 2,
+      "new_count": 2,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [
+        {
+          "relationship_key": "GOOG->GDDY:DOMAIN SEARCH TECHNOLOGY",
+          "source_ticker": "GOOG",
+          "target_ticker": "GDDY",
+          "type": "Domain Search Technology",
+          "product": "Gemini Search API",
+          "review_status": "approved",
+          "confidence": 0.925
+        },
+        {
+          "relationship_key": "RDY->WMT:PHARMACEUTICAL DISTRIBUTOR",
+          "source_ticker": "RDY",
+          "target_ticker": "WMT",
+          "type": "Pharmaceutical Distributor",
+          "product": "Ranitidine Tablets, USP 150 mg",
+          "review_status": "approved",
+          "confidence": 0.95
+        }
+      ],
+      "removed_links": [],
+      "changed_links": []
+    },
     {
       "date": "2026-12-23",
       "generated_at": "2026-12-23T09:52:06+00:00",
@@ -250,19 +282,6 @@
       "date": "2026-12-11",
       "generated_at": "2026-12-11T07:55:33+00:00",
       "previous_date": "2026-12-10",
-      "unique_links": 915,
-      "net_change": 0,
-      "new_count": 0,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-12-10",
-      "generated_at": "2026-12-10T06:10:06+00:00",
-      "previous_date": "2026-12-09",
       "unique_links": 915,
       "net_change": 0,
       "new_count": 0,
