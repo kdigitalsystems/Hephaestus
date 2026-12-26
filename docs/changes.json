@@ -1,8 +1,21 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-25T10:17:31+00:00",
+  "generated_at": "2026-12-26T10:48:03+00:00",
   "unique_links": 927,
   "days": [
+    {
+      "date": "2026-12-26",
+      "generated_at": "2026-12-26T10:48:03+00:00",
+      "previous_date": "2026-12-25",
+      "unique_links": 927,
+      "net_change": 0,
+      "new_count": 0,
+      "removed_count": 0,
+      "changed_count": 0,
+      "new_links": [],
+      "removed_links": [],
+      "changed_links": []
+    },
     {
       "date": "2026-12-25",
       "generated_at": "2026-12-25T10:17:31+00:00",
@@ -275,29 +288,6 @@
       "removed_count": 0,
       "changed_count": 0,
       "new_links": [],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-12-12",
-      "generated_at": "2026-12-12T07:53:34+00:00",
-      "previous_date": "2026-12-11",
-      "unique_links": 916,
-      "net_change": 1,
-      "new_count": 1,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [
-        {
-          "relationship_key": "NABL->GOOG:CLOUD PROVIDER",
-          "source_ticker": "NABL",
-          "target_ticker": "GOOG",
-          "type": "Cloud Provider",
-          "product": "Workspace Backup Solutions",
-          "review_status": "approved",
-          "confidence": 0.9667
-        }
-      ],
       "removed_links": [],
       "changed_links": []
     }
