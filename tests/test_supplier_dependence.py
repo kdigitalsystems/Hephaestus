@@ -275,22 +275,44 @@ def test_discovery_creates_supplier_edges_the_filing_directs(monkeypatch):
     assert auto_discover_edges.discover_customer_concentration(session, nodes["NVDA"], known) == 0
 
 
+REGIONAL_AIRCRAFT = ("For example, all of our mainline aircraft were manufactured by either Airbus or Boeing and all of our "
+                     "regional aircraft were manufactured by either Bombardier or Embraer.")
+
+
 def test_discovery_skips_suppliers_the_review_step_would_not_see_named(monkeypatch):
     session, nodes = make_session()
-    text = ("For example, all of our mainline aircraft were manufactured by either Airbus or Boeing and all of our "
-            "regional aircraft were manufactured by either Bombardier or Embraer.")
-    monkeypatch.setattr(auto_discover_edges, "latest_annual_filing", lambda ticker: (FILING, text))
+    # A listing name whose legal form the review step's cleaner keeps ("embraer llc") although the reader
+    # drops it: the reader finds Embraer, but the review step would not see it named and would hold the
+    # link for a person, so discovery leaves it out. Boeing is created.
+    nodes["ERJ"].name = "Embraer LLC American Depositary Shares"
+    session.commit()
+    monkeypatch.setattr(auto_discover_edges, "latest_annual_filing", lambda ticker: (FILING, REGIONAL_AIRCRAFT))
     known = auto_discover_edges.known_company_names(session)
 
     created = auto_discover_edges.discover_customer_concentration(session, nodes["AAL"], known, NameIndex(known))
     session.commit()
 
-    # The reader finds Embraer, but its listing name hides it from the review step's
-    # name check, which would hold the link for a person; Boeing is created.
     assert created == 1
     edge = session.query(Edge).one()
     assert (edge.source_node.ticker, edge.target_node.ticker) == ("BA", "AAL")
     assert mentions_company(edge.evidence_excerpt, nodes["BA"]) and mentions_company(edge.evidence_excerpt, nodes["AAL"])
+
+
+def test_a_listing_line_that_describes_the_shares_does_not_hide_a_supplier(monkeypatch):
+    """Embraer's listing is "... American Depositary Shares (Each representing Four Common Shares)": that text
+    used to leave "embraer each representing four common shares" as its name, so the link was skipped."""
+    session, nodes = make_session()
+    monkeypatch.setattr(auto_discover_edges, "latest_annual_filing", lambda ticker: (FILING, REGIONAL_AIRCRAFT))
+    known = auto_discover_edges.known_company_names(session)
+
+    created = auto_discover_edges.discover_customer_concentration(session, nodes["AAL"], known, NameIndex(known))
+    session.commit()
+
+    assert created == 2
+    edges = {(e.source_node.ticker, e.target_node.ticker): e for e in session.query(Edge).all()}
+    assert set(edges) == {("BA", "AAL"), ("ERJ", "AAL")}
+    for edge in edges.values():
+        assert mentions_company(edge.evidence_excerpt, edge.source_node) and mentions_company(edge.evidence_excerpt, edge.target_node)
 
 
 def test_discovery_leaves_links_that_are_already_known_or_decided(monkeypatch):
