@@ -903,6 +903,7 @@
    "target_ticker": "CRWV",
    "type": "Advanced Silicon Fabrication",
    "action": "approve",
+   "set_type": "GPU hardware",
    "note": "CoreWeave received shipments of Nvidia's Blackwell hardware: Nvidia supplies CoreWeave, which is the stored direction."
   },
   {
