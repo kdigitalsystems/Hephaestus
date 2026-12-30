@@ -15,3 +15,13 @@ def test_alpaca_py_is_pinned_to_one_release():
     pins = [line for line in requirement_lines() if re.match(r"alpaca[-_]py\b", line, re.IGNORECASE)]
     assert len(pins) == 1
     assert re.fullmatch(r"alpaca-py==\d+\.\d+\.\d+", pins[0]), pins[0]
+
+
+def test_yahooquery_is_pinned_to_one_release():
+    """Prices, company search and price history all go through `Ticker` and `search`. The 3.0
+    rewrite (eleven releases in ten hours on 2026-12-29/30) dropped both names, and an open
+    ">=2.3.0" turned every CI run red the same day."""
+    pins = [line for line in requirement_lines() if re.match(r"yahooquery\b", line, re.IGNORECASE)]
+    assert len(pins) == 1
+    assert re.fullmatch(r"yahooquery==\d+\.\d+\.\d+", pins[0]), pins[0]
+

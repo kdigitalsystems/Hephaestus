@@ -6,6 +6,8 @@ pydantic>=2.5.0
 # One exact release: CI and the nightly run both install this file, and alpaca-py's pydantic models
 # changed what they accept twice in a week (0.43.3 -> 0.45.0). Raise it on purpose, with the tests.
 alpaca-py==0.45.0
-yahooquery>=2.3.0
+# One exact release here too: yahooquery 3.0 (2026-12-29) is a rewrite without the top-level
+# `Ticker` and `search` this code imports, and ">=2.3.0" let CI install it the same day.
+yahooquery==2.4.1
 wikipedia>=1.4.0
 thefuzz
