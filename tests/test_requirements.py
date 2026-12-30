@@ -24,4 +24,3 @@ def test_yahooquery_is_pinned_to_one_release():
     pins = [line for line in requirement_lines() if re.match(r"yahooquery\b", line, re.IGNORECASE)]
     assert len(pins) == 1
     assert re.fullmatch(r"yahooquery==\d+\.\d+\.\d+", pins[0]), pins[0]
-
