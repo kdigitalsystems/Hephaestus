@@ -1,3 +1,5 @@
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -353,3 +355,90 @@ def test_the_attempt_count_comes_from_the_environment_and_is_never_below_one(mon
     finally:
         monkeypatch.delenv("HEPHAESTUS_EXTRACTION_ATTEMPTS")
         importlib.reload(parser)
+
+
+# --- nothing in the prompt is a value to copy ---------------------------------------------
+#
+# The example row read "dependency_type": "Raw Materials", "product": "Lithium", and rule 7
+# said: Use "Advanced Silicon Fabrication" instead of "Customer". llama3.1 copied all three
+# onto unrelated links (PepsiCo -> Yum! Brands, product "Lithium").
+
+COPIED_ONTO_REAL_LINKS = ("Advanced Silicon Fabrication", "Raw Materials", "Lithium", "Supplier Name", "Customer Name", "example.com")
+
+
+def test_the_prompt_holds_no_label_product_or_company_to_copy():
+    for messages in (parser.extraction_messages("text", "PepsiCo", "PEP"), parser.extraction_messages("text")):
+        system = messages[0]["content"]
+        for phrase in COPIED_ONTO_REAL_LINKS:
+            assert phrase not in system, phrase
+        assert parser.OUTPUT_EXAMPLE in system
+
+    example = json.loads(parser.OUTPUT_EXAMPLE)["dependencies"]
+    assert len(example) == 1
+    # Every string a model could lift from the example is a <placeholder>.
+    strings = {key: value for key, value in example[0].items() if isinstance(value, str)}
+    assert set(strings) == {"source_company", "target_company", "dependency_type", "product", "evidence_excerpt", "evidence_source_url"}
+    for key, value in strings.items():
+        assert parser.PLACEHOLDER.match(value), (key, value)
+
+
+def test_the_example_has_exactly_the_fields_of_the_schema():
+    example = json.loads(parser.OUTPUT_EXAMPLE)["dependencies"][0]
+    assert set(example) == set(parser.Dependency.model_fields)
+
+
+def test_the_prompt_still_states_who_is_the_supplier_and_names_the_company():
+    system, user = (message["content"] for message in parser.extraction_messages("SOURCE: X\nDATA:\nPepsiCo buys cans from Ball.", "PepsiCo", "PEP"))
+    assert "researching PepsiCo (PEP)" in system
+    assert "At least ONE of the companies in the relationship MUST be PepsiCo or PEP." in system
+    assert "The source_company MUST be the supplier/provider. The target_company MUST be the customer/receiver." in system
+    assert 'Never a role label such as "Customer" or "Supplier".' in system
+    assert [line.split(".")[0].strip() for line in system.splitlines() if re.match(r"\s+\d+\. ", line)] == [str(n) for n in range(1, 11)]
+    assert "PepsiCo buys cans from Ball." in user
+
+
+def test_extraction_sends_those_messages(monkeypatch):
+    sent = {}
+
+    def chat(**kwargs):
+        sent.update(kwargs)
+        return {"message": {"content": '{"dependencies": []}'}}
+
+    monkeypatch.setattr(parser, "ollama_chat", chat)
+    assert parser.extract_dependencies("some text", target_name="PepsiCo", target_ticker="PEP") == {"dependencies": []}
+    assert sent["messages"] == parser.extraction_messages("some text", "PepsiCo", "PEP")
+    assert [message["role"] for message in sent["messages"]] == ["system", "user"]
+
+
+def test_a_placeholder_that_comes_back_is_not_a_value(monkeypatch, capsys):
+    def row(**changes):
+        item = {
+            "source_company": "Ball Corporation", "target_company": "PepsiCo", "source_ticker": None, "target_ticker": None,
+            "dependency_type": "Aluminum beverage cans", "product": "Cans", "evidence_excerpt": "Ball Corporation supplies cans to PepsiCo.",
+            "evidence_source_url": "https://example.org/a", "confidence_score": 0.9,
+        }
+        item.update(changes)
+        return item
+
+    answers = [
+        row(),
+        row(dependency_type="<what is supplied>"),
+        row(product=" <the specific product or service> "),
+        row(source_company="<supplier>"),
+        row(target_company="<customer>"),
+        row(evidence_excerpt="<a sentence copied from the source text>"),
+        # No URL is not a reason to lose the relationship.
+        row(product="Bottles", evidence_source_url="<the URL in that SOURCE header, or null>"),
+        # Angle brackets inside a real value are fine.
+        row(product="Cans <12 oz> and bottles"),
+        row(product="<12 oz> cans"),
+    ]
+    monkeypatch.setattr(parser, "ollama_chat", lambda **_kwargs: {"message": {"content": json.dumps({"dependencies": answers})}})
+
+    kept = parser.extract_dependencies("some text")["dependencies"]
+
+    assert [(item["product"], item["evidence_source_url"]) for item in kept] == [
+        ("Cans", "https://example.org/a"), ("Bottles", None), ("Cans <12 oz> and bottles", "https://example.org/a"),
+        ("<12 oz> cans", "https://example.org/a"),
+    ]
+    assert "Dropped 5 malformed dependencies" in capsys.readouterr().out
