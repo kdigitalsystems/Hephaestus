@@ -687,6 +687,81 @@ NON_SUPPLY_EVENTS = re.compile(
 )
 
 
+# Investor news relates two companies without either supplying the other. Of 363 links a
+# person read in December 2026, 29 were held on excerpts like these and none was a supply
+# link: "Wells Fargo named Cadence and Synopsys among its top chip stocks", "Lam Research
+# jumped 6% after ...", "Better Dividend Stock: Dominion vs. MGE Energy", "elected to join
+# its board of directors", "a funding round led by Tencent". Each phrase below decided at
+# least one real rejected link; none appears in a link a person approved.
+_STOCK_MOVE = r"(?:rose|fell|jumped|climbed|surged|rallied|slid|soared|tumbled|plunged)"
+# Results move too ("Revenue rose 12%"), so the subject of a bare "<Name> jumped 6%" must
+# be a name, not a line of the income statement.
+_RESULT_LINE = (
+    r"(?:Revenues?|Sales|Earnings|Profits?|Income|Demand|Orders|Shipments|Production|Output|Volumes?|"
+    r"Prices?|Margins?|Bookings|Backlog|Deliveries|Costs?|Spending|Capacity)"
+)
+_RATING = r"(?:buy|sell|neutral|hold|outperform|underperform|overweight|underweight)"
+MARKET_COMMENTARY = re.compile(
+    "|".join((
+        rf"['‘’“”\"]?\b{_RATING}['‘’“”\"]?\s+ratings?\b",
+        rf"\b(?:upgrad|downgrad)ed\b[^.]{{0,60}}\b(?:to|from)\s+['‘“\"]?(?:strong\s+)?(?:{_RATING}|a\s+rank)\b",
+        r"\b\d+(?:\.\d+)?\s*%\s+upside\b",
+        r"\bZacks(?:\.com|\s+Rank)\b",
+        r"\b(?:top|best)\s+(?:[\w-]+\s+){0,4}(?:picks|stocks)\b",
+        rf"\b(?:stock|shares)\s+(?:(?:is|are|was|were|has|have)\s+)?(?:up|down|rall(?:y|ies)|{_STOCK_MOVE})\b",
+        rf"(?-i:\b(?!{_RESULT_LINE}\b)[A-Z][\w&.'’-]*)\s+{_STOCK_MOVE}\s+\d+(?:\.\d+)?\s*%",
+        r"\bdividend\s+stocks?\b",
+        r"\ba\s+month\s+in\s+dividends\b",
+        r"\binvestor\s+conferences?\b",
+        r"\bcompares?\s+favorably\b",
+        r"\bcould\s+be\s+superior\s+to\b",
+        r"(?-i:\b[A-Z][\w.&'’-]*\s+vs\.?\s+[A-Z])",  # a headline setting one stock against another
+    )),
+    re.IGNORECASE,
+)
+CORPORATE_NEWS = re.compile(
+    "|".join((
+        r"\bboard\s+of\s+directors\b",
+        r"\b(?:tapp(?:ing|ed)|hir(?:ing|ed)|appoint(?:ing|ed))\s+(?:a\s+)?(?:veteran|former)\s+[\w\s]{0,30}\bexecutive\b",
+        r"\bfunding\s+round\b",
+        r"\bround\s+of\s+funding\b",
+        r"\bseries\s+[A-H]\s+(?:funding|financing)\b",
+        r"\bstrategic\s+investments?\s+in\b",
+        r"\bmajor\s+investors\b",
+        r"\bbought\s+[\d,]+\s+(?:[\w-]+\s+)?shares\b",
+        r"\bvoting\s+rights\b",
+        r"\btakeover\s+(?:approach|bid|offer)\b",
+    )),
+    re.IGNORECASE,
+)
+
+
+# A deal reported in passing ("Darden expands Uber partnership. DRI stock rallies.") may be
+# a supply relationship. Lower case only: "Coca-Cola Europacific Partners" is a name.
+DEAL_WORDS = re.compile(r"\b(?:partner(?:s|ed|ing|ship|ships)?|agreements?|deals?)\b")
+
+
+def investor_news(text: str) -> tuple[str, str] | None:
+    """(what it is, the phrase that says so) for an excerpt that is investor news and nothing else.
+
+    The same sentence can carry real supply news ("shares jumped 12% after it signed a supply
+    agreement with ..."), so wording that relates two companies as buyer and seller, or
+    reports a deal between them, keeps the excerpt in front of the panel or a person. The
+    matched phrase itself is set aside first: the "Sell" in a 'Sell' rating is not a sale.
+    """
+    for pattern, kind in (
+        (MARKET_COMMENTARY, "stock-market commentary (a rating, a share-price move or two stocks compared)"),
+        (CORPORATE_NEWS, "corporate news (a board seat, an executive hire, a funding round or an investment)"),
+    ):
+        found = pattern.search(text)
+        if not found:
+            continue
+        rest = pattern.sub(" ", text)
+        if not (PAIR_SUPPLY_WORDS.search(rest) or DEAL_WORDS.search(rest)):
+            return kind, found.group(0)
+    return None
+
+
 # Scraped page furniture - a live quote widget beside a menu of customers ("... Lockheed
 # Martin Northrop Grumman +Approved Primes NASDAQ: FEIM LIVE $69.74 +1.01%") - is not prose.
 PAGE_CHROME = re.compile(
@@ -710,6 +785,9 @@ def evidence_support(evidence: object, source_node: object, target_node: object)
     text = " ".join(str(evidence or "").split())
     if PAGE_CHROME.search(text):
         return "unsupported", "the excerpt is scraped page navigation, not a statement"
+    news = investor_news(text)
+    if news:
+        return "unsupported", f'the excerpt is {news[0]}, not a statement about supply ("{news[1][:60]}")'
     named_source, named_target = names_company(text, source_node), names_company(text, target_node)
     event = NON_SUPPLY_EVENTS.search(text)
     if event:
