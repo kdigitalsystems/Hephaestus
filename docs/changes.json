@@ -1,8 +1,404 @@
 {
   "site": "https://kdigitalsystems.github.io/Hephaestus/",
-  "generated_at": "2026-12-26T10:48:03+00:00",
-  "unique_links": 927,
+  "generated_at": "2027-01-01T07:43:10+00:00",
+  "unique_links": 933,
   "days": [
+    {
+      "date": "2027-01-01",
+      "generated_at": "2027-01-01T07:43:10+00:00",
+      "previous_date": "2026-12-26",
+      "unique_links": 933,
+      "net_change": 6,
+      "new_count": 23,
+      "removed_count": 17,
+      "changed_count": 2,
+      "new_links": [
+        {
+          "relationship_key": "AGCO->TRMB:OPERATIONAL SUPPLY-CHAIN DEPENDENCY",
+          "source_ticker": "AGCO",
+          "target_ticker": "TRMB",
+          "type": "operational supply-chain dependency",
+          "product": "payment for OneAg business unit",
+          "review_status": "approved",
+          "confidence": 1.0
+        },
+        {
+          "relationship_key": "AMCX->LION:ADVERTISING SALES SERVICES",
+          "source_ticker": "AMCX",
+          "target_ticker": "LION",
+          "type": "Advertising sales services",
+          "product": "Advertising Inventory",
+          "review_status": "approved",
+          "confidence": 0.8
+        },
+        {
+          "relationship_key": "ANTHROPIC->DXC:AI MODEL FOR CYBERSECURITY",
+          "source_ticker": "ANTHROPIC",
+          "target_ticker": "DXC",
+          "type": "AI Model for Cybersecurity",
+          "product": "Claude Mythos",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "CF->MOS:RAW MATERIALS",
+          "source_ticker": "CF",
+          "target_ticker": "MOS",
+          "type": "Raw Materials",
+          "product": "Ammonia",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "CSCO->DXC:IT OPERATIONS SOFTWARE",
+          "source_ticker": "CSCO",
+          "target_ticker": "DXC",
+          "type": "IT operations software",
+          "product": "AgenticOps integration with OASIS platform",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "DV->SPOT:CRITICAL ENTERPRISE SOFTWARE/INFRASTRUCTURE",
+          "source_ticker": "DV",
+          "target_ticker": "SPOT",
+          "type": "Critical Enterprise Software/Infrastructure",
+          "product": "Advanced Podcast Brand Suitability Controls Platform",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "FTI->XOM:SUBSEA CONTRACTS",
+          "source_ticker": "FTI",
+          "target_ticker": "XOM",
+          "type": "Subsea contracts",
+          "product": "Umbilicals",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "GLOB->ADSK:SOFTWARE DEVELOPMENT/MODERNIZATION",
+          "source_ticker": "GLOB",
+          "target_ticker": "ADSK",
+          "type": "Software Development/Modernization",
+          "product": "AI Native Software",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "HYFT->TEVA:SOFTWARE PLATFORM DEPLOYMENT",
+          "source_ticker": "HYFT",
+          "target_ticker": "TEVA",
+          "type": "Software platform deployment",
+          "product": "Teva Australia platform deployment",
+          "review_status": "approved",
+          "confidence": 0.7
+        },
+        {
+          "relationship_key": "MSFT->CXM:CLOUD HOSTING SERVICES",
+          "source_ticker": "MSFT",
+          "target_ticker": "CXM",
+          "type": "Cloud Hosting Services",
+          "product": "Azure UAE North",
+          "review_status": "approved",
+          "confidence": 1.0
+        },
+        {
+          "relationship_key": "MSFT->ORKT:PURCHASES AND ACCOUNTS PAYABLE",
+          "source_ticker": "MSFT",
+          "target_ticker": "ORKT",
+          "type": "purchases and accounts payable",
+          "product": "software application products/services",
+          "review_status": "approved",
+          "confidence": 0.9667
+        },
+        {
+          "relationship_key": "NBIS->SNX:GPU CAPACITY",
+          "source_ticker": "NBIS",
+          "target_ticker": "SNX",
+          "type": "GPU capacity",
+          "product": "Over 1,000 NVIDIA GPUs",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "ORCL->CTSH:ENTERPRISE SOFTWARE",
+          "source_ticker": "ORCL",
+          "target_ticker": "CTSH",
+          "type": "Enterprise Software",
+          "product": "Applications and Cloud Infrastructure capabilities",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "PBF->XOM:CRUDE OIL REFINERY",
+          "source_ticker": "PBF",
+          "target_ticker": "XOM",
+          "type": "crude oil refinery",
+          "product": "Chalmette, Louisiana refinery",
+          "review_status": "approved",
+          "confidence": 0.975
+        },
+        {
+          "relationship_key": "PDFS->ADI:SEMICONDUCTOR ANALYTICS SOFTWARE",
+          "source_ticker": "PDFS",
+          "target_ticker": "ADI",
+          "type": "Semiconductor analytics software",
+          "product": "Semiconductor IP",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "PDFS->INTC:SEMICONDUCTOR ANALYTICS SOFTWARE",
+          "source_ticker": "PDFS",
+          "target_ticker": "INTC",
+          "type": "Semiconductor analytics software",
+          "product": "Semiconductor IP",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "PDFS->QCOM:SEMICONDUCTOR ANALYTICS SOFTWARE",
+          "source_ticker": "PDFS",
+          "target_ticker": "QCOM",
+          "type": "Semiconductor analytics software",
+          "product": "Semiconductor IP",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "SKYDIO->AXON:DRONE HARDWARE",
+          "source_ticker": "SKYDIO",
+          "target_ticker": "AXON",
+          "type": "Drone hardware",
+          "product": "Drone Hardware",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "TDOC->OSCR:TELEHEALTH SERVICES",
+          "source_ticker": "TDOC",
+          "target_ticker": "OSCR",
+          "type": "Telehealth services",
+          "product": "Insurance Services",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "VRT->INTC:OPERATIONAL SUPPLY-CHAIN DEPENDENCY",
+          "source_ticker": "VRT",
+          "target_ticker": "INTC",
+          "type": "operational supply-chain dependency",
+          "product": "Gaudi3 AI Accelerator",
+          "review_status": "approved",
+          "confidence": 0.95
+        },
+        {
+          "relationship_key": "VZ->CMCSA:WIRELESS NETWORK ACCESS (MVNO)",
+          "source_ticker": "VZ",
+          "target_ticker": "CMCSA",
+          "type": "Wireless network access (MVNO)",
+          "product": "Cell Tower Infrastructure",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "WIT->BP:BACK-OFFICE OUTSOURCING SERVICES",
+          "source_ticker": "WIT",
+          "target_ticker": "BP",
+          "type": "Back-office outsourcing services",
+          "product": "Artificial Intelligence and Automation",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "WM->PCT:RAW MATERIALS",
+          "source_ticker": "WM",
+          "target_ticker": "PCT",
+          "type": "Raw Materials",
+          "product": "Polypropylene Waste Bales",
+          "review_status": "approved",
+          "confidence": 0.9
+        }
+      ],
+      "removed_links": [
+        {
+          "relationship_key": "ANDE->GPRE:GRAIN ELEVATORS SALE",
+          "source_ticker": "ANDE",
+          "target_ticker": "GPRE",
+          "type": "Grain Elevators Sale",
+          "product": "12 grain elevators",
+          "review_status": "approved",
+          "confidence": 1.0
+        },
+        {
+          "relationship_key": "CTS->TMH:REVENUE CONCENTRATION",
+          "source_ticker": "CTS",
+          "target_ticker": "TMH",
+          "type": "Revenue Concentration",
+          "product": "11.2% of CTS revenue",
+          "review_status": "approved",
+          "confidence": 1.0
+        },
+        {
+          "relationship_key": "GSK->ZYME:RAW MATERIALS",
+          "source_ticker": "GSK",
+          "target_ticker": "ZYME",
+          "type": "Raw Materials",
+          "product": "heavy-light chain pairing technology",
+          "review_status": "approved",
+          "confidence": 0.95
+        },
+        {
+          "relationship_key": "GTLB->MSFT:CLOUD PLATFORM",
+          "source_ticker": "GTLB",
+          "target_ticker": "MSFT",
+          "type": "Cloud Platform",
+          "product": "Azure",
+          "review_status": "approved",
+          "confidence": 0.95
+        },
+        {
+          "relationship_key": "HLT->HGV:TIMESHARE RESORT MANAGEMENT",
+          "source_ticker": "HLT",
+          "target_ticker": "HGV",
+          "type": "Timeshare Resort Management",
+          "product": "92 properties under Hilton Worldwide timeshare brands",
+          "review_status": "approved",
+          "confidence": 0.95
+        },
+        {
+          "relationship_key": "INTC->VRT:OPERATIONAL SUPPLY-CHAIN DEPENDENCY",
+          "source_ticker": "INTC",
+          "target_ticker": "VRT",
+          "type": "operational supply-chain dependency",
+          "product": "Gaudi3 AI Accelerator",
+          "review_status": "approved",
+          "confidence": 0.95
+        },
+        {
+          "relationship_key": "LRCX->AMAT:EQUIPMENT SUPPLIER",
+          "source_ticker": "LRCX",
+          "target_ticker": "AMAT",
+          "type": "Equipment Supplier",
+          "product": "Semiconductor Processing Equipment",
+          "review_status": "approved",
+          "confidence": 0.95
+        },
+        {
+          "relationship_key": "LYFT->EVGO:DISCOUNTED CHARGING RATES OR COMPLIMENTARY CHARGING",
+          "source_ticker": "LYFT",
+          "target_ticker": "EVGO",
+          "type": "Discounted Charging Rates or Complimentary Charging",
+          "product": "Electric Vehicles",
+          "review_status": "approved",
+          "confidence": 0.925
+        },
+        {
+          "relationship_key": "MDU->KNF:RAW MATERIALS",
+          "source_ticker": "MDU",
+          "target_ticker": "KNF",
+          "type": "Raw Materials",
+          "product": "Stone, sand, gravel",
+          "review_status": "approved",
+          "confidence": 0.925
+        },
+        {
+          "relationship_key": "ORKT->MSFT:PURCHASES AND ACCOUNTS PAYABLE",
+          "source_ticker": "ORKT",
+          "target_ticker": "MSFT",
+          "type": "purchases and accounts payable / Revenue Concentration",
+          "product": "software application products/services",
+          "review_status": "approved",
+          "confidence": 0.9667
+        },
+        {
+          "relationship_key": "PAA->BPH:REVENUE CONCENTRATION",
+          "source_ticker": "PAA",
+          "target_ticker": "BPH",
+          "type": "Revenue Concentration",
+          "product": "10% of PAA revenue",
+          "review_status": "approved",
+          "confidence": 1.0
+        },
+        {
+          "relationship_key": "PAGP->BPH:REVENUE CONCENTRATION",
+          "source_ticker": "PAGP",
+          "target_ticker": "BPH",
+          "type": "Revenue Concentration",
+          "product": "10% of PAGP revenue",
+          "review_status": "approved",
+          "confidence": 1.0
+        },
+        {
+          "relationship_key": "PFE->BEAM:MANUFACTURING PARTNER",
+          "source_ticker": "PFE",
+          "target_ticker": "BEAM",
+          "type": "Manufacturing Partner",
+          "product": "CRISPR-based gene therapies for rare diseases",
+          "review_status": "approved",
+          "confidence": 0.9
+        },
+        {
+          "relationship_key": "RAMP->MQ:PAYMENT PROCESSING PLATFORM",
+          "source_ticker": "RAMP",
+          "target_ticker": "MQ",
+          "type": "Payment Processing Platform",
+          "product": "corporate card",
+          "review_status": "approved",
+          "confidence": 0.95
+        },
+        {
+          "relationship_key": "SBSW->GFI:RAW MATERIALS",
+          "source_ticker": "SBSW",
+          "target_ticker": "GFI",
+          "type": "Raw Materials",
+          "product": "Mine (KDC and Beatrix mines)",
+          "review_status": "approved",
+          "confidence": 0.925
+        },
+        {
+          "relationship_key": "TMUS->BBY:OPERATIONAL SUPPLY-CHAIN DEPENDENCY",
+          "source_ticker": "TMUS",
+          "target_ticker": "BBY",
+          "type": "operational supply-chain dependency",
+          "product": "Cellular Phones",
+          "review_status": "approved",
+          "confidence": 0.95
+        },
+        {
+          "relationship_key": "UBER->EVGO:DISCOUNTED CHARGING RATES OR COMPLIMENTARY CHARGING",
+          "source_ticker": "UBER",
+          "target_ticker": "EVGO",
+          "type": "Discounted Charging Rates or Complimentary Charging",
+          "product": "Electric Vehicles",
+          "review_status": "approved",
+          "confidence": 0.9
+        }
+      ],
+      "changed_links": [
+        {
+          "relationship_key": "NVDA->CRWV:GPU HARDWARE",
+          "source_ticker": "NVDA",
+          "target_ticker": "CRWV",
+          "type": "GPU hardware / Hardware Leasing",
+          "product": "Blackwell hardware / H100 GPUs",
+          "review_status": "approved",
+          "confidence": 0.95,
+          "previous_type": "Advanced Silicon Fabrication / Hardware Leasing"
+        },
+        {
+          "relationship_key": "WMT->HRB:EXCLUSIVE DESKTOP TAX PREPARATION SOFTWARE SALES",
+          "source_ticker": "WMT",
+          "target_ticker": "HRB",
+          "type": "Exclusive Desktop Tax Preparation Software Sales",
+          "product": "Software Services",
+          "review_status": "approved",
+          "confidence": 0.925,
+          "previous_type": "operational supply-chain dependency / Exclusive Desktop Tax Preparation Software Sales"
+        }
+      ]
+    },
     {
       "date": "2026-12-26",
       "generated_at": "2026-12-26T10:48:03+00:00",
@@ -275,19 +671,6 @@
           "confidence": 0.925
         }
       ],
-      "removed_links": [],
-      "changed_links": []
-    },
-    {
-      "date": "2026-12-13",
-      "generated_at": "2026-12-13T06:22:57+00:00",
-      "previous_date": "2026-12-12",
-      "unique_links": 916,
-      "net_change": 0,
-      "new_count": 0,
-      "removed_count": 0,
-      "changed_count": 0,
-      "new_links": [],
       "removed_links": [],
       "changed_links": []
     }
