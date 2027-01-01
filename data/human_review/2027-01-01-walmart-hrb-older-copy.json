@@ -1,0 +1,13 @@
+{
+ "reviewed_on": "2027-01-01",
+ "decisions": [
+  {
+   "edge_id": 2424,
+   "source_ticker": "WMT",
+   "target_ticker": "HRB",
+   "type": "Exclusive Desktop Tax Preparation Software Sales",
+   "action": "reject",
+   "note": "A 2018 retail-shelf deal for tax software; retail and channel partnerships are not published as supply links. The two newer copies of this link were rejected on 12-07 and 12-23; this older copy still published it."
+  }
+ ]
+}
