@@ -185,7 +185,7 @@ def clean_company_name(name):
 
     stopwords = [
         r'\bInc\.?(?=\s|,|$)', r'\bCorp\.?(?=\s|,|$)', r'\bCorporation\b', r'\bCompany\b',
-        r'\bLLC\b', r'\bPlc\b', r'\bLtd\.?(?=\s|,|$)', r'\bCommon Stock\b',
+        r'\bLLC\b', r'\bPlc\b', r'\bPBC\b', r'\bLtd\.?(?=\s|,|$)', r'\bCommon Stock\b',
         r'\bClass A\b', r'\bClass B\b', r'\bOrdinary Shares\b', r'\bTrust\b',
         r'\bHoldings\b', r'\bHolding\b', r'\bGroup\b', r'\bS A\b', r'\bAG\b'
     ]

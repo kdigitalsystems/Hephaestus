@@ -250,7 +250,7 @@ UNSAFE_SINGLE_WORDS = {
 
 # Legal forms the name cleaner leaves on foreign listings ("Embraer S.A.").
 LEGAL_SUFFIXES = (("s", "a"), ("n", "v"), ("a", "g"), ("s", "e"), ("s", "p", "a"), ("sa",), ("nv",), ("ag",), ("se",),
-                  ("spa",), ("plc",), ("ltd",), ("limited",), ("co",), ("inc",), ("corp",), ("llc",), ("ab",), ("asa",), ("oyj",))
+                  ("spa",), ("plc",), ("ltd",), ("limited",), ("co",), ("inc",), ("corp",), ("llc",), ("pbc",), ("ab",), ("asa",), ("oyj",))
 # A one-word name followed by another capitalised word is part of a longer proper noun
 # ("Joint Venture", "Korea Electric") unless that word is a legal form, and one after a
 # possessive is a common noun ("our Founder and CEO").
