@@ -22,6 +22,7 @@ from evidence_quality import (  # noqa: F401  (mentions_company is re-exported f
     is_endpoint_label,
     mentions_company,
     normalize_for_alias_match,
+    product_without_hedging,
     strong_aliases,
     is_role_label,
     requires_source_evidence,
@@ -421,7 +422,7 @@ def normalize_review(raw, fixed_direction=False):
         "customer_side": customer_side,
         "confidence": confidence,
         "relationship_type": relationship_type,
-        "product": product,
+        "product": product_without_hedging(product),  # "" keeps the edge's own product
         "reason": reason,
         "direction_fixed": bool(fixed_direction),
     }

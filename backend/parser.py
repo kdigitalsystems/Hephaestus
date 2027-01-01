@@ -2,8 +2,10 @@ import json
 import os
 import re
 import ollama
-from pydantic import BaseModel, Field, ValidationError, field_validator
+from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 from typing import List, Optional
+
+from evidence_quality import product_without_hedging
 
 # Validated in Python, not via a JSON-schema `pattern`: Ollama compiles the schema
 # into a llama.cpp grammar, and its regex subset rejected `\S`, so every request
@@ -67,6 +69,12 @@ class Dependency(BaseModel):
         if PLACEHOLDER.match(value):
             raise ValueError("a placeholder copied from the prompt is not a value")
         return value
+
+    @model_validator(mode="after")
+    def product_is_not_a_guess(self):
+        # "Not specified ..., but likely ..." is not a product; the type alone says what is known.
+        self.product = product_without_hedging(self.product) or self.dependency_type
+        return self
 
     @field_validator("evidence_source_url")
     @classmethod

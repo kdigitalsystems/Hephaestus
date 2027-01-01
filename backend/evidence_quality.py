@@ -484,6 +484,52 @@ def is_endpoint_label(product: object, *nodes: object) -> bool:
     return False
 
 
+# --- A product text that is the model saying it does not know ------------------------
+#
+# "Not specified in the provided context, but likely software or services given Tucows'
+# industry" was published as what Tucows sells EchoStar.
+NO_PRODUCT = re.compile(
+    r"^\$?\s*(?:none|n/?a|unknown|unspecified|uncertain|not applicable)\W*$"
+    r"|^\(?(?:not\s+(?:specified|mentioned|explicitly|directly|stated|provided|disclosed|identified|applicable)\b"
+    r"|none\s+(?:specified|mentioned|provided|\()|n/a\b|unspecified\b|unknown\s+(?:product|service)"
+    r"|no\s+(?:specific\s+)?(?:product|service)[\w/]*\s+(?:information|mentioned|specified)\b"
+    r"|(?:services\s+or\s+products|products\s+or\s+services)\b"
+    r"|specific\s+products?(?:/services?)?(?=\s+(?:used|provided|supplied|sold)\s+by\b|$))"
+    r"|\(specifically\s+mentioning\b[^)]*\bor\b"  # "(specifically mentioning medical devices or pharmaceuticals)"
+    r"|\bamount\s+(?:not\s+specified|unknown)\b"
+    r"|,?\s+but\s+(?:likely|probably|possibly|it\s+seems)\b"
+    r"|\bin\s+the\s+(?:provided|given)\s+(?:context|evidence|excerpt|text)\b"
+    r"|\bnot\s+mentioned\s+in\s+the\s+(?:text|excerpt|context)\b"
+    r"|\bgeneric\s+due\s+to\s+lack\b|\bis\s+not\s+a\s+product\s+or\s+service\b",
+    re.IGNORECASE,
+)
+# An aside about the model's own doubt beside a real name: "... software produced by Microsoft
+# (specifically not mentioned but inferred from the context)".
+HEDGE_ASIDE = re.compile(
+    r"\s*\((?:[^()]*\b(?:not\s+(?:specified|mentioned|named|stated|disclosed|described|identified)|unspecified|unknown"
+    r"|presum\w*|likely|probably|possibly|potentially|implied|inferred|assumed|specifically\s+mention\w*)\b[^()]*"
+    r"|specific\s+product)\)",
+    re.IGNORECASE,
+)
+# What is left of "commercialization of product (not specified)" names nothing.
+EMPTY_PRODUCT = re.compile(
+    r"^(?:(?:the|a|an|various|certain|some|commercialization\s+of|sale\s+of|supply\s+of)\s+)*(?:products?|services?|items?|goods)$",
+    re.IGNORECASE,
+)
+
+
+def product_without_hedging(product: object) -> str:
+    """The product text with a model's guesswork taken out: "" when nothing real is left,
+    and the text exactly as given when there is none."""
+    text = str(product or "")
+    if NO_PRODUCT.search(text.strip()):
+        return ""
+    stripped = HEDGE_ASIDE.sub("", text)
+    if stripped == text:
+        return text
+    stripped = " ".join(stripped.split()).strip(" ,;/-")
+    return "" if EMPTY_PRODUCT.match(stripped) else stripped
+
 
 # --- Does an excerpt that names only one company still support the edge? -------------
 #

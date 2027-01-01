@@ -1,5 +1,5 @@
 {
- "about": "Every stored customer-concentration link that carries a disclosed share in data/edge_review_decisions.json on 2026-10-10: the 166 approved links (119 of them with two or more percentages in the sentence) and the 16 rejected ones, each sentence read by hand. label = the share the sentence gives THAT customer for the current year; null = no share can be attributed to it (a joint, aggregate or range figure, a prior-year-only table cell, a name collision, a percentage that is not a revenue share); \"unconfirmed\" = the stored excerpt starts mid-sentence. kind: ok | floor (\"more than 10%\") | wrong_value (the stored share belongs to another customer or year) | joint | aggregate | range | prior_year | collision | not_a_share | not_a_customer | unconfirmed. stored is what was published, status the stored review status. Sentences are from SEC 10-K and 20-F filings; the universe lists the tracked companies the reader can find in them. The labels were also the rules' tuning set, so the reader's score on them is a ceiling.",
+ "about": "Every stored customer-concentration link that carries a disclosed share in data/edge_review_decisions.json on 2026-10-10: the 166 approved links (119 of them with two or more percentages in the sentence) and the 16 rejected ones, each sentence read by hand. label = the share the sentence gives THAT customer for the current year; null = no share can be attributed to it (a joint, aggregate or range figure, a prior-year-only table cell, a name collision, a percentage that is not a revenue share, or one of a single product, revenue line, business or airport rather than of the company's revenue); \"unconfirmed\" = the stored excerpt starts mid-sentence. kind: ok | floor (\"more than 10%\") | wrong_value (the stored share belongs to another customer or year) | joint | aggregate | range | prior_year | collision | not_a_share | not_a_customer | part_base | unconfirmed. stored is what was published, status the stored review status. Sentences are from SEC 10-K and 20-F filings; the universe lists the tracked companies the reader can find in them. The labels were also the rules' tuning set, so the reader's score on them is a ceiling.",
  "universe": [
   {
    "name": "ARKO Corp. Common Stock",
@@ -584,9 +584,9 @@
    "customer_ticker": "CAH",
    "status": "approved",
    "stored": 22.0,
-   "label": 22.0,
-   "kind": "ok",
-   "why": "McKesson, Cardinal and Cencora: 48%, 22% and 24% (of one product line)",
+   "label": null,
+   "kind": "part_base",
+   "why": "22% of ARISTADA and ARISTADA INITIO gross sales: a share of one drug family's sales, not of Alkermes' revenue",
    "sentence": "Product sales of ARISTADA and ARISTADA INITIO during the year ended December 31, 2025 to McKesson Corporation, Cardinal Health and Cencora represented approximately 48%, 22% and 24%, respectively, of total ARISTADA and ARISTADA INITIO gross sales."
   },
   {
@@ -597,9 +597,9 @@
    "customer_ticker": "COR",
    "status": "approved",
    "stored": 24.0,
-   "label": 24.0,
-   "kind": "ok",
-   "why": "",
+   "label": null,
+   "kind": "part_base",
+   "why": "24% of ARISTADA and ARISTADA INITIO gross sales: one drug family's sales, not Alkermes' revenue",
    "sentence": "Product sales of ARISTADA and ARISTADA INITIO during the year ended December 31, 2025 to McKesson Corporation, Cardinal Health and Cencora represented approximately 48%, 22% and 24%, respectively, of total ARISTADA and ARISTADA INITIO gross sales."
   },
   {
@@ -766,9 +766,9 @@
    "customer_ticker": "BULL",
    "status": "approved",
    "stored": 74.0,
-   "label": 74.0,
-   "kind": "ok",
-   "why": "Webull: 74% of crypto services revenue (a segment), 2024 first",
+   "label": null,
+   "kind": "part_base",
+   "why": "74% of Crypto services revenue: one revenue line, not Bakkt's revenue",
    "sentence": "For example, Webull, which represented approximately 74% and 73% of our Crypto services revenue in the years ended December 31, 2024 and 2023, respectively, did not renew its agreement with us after the term of the agreement ended on June 14, 2025."
   },
   {
@@ -1247,9 +1247,9 @@
    "customer_ticker": "NEE",
    "status": "approved",
    "stored": 10.0,
-   "label": 10.0,
-   "kind": "floor",
-   "why": "\"each accounted for 10% or more of our modules business net sales\"",
+   "label": null,
+   "kind": "part_base",
+   "why": "\"10% or more of our modules business net sales\": the sentence gives the share of one business, not of First Solar's net sales",
    "sentence": "During 2025, Silicon Ranch Corporation and NextEra Energy each accounted for 10% or more of our modules business net sales."
   },
   {
@@ -2040,9 +2040,9 @@
    "customer_ticker": "AAL",
    "status": "approved",
    "stored": 13.8,
-   "label": 13.7,
-   "kind": "wrong_value",
-   "why": "\"In 2023, 2024, and 2025 ... 13.8%, 10.1%, and 13.7%, respectively\": the years run oldest first, so the current year is the last figure",
+   "label": null,
+   "kind": "part_base",
+   "why": "13.7% of the Montego Bay airport's revenues: one airport, not Grupo Aeroportuario del Pacifico's revenue",
    "sentence": "In 2023, 2024, and 2025, revenues from American Airlines and its passengers represented 13.8%, 10.1%, and 13.7%, respectively, of the sum of aeronautical and non-aeronautical revenues for the Montego Bay airport."
   },
   {
@@ -2053,9 +2053,9 @@
    "customer_ticker": "JBLU",
    "status": "approved",
    "stored": 25.6,
-   "label": 25.4,
-   "kind": "wrong_value",
-   "why": "same: 2023, 2024, 2025 = 25.6%, 24.9%, 25.4%",
+   "label": null,
+   "kind": "part_base",
+   "why": "25.4% of Kingston airport's revenues: one airport, not Grupo Aeroportuario del Pacifico's revenue",
    "sentence": "In 2023, 2024, and 2025, revenues from JetBlue Airways Corporation and its passengers represented 25.6%, 24.9%, and 25.4%, respectively, of the sum of aeronautical and non-aeronautical revenues for Kingston airport."
   },
   {
@@ -2625,9 +2625,9 @@
    "customer_ticker": "EXPE",
    "status": "approved",
    "stored": 34.0,
-   "label": 34.0,
-   "kind": "ok",
-   "why": "\"Expedia Group, including brands Expedia, Hotels.com, Wotif and Vrbo, in the aggregate\": the parent and its own brands",
+   "label": null,
+   "kind": "part_base",
+   "why": "34% of Referral Revenue: one revenue line, not trivago's revenue",
    "sentence": "Certain brands affiliated as of the date hereof with our majority shareholder, Expedia Group, including brands Expedia, Hotels.com, Wotif and Vrbo, in the aggregate, accounted for 34% of our Referral Revenue for the year ended December 31, 2025."
   },
   {
