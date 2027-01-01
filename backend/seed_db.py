@@ -1,4 +1,5 @@
 import os
+import re
 import argparse
 from database import SessionLocal, init_db
 from models import Node
@@ -38,6 +39,20 @@ def get_alpaca_credentials():
 # re-seeded database, and every reviewed link to them with it.
 VALID_EXCHANGES = ("NASDAQ", "NYSE", "ARCA", "BATS", "TXSE")
 
+# Alpaca lists the companies that moved to TXSE (Energy Transfer, Sunoco, USA Compression,
+# Dillard's) as not marginable, so there the name decides instead: common stock or common units,
+# which leaves out Dillard's capital securities.
+COMMON_EQUITY = re.compile(r"\bcommon\s+(?:stock|units?)\b", re.IGNORECASE)
+
+
+def passes_quality_filter(asset):
+    """Tradable, and marginable unless it is common equity on TXSE."""
+    if not asset.get("tradable"):
+        return False
+    if asset.get("marginable"):
+        return True
+    return asset.get("exchange") == "TXSE" and bool(COMMON_EQUITY.search(str(asset.get("name") or "")))
+
 
 def new_company_nodes(assets, existing_tickers):
     """The Node rows for the assets worth adding, and a count of what was skipped per exchange.
@@ -69,8 +84,8 @@ def new_company_nodes(assets, existing_tickers):
             skipped_exchanges[exchange or "(none)"] = skipped_exchanges.get(exchange or "(none)", 0) + 1
             continue
 
-        # 3. The Quality Filter: Must be marginable and tradable
-        if not asset.get("marginable") or not asset.get("tradable"):
+        # 3. The Quality Filter
+        if not passes_quality_filter(asset):
             continue
 
         # 4. Final check: Is it new to us?
