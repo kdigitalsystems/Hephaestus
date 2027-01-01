@@ -45,13 +45,21 @@ def test_an_asset_on_an_unknown_exchange_is_skipped_not_fatal():
 def test_companies_that_moved_to_the_texas_exchange_are_kept():
     """Energy Transfer and USA Compression moved from NYSE to TXSE; a database re-seeded without them
     lost ET -> BP, Caterpillar -> USAC and Cummins -> USAC, all reviewed and approved."""
+    # As Alpaca returned them on 2027-01-01: every one of them marked not marginable.
     assets = [
-        asset("ET", "Energy Transfer LP Common Units", exchange="TXSE"),
-        asset("USAC", "USA COMPRESSION PARTNERS LP", exchange="TXSE"),
-        asset("ET-PI", "Energy Transfer LP Preferred Units", exchange="TXSE"),
+        asset(symbol, name, exchange="TXSE", marginable=False)
+        for symbol, name in (
+            ("ET", "Energy Transfer LP Common Units"),
+            ("SUN", "Sunoco LP Common Units"),
+            ("SUNC", "SunocoCorp LLC Common Units"),
+            ("USAC", "USA Compression Partners, LP Common Units"),
+            ("DDS", "Dillard's, Inc. Class A Common Stock"),
+            ("DDT", "Dillard's, Inc. 7.50% Capital Securities"),
+            ("ET-PI", "Energy Transfer LP Preferred Units"),
+        )
     ]
     nodes, skipped = seed_db.new_company_nodes(assets, set())
-    assert [node.ticker for node in nodes] == ["ET", "USAC"]
+    assert [node.ticker for node in nodes] == ["ET", "SUN", "SUNC", "USAC", "DDS"]
     assert skipped == {}
 
 
@@ -95,6 +103,8 @@ def test_the_library_would_have_rejected_the_whole_list():
         (asset("NONE", "No Exchange Inc.", exchange=None), False),
         (asset("NOMG", "Not Marginable Inc.", marginable=False), False),
         (asset("NOTR", "Not Tradable Inc.", tradable=False), False),
+        (asset("NYNM", "New York Example Inc. Common Stock", exchange="NYSE", marginable=False), False),
+        (asset("TXNT", "Texas Example Inc. Common Stock", exchange="TXSE", tradable=False), False),
         (asset("NYSX", "New York Example Inc.", exchange="NYSE"), True),
         (asset("ARCX", "Arca Example ETF", exchange="ARCA"), True),
         (asset("BTSX", "Bats Example Inc.", exchange="BATS"), True),
