@@ -15,10 +15,10 @@ from evidence_quality import (
     bound_by_generic_word,
     evidence_direction,
     evidence_support,
+    has_hedged_product,
     has_non_supply_relationship,
     is_endpoint_label,
     is_role_label,
-    product_without_hedging,
     register_company_names,
     requires_source_evidence,
     unsupported_ai_evidence,
@@ -487,7 +487,7 @@ def audit_database(fail_on_warnings=False):
         reciprocal_duplicate_edges = contested_reciprocal_edges(published_edges)
         foundry_direction_edges = [edge for edge in published_edges if backwards_foundry_edge(edge)]
         industry_product_edges = [edge for edge in published_edges if endpoint_label_as_product(edge)]
-        hedged_product_edges = [edge for edge in published_edges if edge.product and product_without_hedging(edge.product) != edge.product]
+        hedged_product_edges = [edge for edge in published_edges if has_hedged_product(edge.product, edge.dependency_type)]
         reversed_share_edges = [edge for edge in published_edges if edge.revenue_share is not None and share_stated_by_customer(edge)]
         generic_entity_edges = [
             edge for edge in published_edges

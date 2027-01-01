@@ -1,0 +1,37 @@
+{
+ "reviewed_on": "2026-12-31",
+ "decisions": [
+  {
+   "edge_id": 4366,
+   "source_ticker": "INTC",
+   "target_ticker": "VRT",
+   "type": "operational supply-chain dependency",
+   "action": "reverse",
+   "note": "Vertiv provides the liquid cooling infrastructure for Intel's Gaudi3 accelerator, so Vertiv is the supplier."
+  },
+  {
+   "edge_id": 4075,
+   "source_ticker": "ANDE",
+   "target_ticker": "GPRE",
+   "type": "Grain Elevators Sale",
+   "action": "reject",
+   "note": "An asset sale, not supply: Green Plains sold 12 grain elevators to The Andersons in 2012."
+  },
+  {
+   "edge_id": 3653,
+   "source_ticker": "SBSW",
+   "target_ticker": "GFI",
+   "type": "Raw Materials",
+   "action": "reject",
+   "note": "A spin-off, not supply: three mines moved from Gold Fields to Sibanye."
+  },
+  {
+   "edge_id": 4208,
+   "source_ticker": "ATS",
+   "target_ticker": "EVC",
+   "type": "Revenue Generation",
+   "action": "reject",
+   "note": "\"ATS revenue\" is Entravision's own advertising-technology segment, not the company ATS Corporation."
+  }
+ ]
+}

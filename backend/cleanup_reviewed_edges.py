@@ -34,6 +34,7 @@ from customer_concentration import filer_documented_direction
 from evidence_quality import (
     evidence_direction,
     evidence_support,
+    has_hedged_product,
     has_usable_evidence,
     product_without_hedging,
     register_company_names,
@@ -184,11 +185,9 @@ def correct_foundry_direction(session, counts):
 def repair_hedged_products(session, counts):
     """A model's "Not specified ..., but likely ..." is not a product (TCX -> EchoStar)."""
     for edge in session.query(Edge).filter(Edge.review_status != "rejected").all():
-        if not edge.product:
+        if not has_hedged_product(edge.product, edge.dependency_type):
             continue
         product = product_without_hedging(edge.product)
-        if product == edge.product:
-            continue
         if not product and edge.revenue_share is not None and edge.source_node is not None:
             product = describe_share(edge.revenue_share, edge.source_node.ticker)
         # The frontend hides a product equal to the relationship type.

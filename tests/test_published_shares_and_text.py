@@ -343,3 +343,35 @@ def test_extraction_does_not_keep_a_guess_as_the_product():
         product="Not specified in the text", evidence_excerpt="software produced by Oracle, Microsoft and others", confidence_score=0.9,
     )
     assert dependency.product == "Infrastructure software"
+
+
+@pytest.mark.parametrize("stored, expected", [
+    ("(likely) not specified", ""),
+    ("Widgets ((presumably) unknown)", "Widgets"),
+    ("Sensors (likely) (not specified)", "Sensors"),
+])
+def test_a_repaired_product_is_not_still_a_guess(stored, expected):
+    """Taking out one aside can uncover another; the audit would flag what was left."""
+    assert product_without_hedging(stored) == expected
+    assert product_without_hedging(expected) == expected
+
+
+def test_a_label_that_says_none_does_not_block_the_publish(pipeline_db):
+    """32 stored links are labelled "none". All are rejected today, but one approval would have
+    left the label as the product, which the audit gate then refused on every nightly run."""
+    from audit_data_quality import audit_database
+    from cleanup_reviewed_edges import cleanup_reviewed_edges
+
+    session = pipeline_db()
+    n = companies(session, ("ODC", "Oil-Dri Corporation of America", "Specialty Chemicals"),
+                  ("TGT", "Target Corporation", "Discount Stores"))
+    edge = Edge(source_id=n["ODC"].id, target_id=n["TGT"].id, dependency_type="none", product="Not specified",
+                review_status="approved", review_note=CONSENSUS,
+                source_url="https://example.com/article", evidence_excerpt="Oil-Dri supplies cat litter to Target.")
+    session.add(edge)
+    session.commit()
+
+    cleanup_reviewed_edges()
+    audit_database(fail_on_warnings=True)
+    stored = pipeline_db().get(Edge, edge.id)
+    assert (stored.review_status, stored.product) == ("approved", "none"), "the label is the product: the site hides it"

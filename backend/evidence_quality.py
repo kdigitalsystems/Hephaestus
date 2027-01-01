@@ -520,8 +520,23 @@ EMPTY_PRODUCT = re.compile(
 
 def product_without_hedging(product: object) -> str:
     """The product text with a model's guesswork taken out: "" when nothing real is left,
-    and the text exactly as given when there is none."""
+    and the text exactly as given when there is none. Taking out one aside can uncover
+    another, so it is repeated until nothing changes."""
     text = str(product or "")
+    while (cleaned := _without_one_hedge(text)) != text:
+        text = cleaned
+    return text
+
+
+def has_hedged_product(product: object, label: object) -> bool:
+    """A product text that is the model's guesswork. A product equal to the link's label is how
+    "no product" is stored (the site hides it), whatever the label says. The audit gate and the
+    cleanup that repairs for it both ask this, so the gate cannot flag what cleanup leaves."""
+    text = str(product or "")
+    return bool(text) and text != str(label or "") and product_without_hedging(text) != text
+
+
+def _without_one_hedge(text: str) -> str:
     if NO_PRODUCT.search(text.strip()):
         return ""
     stripped = HEDGE_ASIDE.sub("", text)
