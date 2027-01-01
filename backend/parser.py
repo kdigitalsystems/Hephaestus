@@ -32,6 +32,21 @@ def ollama_chat(**kwargs):
     """`ollama.chat` has no timeout; a hung request would stall the whole queue."""
     return ollama.Client(timeout=EXTRACTION_TIMEOUT_SECONDS).chat(**kwargs)
 
+# Whatever the model can copy out of the prompt ends up on the site. The example row used
+# to read "dependency_type": "Raw Materials", "product": "Lithium", and rule 7 said to use
+# "Advanced Silicon Fabrication" instead of "Customer". Both were copied onto unrelated
+# links: PepsiCo -> Yum! Brands as "Lithium", and 104 links labelled "Advanced Silicon
+# Fabrication", 77 of them with nothing about chips in the excerpt. The example now holds
+# only <placeholders>, and a placeholder that comes back is not a value.
+OUTPUT_EXAMPLE = (
+    '{"dependencies": [{"source_company": "<supplier>", "source_ticker": null, "target_company": "<customer>", '
+    '"target_ticker": null, "dependency_type": "<what is supplied>", "product": "<the specific product or service>", '
+    '"evidence_excerpt": "<a sentence copied from the source text>", '
+    '"evidence_source_url": "<the URL in that SOURCE header, or null>", "confidence_score": 0.9}]}'
+)
+PLACEHOLDER = re.compile(r"^\s*<[^<>]*>\s*$")
+
+
 class Dependency(BaseModel):
     source_company: str = Field(min_length=2, description="The name of the supplier or provider.")
     target_company: str = Field(min_length=2, description="The name of the customer or receiver.")
@@ -46,10 +61,18 @@ class Dependency(BaseModel):
     )
     confidence_score: float = Field(ge=0.0, le=1.0, description="Confidence from 0.0 to 1.0.")
 
+    @field_validator("source_company", "target_company", "dependency_type", "product", "evidence_excerpt")
+    @classmethod
+    def not_a_placeholder_from_the_prompt(cls, value):
+        if PLACEHOLDER.match(value):
+            raise ValueError("a placeholder copied from the prompt is not a value")
+        return value
+
     @field_validator("evidence_source_url")
     @classmethod
     def source_url_must_be_http(cls, value):
-        if value is None:
+        if value is None or PLACEHOLDER.match(value):
+            # A copied placeholder means "no URL", like null: the relationship is still usable.
             return None
         if not SOURCE_URL_PATTERN.match(value):
             raise ValueError("evidence_source_url must be a single http(s) URL")
@@ -111,15 +134,8 @@ def salvage_dependencies(raw) -> list:
     return found
 
 
-def extract_dependencies(text: str, target_name: str = "the target company", target_ticker: str = "", model_name: str = None) -> dict:
-    """
-    Passes raw scraped text to the local Ollama model.
-    Uses strict ego-centric instructions when a target is provided.
-    Returns {"dependencies": [...]} and, when the model call itself failed,
-    an additional "error" message so callers can tell "nothing found" from "broken".
-    """
-    model_name = model_name or DEFAULT_EXTRACTION_MODEL
-
+def extraction_messages(text: str, target_name: str = "the target company", target_ticker: str = "") -> list:
+    """The system and user messages for one extraction. Nothing in them is a value to copy."""
     has_target = target_name and target_name != "the target company"
     target_label = f"{target_name} ({target_ticker})" if target_ticker else target_name
 
@@ -129,8 +145,8 @@ def extract_dependencies(text: str, target_name: str = "the target company", tar
         if has_target
         else "Extract only clearly stated B2B supply chain links. Ignore tangential company mentions."
     )
-    
-    SYSTEM_PROMPT = f"""
+
+    system_prompt = f"""
     You are a Wall Street Equity Analyst researching {target_label}. 
     Your job is to extract modern B2B supply chain links from the provided source text.
 
@@ -141,13 +157,13 @@ def extract_dependencies(text: str, target_name: str = "the target company", tar
     4. IGNORE venture capital, funding rounds, or acquisitions.
     5. FOCUS ON CORE OPERATIONS: Extract physical suppliers, raw material providers, manufacturing partners, logistics partners, and critical enterprise software/infrastructure.
     6. The source_company MUST be the supplier/provider. The target_company MUST be the customer/receiver.
-    7. dependency_type must describe what is supplied, not a role label. Use "Advanced Silicon Fabrication" instead of "Customer".
+    7. dependency_type must say what is supplied in two to five words, in the source text's own words for the goods or service. Never a role label such as "Customer" or "Supplier".
     8. If the supplier is a private company, still extract it only when the relationship is explicit.
     9. evidence_excerpt must quote the provided source text. evidence_source_url must copy the exact HTTP URL from that SOURCE header, or be null if the header has no URL.
     10. source_ticker and target_ticker must be null unless that exact ticker symbol appears in the source text. Never guess a ticker from a company name.
 
-    Output JSON:
-    {{"dependencies": [{{"source_company": "Supplier Name", "source_ticker": null, "target_company": "Customer Name", "target_ticker": null, "dependency_type": "Raw Materials", "product": "Lithium", "evidence_excerpt": "Supplier Name provides lithium to Customer Name.", "evidence_source_url": "https://example.com/source", "confidence_score": 0.9}}]}}
+    Output JSON. Each <...> describes a value to take from the source text; never output a placeholder itself:
+    {OUTPUT_EXAMPLE}
     """
 
     user_prompt = f"""
@@ -156,6 +172,21 @@ def extract_dependencies(text: str, target_name: str = "the target company", tar
     Text to analyze:
     {text}
     """
+    return [
+        {'role': 'system', 'content': system_prompt},
+        {'role': 'user', 'content': user_prompt},
+    ]
+
+
+def extract_dependencies(text: str, target_name: str = "the target company", target_ticker: str = "", model_name: str = None) -> dict:
+    """
+    Passes raw scraped text to the local Ollama model.
+    Uses strict ego-centric instructions when a target is provided.
+    Returns {"dependencies": [...]} and, when the model call itself failed,
+    an additional "error" message so callers can tell "nothing found" from "broken".
+    """
+    model_name = model_name or DEFAULT_EXTRACTION_MODEL
+    messages = extraction_messages(text, target_name, target_ticker)
 
     parsed_data = None
     problem = ""
@@ -163,10 +194,7 @@ def extract_dependencies(text: str, target_name: str = "the target company", tar
         try:
             response = ollama_chat(
                 model=model_name,
-                messages=[
-                    {'role': 'system', 'content': SYSTEM_PROMPT},
-                    {'role': 'user', 'content': user_prompt}
-                ],
+                messages=messages,
                 format=ExtractionResult.model_json_schema(),
                 options={"num_predict": EXTRACTION_MAX_TOKENS},
             )

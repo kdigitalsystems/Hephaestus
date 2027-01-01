@@ -285,6 +285,25 @@ def deterministic_review(edge):
                 "reason": f"The evidence excerpt does not support this link: {reason}.",
             }
 
+    # Before the two holds below, not after them: this rule rejects the link whatever the
+    # excerpt says, and the site cannot publish a financial or real-estate company at all,
+    # so holding it only costs a person a click. 39 of the 363 held links a person read in
+    # December 2026 were of this kind ("NXP" read as a Nuveen bond fund, "NATO" as an ETF,
+    # an article quoting a Goldman Sachs analyst), held because the excerpt did not name
+    # both companies or read backwards. None was a link to keep.
+    bad_nodes = [node for node in (edge.source_node, edge.target_node) if is_non_operating_vehicle(node)]
+    if bad_nodes:
+        names = ", ".join(f"{node.ticker} {node.name}" for node in bad_nodes)
+        return {
+            "action": "reject",
+            "supplier_side": "neither",
+            "customer_side": "neither",
+            "confidence": 0.96,
+            "relationship_type": edge.dependency_type or "Non-operating financial vehicle",
+            "product": edge.product or "",
+            "reason": f"Non-operating financial vehicle or fund is not a useful operating supply-chain node: {names}.",
+        }
+
     if requires_source_evidence(edge.source_url) and not (
         mentions_company(edge.evidence_excerpt, edge.source_node)
         and mentions_company(edge.evidence_excerpt, edge.target_node)
@@ -298,19 +317,6 @@ def deterministic_review(edge):
         if direction == "backward":
             # The models approve these with consistent reasoning; the wording says otherwise.
             return held_review(edge, f'The excerpt describes the opposite direction ("{phrase[:150]}"); held for a human to reverse.')
-
-    bad_nodes = [node for node in (edge.source_node, edge.target_node) if is_non_operating_vehicle(node)]
-    if bad_nodes:
-        names = ", ".join(f"{node.ticker} {node.name}" for node in bad_nodes)
-        return {
-            "action": "reject",
-            "supplier_side": "neither",
-            "customer_side": "neither",
-            "confidence": 0.96,
-            "relationship_type": edge.dependency_type or "Non-operating financial vehicle",
-            "product": edge.product or "",
-            "reason": f"Non-operating financial vehicle or fund is not a useful operating supply-chain node: {names}.",
-        }
 
     if has_non_supply_relationship(edge.dependency_type, edge.product, edge.evidence_excerpt):
         return {

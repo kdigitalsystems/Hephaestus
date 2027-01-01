@@ -233,7 +233,10 @@ def reopen_cleared_rejections(session, counts):
         hold_for_human(edge, counts, "reopened_after_rule_fix", f"reopened after an evidence-rule fix: {reason}")
 
 
-VEHICLE_REJECTION = re.compile(r"^Ollama (?:consensus )?review: Non-operating financial vehicle or fund is not a useful")
+HELD_VEHICLE_NOTE = "Automated cleanup: the site does not link funds, trusts, banks and other financial companies, REITs or blank-check companies"
+VEHICLE_REJECTION = re.compile(
+    rf"^(?:Ollama (?:consensus )?review: Non-operating financial vehicle or fund is not a useful|{re.escape(HELD_VEHICLE_NOTE)})"
+)
 
 
 def reopen_wrong_vehicle_rejections(session, counts):
@@ -251,7 +254,10 @@ def reopen_wrong_vehicle_rejections(session, counts):
 
     rejected = session.query(Edge).filter(
         Edge.review_status == "rejected",
-        Edge.review_note.like("Ollama%Non-operating financial vehicle%"),
+        or_(
+            Edge.review_note.like("Ollama%Non-operating financial vehicle%"),
+            Edge.review_note.like(f"{HELD_VEHICLE_NOTE}%"),
+        ),
     ).all()
     for edge in rejected:
         if not VEHICLE_REJECTION.match(str(edge.review_note or "")):
@@ -268,12 +274,15 @@ def reopen_wrong_vehicle_rejections(session, counts):
 
 
 def reject_held_junk(session, counts):
-    """Links waiting for a person whose excerpt the evidence rules call junk.
+    """Links waiting for a person that the rules reject without reading further.
 
-    Hundreds of links were held before those rules existed ("Evidence excerpt does not
-    name both companies"); the ones that are plainly junk should not cost a person a
-    click. Anything the rules find doubtful stays in the queue.
+    Hundreds of links were held before the evidence rules existed ("Evidence excerpt does
+    not name both companies"); the ones whose excerpt is plainly junk, or whose other end
+    is a fund or a bank, should not cost a person a click. Anything the rules find
+    doubtful stays in the queue.
     """
+    from review_edges_with_ollama import is_non_operating_vehicle  # imports the Ollama client; only this step needs it
+
     # The pipeline's session does not autoflush; without this the query cannot see the
     # holds made earlier in this same run.
     session.flush()
@@ -282,6 +291,17 @@ def reject_held_junk(session, counts):
         Edge.review_note.like(f"{HELD_NOTE_PREFIX}%"),
     ).all()
     for edge in held:
+        # The review step rejects these before it holds anything; the ones held before it
+        # did (34 for an excerpt that named one company, 5 for backward wording) are the
+        # backlog. A person's verdict is never pending, so none is touched here.
+        vehicles = [node for node in (edge.source_node, edge.target_node) if is_non_operating_vehicle(node)]
+        if vehicles:
+            names = ", ".join(f"{node.ticker} {node.name}" for node in vehicles)
+            edge.review_status = "rejected"
+            edge.review_note = f"{HELD_VEHICLE_NOTE}: {names}."[:1000]
+            edge.reviewed_at = datetime.now(timezone.utc)
+            counts["rejected_held_vehicle"] = counts.get("rejected_held_vehicle", 0) + 1
+            continue
         if not requires_source_evidence(edge.source_url) or filer_documented_direction(edge):
             continue
         if not has_usable_evidence(edge.evidence_excerpt):
