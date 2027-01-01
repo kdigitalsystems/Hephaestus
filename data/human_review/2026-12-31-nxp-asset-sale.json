@@ -1,0 +1,13 @@
+{
+ "reviewed_on": "2026-12-31",
+ "decisions": [
+  {
+   "edge_id": 389,
+   "source_ticker": "MRVL",
+   "target_ticker": "NXPI",
+   "type": "Raw Materials Supplier",
+   "action": "reject",
+   "note": "An asset sale, not supply: NXP bought Marvell's wireless connectivity business in 2019. The 'nxp' alias reopens this link, so it is rejected here before a model can judge it."
+  }
+ ]
+}

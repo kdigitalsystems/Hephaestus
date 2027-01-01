@@ -376,6 +376,9 @@ KNOWN_ALIASES = {
     # Services", "hosted on Microsoft Azure"); supplier_dependence.py reads the same names.
     "AMZN": ("amazon web services", "aws"),
     "MSFT": ("azure",),
+    # "IDMs such as Intel, NXP, STMicroelectronics ... outsource to TSMC". The ticker is
+    # NXPI (NXP is a bond fund), and three letters is too short for the first-word handle.
+    "NXPI": ("nxp",),
 }
 
 

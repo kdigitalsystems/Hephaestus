@@ -715,13 +715,41 @@ KNOWN_NAME_ALIASES = {
     "3m": {"MMM"},
 }
 
+# Capitals a text uses for one company or body that are another company's ticker, mapped to
+# the ticker of the one meant (None: not listed here). The ticker NXP is a Nuveen bond
+# fund; BYD, CATL, GIC and SAIL are companies not listed here under that name; CIA, NASA
+# and NATO are not companies; LINE is the messaging app, not Lineage.
+NAMES_THAT_ARE_ANOTHERS_TICKER = {
+    "NXP": "NXPI",
+    "BYD": None, "CATL": None, "CIA": None, "GIC": None, "LINE": None, "NASA": None, "NATO": None, "SAIL": None,
+}
+
+
+def only_spells_the_ticker(node, company_name):
+    """True when nothing but the ticker ties this name to the company, and that is not enough.
+
+    "IBM", "AMD" and "ACMR" are capitals, as tickers are, and "Arm" is how Arm Holdings'
+    own name starts. "Line", "Ramp" and "Self" are names that happen to spell the tickers
+    of Lineage, LiveRamp and Global Self Storage.
+    """
+    if is_private(node):  # a private company's "ticker" is its registry id
+        return False
+    word = clean_company_name(str(company_name))
+    if word.upper() != str(node.ticker or "").upper():
+        return False
+    first = re.sub(r"^the\s+", "", str(node.name or "").strip(), flags=re.IGNORECASE)
+    if re.split(r"[^A-Za-z0-9&]", first)[0].lower() == word.lower():
+        return False  # the company's own name starts with it ("Arm Holdings", "JD.com")
+    return not word.isupper() or word in NAMES_THAT_ARE_ANOTHERS_TICKER
+
 
 def name_consistent(node, company_name):
     """Reject a ticker match whose company name clearly names a different business.
 
     Accepts a fuzzy name match, a known trade-name alias, or an all-caps acronym that
     matches the company's initials (TSMC, IBM, AMD). Anything else - including
-    "Apple Inc." paired with Microsoft's ticker - is rejected.
+    "Apple Inc." paired with Microsoft's ticker, or a word that only spells a ticker
+    (see only_spells_the_ticker) - is rejected.
     """
     if not node or not company_name:
         return True
@@ -730,6 +758,8 @@ def name_consistent(node, company_name):
     actual = clean_company_name(str(node.name or "")).lower().strip()
     if not expected or not actual:
         return True
+    if only_spells_the_ticker(node, raw):
+        return False
     if fuzz.token_set_ratio(expected, actual) >= NAME_MATCH_MIN_SCORE:
         return True
     ticker = str(node.ticker or "").upper()
@@ -828,6 +858,12 @@ class EntityResolver:
             ]
             if len(named) == 1:
                 return named[0]
+
+        meant = NAMES_THAT_ARE_ANOTHERS_TICKER.get(clean_company_name(search_val))
+        if meant:
+            node = session.query(Node).filter(Node.ticker == meant).first()
+            if node:
+                return node
 
         node = session.query(Node).filter(Node.ticker == search_upper).first()
         if node:
