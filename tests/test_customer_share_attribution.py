@@ -67,8 +67,9 @@ def read_labelled(link):
 def test_the_reader_on_every_hand_labelled_link():
     """182 stored links read one by one. 40 of the 165 published ones carried a share that was not
     the customer's: another customer's figure from the same list, a joint, aggregate or range
-    figure, last year's cell, a name that is really "Southern Region". Every wrong link must come
-    out corrected or without a share, and every right one must keep its value."""
+    figure, last year's cell, a name that is really "Southern Region". Seven more (added later) were a
+    share of one product, airport or business. Every wrong link must come out corrected or without a
+    share, and every right one must keep its value."""
     wrong, lost, kept = [], [], 0
     expected_numbers = expected_none = 0
     for link in LABELS["links"]:
@@ -88,7 +89,7 @@ def test_the_reader_on_every_hand_labelled_link():
         kept += got == link["label"]
     assert not wrong, wrong
     assert not lost, lost
-    assert expected_numbers >= 140 and expected_none >= 35, (expected_numbers, expected_none)
+    assert expected_numbers >= 136 and expected_none >= 45, (expected_numbers, expected_none)
     assert kept == expected_numbers - len(KNOWN_DROPS)
 
 
@@ -98,7 +99,7 @@ def test_the_labelled_set_holds_the_wrong_rows_it_claims():
     wrong_stored = [link for link in published if link["stored"] != link["label"]]
     assert len(published) >= 160 and len(wrong_stored) >= 38
     kinds = {link["kind"] for link in wrong_stored}
-    assert {"wrong_value", "joint", "aggregate", "range", "prior_year", "collision", "not_a_share"} <= kinds
+    assert {"wrong_value", "joint", "aggregate", "range", "prior_year", "collision", "not_a_share", "part_base"} <= kinds
     assert {link["id"] for link in LABELS["links"] if link["label"] == "unconfirmed"} == {"DTIL>TGTX"}
 
 

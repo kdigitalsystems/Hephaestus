@@ -25,6 +25,7 @@ from customer_concentration import (
     SUPPLIER_TITLE_MARKER,
     describe_share,
     implausible_share,
+    share_stated_by_customer,
 )
 from sqlalchemy import or_
 
@@ -33,7 +34,9 @@ from customer_concentration import filer_documented_direction
 from evidence_quality import (
     evidence_direction,
     evidence_support,
+    has_hedged_product,
     has_usable_evidence,
+    product_without_hedging,
     register_company_names,
     requires_source_evidence,
     unsupported_ai_evidence,
@@ -60,7 +63,9 @@ def recheck_concentration_edges(session, counts):
     cell this year: Garmin distributes for Iridium, but "Marlink Group and Garmin, together
     represented approximately 10%") the share is cleared and the link stays. Evidence that no
     longer makes the company a customer with a share (a name that is really "Southern
-    Region") sends the edge back to review. A person's verdict, share included, stands.
+    Region") sends the edge back to review. A person's verdict, share included, stands,
+    except on a link they turned round: the share in the customer's own report is not one
+    of the supplier's revenue.
     """
     # Any edge carrying a disclosed share, whatever the panel relabelled it to: ROKU's
     # 81% survived for days as "operational supply chain dependency".
@@ -74,6 +79,10 @@ def recheck_concentration_edges(session, counts):
     for edge in edges:
         filer, customer = edge.source_node, edge.target_node
         if not filer or not customer:
+            continue
+        if edge.revenue_share is not None and share_stated_by_customer(edge):
+            # Reversing ORKT -> MSFT would otherwise publish "40% of MSFT revenue".
+            clear_share(edge, counts, "concentration_share_cleared_reversed")
             continue
         problem = problems.get(edge)
         # Nobody has decided a waiting or model-approved link; a person's share is theirs.
@@ -89,16 +98,21 @@ def recheck_concentration_edges(session, counts):
             edge.product = describe_share(problem.share, filer.ticker)
             counts["concentration_share_corrected"] = counts.get("concentration_share_corrected", 0) + 1
         elif problem:
-            if product_states_share(edge.product, edge.revenue_share):
-                edge.product = edge.dependency_type
-            edge.revenue_share = None
-            counts["concentration_share_cleared"] = counts.get("concentration_share_cleared", 0) + 1
+            clear_share(edge, counts, "concentration_share_cleared")
 
         reason = implausible_share(edge.revenue_share, customer.market_cap)
         if reason and needs_human_confirmation(edge):
             # Held notes are skipped by the consensus review, so a human decides once
             # instead of the models re-approving what this step keeps holding.
             hold_for_human(edge, counts, "concentration_held_implausible", f"{reason}; a human must confirm this disclosure")
+
+
+def clear_share(edge, counts, key):
+    """Take the number off a link and out of its product text; the link stays."""
+    if product_states_share(edge.product, edge.revenue_share):
+        edge.product = edge.dependency_type
+    edge.revenue_share = None
+    counts[key] = counts.get(key, 0) + 1
 
 
 def hold_for_human(edge, counts, key, reason):
@@ -166,6 +180,19 @@ def correct_foundry_direction(session, counts):
     session.flush()
     # The relationships still point at the old nodes until they are reloaded.
     session.expire_all()
+
+
+def repair_hedged_products(session, counts):
+    """A model's "Not specified ..., but likely ..." is not a product (TCX -> EchoStar)."""
+    for edge in session.query(Edge).filter(Edge.review_status != "rejected").all():
+        if not has_hedged_product(edge.product, edge.dependency_type):
+            continue
+        product = product_without_hedging(edge.product)
+        if not product and edge.revenue_share is not None and edge.source_node is not None:
+            product = describe_share(edge.revenue_share, edge.source_node.ticker)
+        # The frontend hides a product equal to the relationship type.
+        edge.product = product or edge.dependency_type
+        counts["hedged_products_repaired"] = counts.get("hedged_products_repaired", 0) + 1
 
 
 def repair_endpoint_products(session, counts):
@@ -406,6 +433,8 @@ def cleanup_reviewed_edges():
         correct_foundry_direction(session, counts)
         recheck_concentration_edges(session, counts)
         session.flush()
+        # Before the industry check: "Specialty Chemicals (specific product not mentioned)" is ODC's industry.
+        repair_hedged_products(session, counts)
         repair_endpoint_products(session, counts)
         resolve_reciprocal_duplicates(session, counts)
         hold_impossible_share_totals(session, counts)

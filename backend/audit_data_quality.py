@@ -8,13 +8,14 @@ from sqlalchemy import inspect
 from sqlalchemy.exc import SQLAlchemyError
 
 from database import engine
-from customer_concentration import SUPPLIER_TITLE_MARKER, filer_documented_direction, implausible_share
+from customer_concentration import SUPPLIER_TITLE_MARKER, filer_documented_direction, implausible_share, share_stated_by_customer
 from database import SessionLocal
 from models import Edge, Node
 from evidence_quality import (
     bound_by_generic_word,
     evidence_direction,
     evidence_support,
+    has_hedged_product,
     has_non_supply_relationship,
     is_endpoint_label,
     is_role_label,
@@ -486,6 +487,8 @@ def audit_database(fail_on_warnings=False):
         reciprocal_duplicate_edges = contested_reciprocal_edges(published_edges)
         foundry_direction_edges = [edge for edge in published_edges if backwards_foundry_edge(edge)]
         industry_product_edges = [edge for edge in published_edges if endpoint_label_as_product(edge)]
+        hedged_product_edges = [edge for edge in published_edges if has_hedged_product(edge.product, edge.dependency_type)]
+        reversed_share_edges = [edge for edge in published_edges if edge.revenue_share is not None and share_stated_by_customer(edge)]
         generic_entity_edges = [
             edge for edge in published_edges
             if generic_word_entity_edge(edge) and model_verdict(edge)
@@ -541,6 +544,8 @@ def audit_database(fail_on_warnings=False):
         print(f"Reciprocal direction warnings: {len(reciprocal_duplicate_edges)}")
         print(f"Backwards TSMC foundry warnings: {len(foundry_direction_edges)}")
         print(f"Industry-as-product warnings: {len(industry_product_edges)}")
+        print(f"Hedged product-text warnings: {len(hedged_product_edges)}")
+        print(f"Reversed-link revenue-share warnings: {len(reversed_share_edges)}")
         print(f"Generic-word entity warnings: {len(generic_entity_edges)}")
         print(f"Excerpt-does-not-support-edge warnings: {len(unsupported_evidence_edges)}")
         print(f"Self-edge warnings: {len(self_edges)}")
@@ -562,6 +567,8 @@ def audit_database(fail_on_warnings=False):
             ("Reciprocal direction", reciprocal_duplicate_edges),
             ("Backwards TSMC foundry", foundry_direction_edges),
             ("Industry as product", industry_product_edges),
+            ("Hedged product text", hedged_product_edges),
+            ("Share on a reversed link", reversed_share_edges),
             ("Generic-word entity", generic_entity_edges),
             ("Excerpt does not support edge", unsupported_evidence_edges),
             ("Self-edge", self_edges),
@@ -590,6 +597,8 @@ def audit_database(fail_on_warnings=False):
             + len(reciprocal_duplicate_edges)
             + len(foundry_direction_edges)
             + len(industry_product_edges)
+            + len(hedged_product_edges)
+            + len(reversed_share_edges)
             + len(generic_entity_edges)
             + len(unsupported_evidence_edges)
             + len(self_edges)

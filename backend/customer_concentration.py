@@ -99,7 +99,8 @@ UNMAPPED = "unmapped"
 NEGATED = "negated"
 NOT_A_CUSTOMER = "not_a_customer"
 NO_FIGURE = "no_figure"
-KEEPS_THE_LINK = frozenset({GROUP_FIGURE, RANGE_FIGURE, PRIOR_YEAR_ONLY, UNMAPPED})
+PART_BASE = "part_base"  # the customer's share of one product, segment, airport or subsidiary
+KEEPS_THE_LINK = frozenset({GROUP_FIGURE, RANGE_FIGURE, PRIOR_YEAR_ONLY, UNMAPPED, PART_BASE})
 
 # A figure that is not a customer's share of revenue: a ceiling ("less than 10%"), a
 # condition ("if 60% or more of its revenue ... is derived from"), or a rate of change.
@@ -120,6 +121,16 @@ RATE_OF_CHANGE_AFTER = re.compile(r"^\s?(?:%|percent)?\s*(?:increase|decrease|de
 RANGE = re.compile(
     r"\b(?:between|from|ranging\s+from|ranged\s+from)\s+\d{1,2}(?:\.\d+)?\s?(?:%|percent)?\s+(?:to|and|through)\s+\d{1,2}(?:\.\d+)?\s?(?:%|percent)"
     r"|\d{1,2}(?:\.\d+)?\s?(?:%|percent)?(?:[-\u2013\u2014]|\s+(?:to|through)\s+)\d{1,2}(?:\.\d+)?\s?(?:%|percent)",
+    re.IGNORECASE,
+)
+# The share of the filer's own purchases or payables is a supplier's, the opposite relationship:
+# "Microsoft ... and Ingram Micro ... accounted for 40 % and 37 % of the Company's total purchases"
+# published Orangekloud as supplying Microsoft ("Sales" in "Microsoft Regional Sales" was the only
+# revenue word in the sentence).
+PURCHASE_SHARE = re.compile(
+    r"^(?:\s*(?:,\s*)?(?:and\s+)?(?:approximately\s+)?\d{1,2}(?:\.\d+)?\s?(?:%|percent))*(?:\s*,?\s*respectively)?"
+    r"\s*,?\s*of\s+(?:(?:the|our|its|company['\u2019]s|total|consolidated|annual|net|combined|aggregate)\s+){0,5}"
+    r"(?:purchases|accounts\s+payable|trade\s+payables?|cost\s+of)\b",
     re.IGNORECASE,
 )
 # A table cell with nothing to report this year: "*" (below the 10% threshold), "n/a", "< 10 %".
@@ -251,8 +262,8 @@ class Figure:
 def figures(sentence):
     """Every percentage that could be a customer's share of revenue, in order.
 
-    Dropped on their own, without disqualifying the sentence around them: a receivables
-    percentage, a ceiling ("less than 10%"), a condition ("if 60% or more of its revenue")
+    Dropped on their own, without disqualifying the sentence around them: a receivables or
+    purchases percentage, a ceiling ("less than 10%"), a condition ("if 60% or more of its revenue")
     and a rate of change ("an increase of 16%"). "More than 10%" and "10% or more" stay: SEC
     filers state the disclosure threshold that way ("each accounted for more than 10%").
     """
@@ -269,6 +280,7 @@ def figures(sentence):
         before = sentence[max(0, match.start() - 60):match.start()]
         if (
             RECEIVABLES_PATTERN.search(after)
+            or PURCHASE_SHARE.match(sentence[match.end():match.end() + 120])
             or UPPER_BOUND.search(before)
             or CONDITION.search(before)
             or RATE_OF_CHANGE.search(before)
@@ -310,6 +322,16 @@ def filer_documented_direction(edge):
     else:
         return False
     ticker = str(getattr(filer, "ticker", "") or "").upper()
+    return bool(ticker) and match.group(1).upper() == ticker
+
+
+def share_stated_by_customer(edge):
+    """The disclosure behind this edge is its customer's own annual report, so the link was turned
+    round after it was read and its "share of revenue" is not a share of the supplier's revenue."""
+    match = FILER_EVIDENCE.match(str(getattr(edge, "evidence_excerpt", "") or ""))
+    if not match or DISCLOSURE_TITLE_MARKER not in str(getattr(edge, "source_title", "") or ""):
+        return False
+    ticker = str(getattr(getattr(edge, "target_node", None), "ticker", "") or "").upper()
     return bool(ticker) and match.group(1).upper() == ticker
 
 
@@ -693,18 +715,121 @@ def group_share(sentence, run, index, count, figure_run, joint_region, each_regi
     return None, GROUP_FIGURE if len(figure_run) == 1 else UNMAPPED
 
 
-def read_one(sentence, figs, runs, chunk_starts, other_names, start, end):
+# --- what the figure is a share of -------------------------------------------------------------
+#
+# "38%, 15% and 18%, respectively, of total VIVITROL gross sales" is a share of one drug's sales,
+# "25.4% ... of ... revenues for Kingston airport" of one airport's, and Williams' "9 percent of its
+# operating revenue" is its subsidiary Transco's. Each was published as a share of the whole
+# company's revenue ("38% of ALKS revenue").
+
+# From the last figure to what it is a share of: "25%, respectively, in 2025 and 2024 of ...".
+_PERCENT = r"\d{1,2}(?:\.\d+)?\s?(?:%|percent\b)"
+_YEAR = r"(?:fiscal\s+)?(?:19|20)\d\d"
+BASE_LEAD = re.compile(
+    rf"^(?:\s*,?\s*(?:and\s+)?(?:approximately\s+|about\s+)?{_PERCENT})*(?:\s+or\s+(?:more|greater)\b)?(?:\s*,?\s*respectively\b)?"
+    r"(?:\s*,?\s*(?:in|for|during)\s+(?:each\s+of\s+)?(?:the\s+)?(?:(?:fiscal|calendar)\s+)?(?:years?\s+(?:ended\s+)?)?"
+    rf"(?:[A-Z][a-z]+\s+\d{{1,2}}\s*,?\s*)?{_YEAR}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+){_YEAR})*)?"
+    r"(?:\s*,?\s*respectively\b)?\s*,?\s*of\s+",
+    re.IGNORECASE,
+)
+BASE_HEAD = re.compile(r"\b(?:revenues?|sales|turnover)\b", re.IGNORECASE)
+BASE_BREAK = re.compile(r"(?<![A-Z])\.\s|[;:%]")  # "U.S. net sales" is not the end of a sentence
+WHOLE_BASE = re.compile(r"\b(?:total|consolidated)\b", re.IGNORECASE)
+# "our modules business net sales", "segment revenue"; "net sales from continuing businesses" is the whole.
+PART_WORD = re.compile(
+    r"\b(?<!continuing )(?<!discontinued )(?:segments?|business(?:es)?|divisions?|product\s+lines?|lines?\s+of\s+business|brands?)\b",
+    re.IGNORECASE,
+)
+# An end market, a region or one revenue line. "Total automotive and other revenue" may be everything
+# a company sells, so these only count when the base does not say it is the total.
+NARROW_WORD = re.compile(
+    r"\b(?:automotive|aerospace|defen[cs]e|industrial|medical|retail|wholesale|commercial|consumer|residential|government"
+    r"|international|domestic|foreign|export|north\s+american|european|asian|royalty|royalties|license|licensing"
+    r"|subscription|hardware|software)\b",
+    re.IGNORECASE,
+)
+_PART_NOUN = r"(?:(?!(?:both|all|each|every|which|and|or)\b)[\w&.'\u2019-]+\s+){0,6}?(?:segment|division|airport|business\s+unit|product\s+line)s?\b"
+# "net sales of the Water segment", "revenues for Kingston airport"
+PART_OF_AFTER = re.compile(rf"^\s+(?:of|for)\s+(?:(?:the|our|its|that)\s+)?{_PART_NOUN}", re.IGNORECASE)
+PART_IN_AFTER = re.compile(rf"^\s+(?:from|in|at|within)\s+(?:(?:the|our|its|that)\s+)?{_PART_NOUN}", re.IGNORECASE)
+PART_CLAUSE_BEFORE = re.compile(r"^\W*(?:with)?in\s+(?:our|the|its)\s+[^,]{0,60}?\bsegment\s*,", re.IGNORECASE)
+POSSESSIVE = re.compile(r"\b([A-Z][\w&.-]*(?:\s+[A-Z][\w&.-]*)*)(?:['\u2019]s\b|['\u2019](?!\w))")
+CUSTOMERS_OF = re.compile(r"\b([A-Z][\w&.-]*)(?:['\u2019]s|['\u2019])\s+(?:[\w-]+\s+){0,2}customers?\b")
+# Capitalised words a filing writes in the name of its whole revenue ("Net sales", "Total revenues",
+# "NGL revenues" of an oil producer). Any other one names a product or a line: VIVITROL, Crypto, Referral.
+WHOLE_BASE_WORDS = frozenset({
+    "total", "net", "gross", "consolidated", "combined", "annual", "operating", "reported", "external", "aggregate", "worldwide",
+    "global", "company", "partnership", "group", "registrant", "product", "products", "service", "services", "merchandise",
+    "sales", "revenue", "revenues", "fiscal", "fy", "calendar", "year", "half", "quarter", "first", "second", "third", "fourth",
+    "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
+    "gaap", "adjusted", "oil", "gas", "natural", "ngl", "ngls", "lng", "our", "the", "its", "their", "and", "of",
+})
+
+
+def is_filer(owner, filer_names):
+    """"Atmus'" for Atmus Filtration Technologies, or the filer's initials or ticker."""
+    words = owner.lower().split()
+    if not words or words[-1] in ("company", "partnership", "group", "registrant", "corporation"):
+        return True
+    for name in filer_names:
+        own = re.findall(r"[a-z0-9&]+", str(name or "").lower())
+        if not own:
+            continue
+        if words[0] in own or words[0] == "".join(word[0] for word in own if word not in LEGAL_WORDS):
+            return True
+    return False
+
+
+def is_part_of_the_business(sentence, figure_run, filer_names):
+    """The figure is a share of one part of the filer's business, not of its revenue."""
+    rest = sentence[figure_run[-1].end:]
+    lead = BASE_LEAD.match(rest)
+    if not lead:
+        return False
+    base = rest[lead.end():lead.end() + 140]
+    head = BASE_HEAD.search(base)
+    if not head or BASE_BREAK.search(base, 0, head.start()):
+        return False
+    qualifier, after = base[:head.start()], base[head.end():head.end() + 100]
+    says_total = bool(WHOLE_BASE.search(qualifier))
+    if any(not is_filer(owner, filer_names) for owner in POSSESSIVE.findall(qualifier)):
+        return True  # "Transco's", "HBP's": somebody else's revenue
+    if qualifier.lower().startswith(("its ", "their ")) and any(
+        not is_filer(owner, filer_names) for owner in CUSTOMERS_OF.findall(sentence[:figure_run[0].start])
+    ):
+        return True  # "Transco's largest customer was X, which accounted for 9 percent of its operating revenue"
+    unpossessed = POSSESSIVE.sub(" ", qualifier)
+    if PART_WORD.search(unpossessed) or PART_OF_AFTER.match(after):
+        return True
+    if not says_total and (PART_IN_AFTER.match(after) or NARROW_WORD.search(unpossessed) or PART_CLAUSE_BEFORE.match(sentence)):
+        return True
+    return any(
+        word.lower().rstrip(".") not in WHOLE_BASE_WORDS and not is_filer(word, filer_names)
+        for word in re.findall(r"[A-Za-z][A-Za-z.&-]*", re.sub(r"\b(?:FY|Q)\d+\b", " ", unpossessed))
+        if any(letter.isupper() for letter in word)
+    )
+
+
+def read_one(sentence, figs, runs, chunk_starts, other_names, start, end, filer_names=()):
     """(share, reason) for the listed company named at sentence[start:end]."""
     run, index = run_of(runs, start, end)
     count = len(run)
     run_start, run_end = run[0][0], run[-1][1]
+
+    def of_the_whole(reading, figure_run):
+        share, reason = reading
+        if share is not None and is_part_of_the_business(sentence, figure_run, filer_names):
+            return None, PART_BASE
+        return share, reason
 
     # 1. A passive with the figures first.
     cue = passive_cue_before(sentence, run_start)
     if cue:
         before = figures_before_cue(sentence, figs, cue.start())
         if before:
-            return group_share(sentence, run, index, count, before, (cue.start(), run_end + 30), (cue.start(), run_end + 30))
+            return of_the_whole(
+                group_share(sentence, run, index, count, before, (cue.start(), run_end + 30), (cue.start(), run_end + 30)), before
+            )
 
     # 2. A table row or a bullet: the name, then its own figures, with nothing but names and
     #    punctuation in between ("Humana Insurance Company * 19.3% 12.0%").
@@ -714,7 +839,7 @@ def read_one(sentence, figs, runs, chunk_starts, other_names, start, end):
         if cells and is_table_gap(sentence[run_end:cells[0].start]):
             if TABLE_BLANK.search(sentence[run_end:cells[0].start]):
                 return None, PRIOR_YEAR_ONLY
-            return cells[0].value, None
+            return of_the_whole((cells[0].value, None), figure_chain(sentence, figs, cells[0]))
 
     # 3. The names' figures: after a concentration verb ("accounted for 24%"), or right after
     #    the names when another verb introduces them ("Walmart ... amounted to approximately 7%").
@@ -736,8 +861,9 @@ def read_one(sentence, figs, runs, chunk_starts, other_names, start, end):
             if any(lead_start <= other < stop for other in other_names if not run_start <= other < run_end):
                 return None, UNMAPPED  # two lists share one verb: which figure is whose is a guess
             member = bool(MEMBER_CUE.search(sentence, max(0, run_start - 25), run_start)) and not RELATIVE_CLAUSE.match(sentence[run_end:stop])
-            return group_share(
-                sentence, run, index, count, figure_run, (lead_start, figure_run[0].start), (run_end, figure_run[0].start), member
+            return of_the_whole(
+                group_share(sentence, run, index, count, figure_run, (lead_start, figure_run[0].start), (run_end, figure_run[0].start), member),
+                figure_run,
             )
 
     # 4. A lone figure and a lone name, whichever comes first ("generated 29.7% of its revenue
@@ -746,7 +872,7 @@ def read_one(sentence, figs, runs, chunk_starts, other_names, start, end):
         if is_negated(sentence, start, end, max(end, figs[0].start)):
             return None, NEGATED
         around = (max(0, min(run_start, figs[0].start) - 80), max(run_end, figs[0].end))
-        return group_share(sentence, run, index, count, figs, around, around)
+        return of_the_whole(group_share(sentence, run, index, count, figs, around, around), figs)
     return None, NO_FIGURE
 
 
@@ -777,7 +903,7 @@ def matched_length(sentence, position, name, known_names):
     return max((len(variant) for variant in name_variants(known_names, name) if sentence.startswith(variant, position)), default=len(str(known_names[name]).strip()))
 
 
-def read_shares(sentence, positioned_names, known_names):
+def read_shares(sentence, positioned_names, known_names, filer_names=()):
     """[(name, share, reason)] for each customer named in a concentration sentence.
 
     A percentage belongs to a name only when the sentence's structure says so. A table row
@@ -796,7 +922,7 @@ def read_shares(sentence, positioned_names, known_names):
     readings = []
     for position, name in sorted(positioned_names):
         end = position + matched_length(sentence, position, name, known_names)
-        share, reason = read_one(sentence, figs, runs, chunk_starts, other_names, position, end)
+        share, reason = read_one(sentence, figs, runs, chunk_starts, other_names, position, end, filer_names)
         readings.append((name, share, reason))
     return readings
 
@@ -828,7 +954,7 @@ def read_disclosures(text, known_names, filer_names=(), require_customer_cue=Tru
             continue
         year = fiscal_year(sentence)
         candidates = [name for _, name in names]
-        for name, share, reason in read_shares(sentence, names, known_names):
+        for name, share, reason in read_shares(sentence, names, known_names, filer_names):
             key = (name.lower(), share, reason)
             if key in seen:
                 continue
@@ -854,6 +980,7 @@ SHARE_PROBLEM_TEXT = {
     NEGATED: "the sentence says no customer reached the threshold",
     NOT_A_CUSTOMER: "the sentence's figure belongs to a group of customers",
     NO_FIGURE: "the sentence gives this company no share of revenue",
+    PART_BASE: "the figure is a share of one product, segment, airport or subsidiary, not of the company's revenue",
 }
 
 
@@ -889,8 +1016,9 @@ def share_statement_problem(edge, known_names, clean_name):
         return None
     # The stored excerpt is the disclosure sentence alone, but discovery may have taken the customer
     # cue from the sentence before it; requiring the cue again would demote a valid edge every run.
+    filer_names = (filer.name, clean_name(filer.name or ""), getattr(filer, "ticker", None))
     readings = [
-        d for d in read_disclosures(sentence, known_names, (filer.name, clean_name(filer.name or "")), require_customer_cue=False)
+        d for d in read_disclosures(sentence, known_names, filer_names, require_customer_cue=False)
         if d.customer_name == customer.name
     ]
     shares = [d.share_pct for d in readings if d.share_pct is not None]

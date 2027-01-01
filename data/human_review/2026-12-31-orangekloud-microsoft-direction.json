@@ -1,0 +1,21 @@
+{
+ "reviewed_on": "2026-12-31",
+ "decisions": [
+  {
+   "edge_id": 3619,
+   "source_ticker": "ORKT",
+   "target_ticker": "MSFT",
+   "type": "purchases and accounts payable",
+   "action": "reverse",
+   "note": "20-F sentence: Microsoft Regional Sales and Ingram Micro Asia accounted for 40% and 37% of Orangekloud's total purchases. Orangekloud buys from Microsoft, so Microsoft is the supplier. The 40% is a share of Orangekloud's purchases, not of any company's revenue."
+  },
+  {
+   "edge_id": 3752,
+   "source_ticker": "ORKT",
+   "target_ticker": "MSFT",
+   "type": "Revenue Concentration",
+   "action": "reject",
+   "note": "Same 20-F sentence, about Orangekloud's purchases. It is no revenue concentration of either company; the link is kept once, turned round, as #3619."
+  }
+ ]
+}
