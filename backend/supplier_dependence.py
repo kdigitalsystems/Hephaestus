@@ -321,9 +321,13 @@ def defined_acronyms(text):
 
 # A warrant, a preferred line or a right is a security of a company, not a company: the
 # sweep read their parent's filing again and linked the parent's suppliers to them.
-NON_COMMON_SECURITY = re.compile(r"\b(?:warrants?|preferred|rights|subordinated|cumulative)\b|\bnotes?\s+due\b", re.IGNORECASE)
+# A hedged ADR ("Shell plc ADRhedged", "BP p.l.c. ADRhedged") is a second listing of a company the universe already holds:
+# a filing naming BP was read as naming both listings, and the site published PAA -> BP and PAA -> BPH.
+NON_COMMON_SECURITY = re.compile(
+    r"\b(?:warrants?|preferred|rights|subordinated|cumulative)\b|\bnotes?\s+due\b|\badr\s*hedged\b", re.IGNORECASE
+)
 SECURITY_NOISE = re.compile(
-    r"\b(?:warrants?|rights?|preferred|depositary|subordinated|cumulative|perpetual|mandatory|convertible|series\s+[a-z0-9]+|"
+    r"\b(?:warrants?|rights?|preferred|depositary|adr\s*hedged|subordinated|cumulative|perpetual|mandatory|convertible|series\s+[a-z0-9]+|"
     r"class\s+[a-z0-9]+|common|ordinary|capital|shares?|stock|american|units?|representing|each|interest|a|in|of|the)\b",
     re.IGNORECASE,
 )
