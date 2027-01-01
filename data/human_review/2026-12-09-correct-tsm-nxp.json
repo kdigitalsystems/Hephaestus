@@ -1,0 +1,13 @@
+{
+ "reviewed_on": "2026-12-09",
+ "decisions": [
+  {
+   "edge_id": 4161,
+   "source_ticker": "TSM",
+   "target_ticker": "NXP",
+   "type": "Wafer Foundry Services",
+   "action": "reject",
+   "note": "Correction to the 2026-12-07 approval. The excerpt is about NXP Semiconductors (ticker NXPI), but this edge's target is ticker NXP, Nuveen Select Tax-Free Income, a municipal bond fund. A fund is not a supply-chain company; the link was never published."
+  }
+ ]
+}
