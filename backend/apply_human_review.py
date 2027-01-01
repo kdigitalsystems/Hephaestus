@@ -5,10 +5,12 @@ Each decision names an edge and one of approve / reject / reverse. They are appl
 as human verdicts, which every automated rule leaves alone, and then persisted in
 data/edge_review_decisions.json by the normal decisions export.
 
-An approval may also carry "set_type", the label to publish the link under. The review
-models sometimes relabel a real supply link "strategic partnership" or "collaboration", and
+An approval or a reversal may also carry "set_type", the label to publish the link under. The
+review models sometimes relabel a real supply link "strategic partnership" or "collaboration", and
 cleanup rejects a link under such a label however it was decided, so a person who approves one
-must be able to correct the label in the same decision. The new label is checked the way
+must be able to correct the label in the same decision. A backwards link usually carries a label
+written for the wrong supplier ("Health Plans" on a link that, turned round, is a telehealth
+vendor serving an insurer), so a reversal can correct it too. The new label is checked the way
 cleanup checks it (not a non-supply or role label), and one edge per label is kept: when the pair
 already has an edge under that label the verdict goes to it and the relabelled copy is retired.
 
@@ -68,8 +70,8 @@ UNUSABLE_LABELS = {"news", "unknown", "n/a", "none"}
 def set_type_problem(decision):
     """Why "set_type" cannot be used on this decision (None when it can)."""
     label = decision.get("set_type")
-    if decision.get("action") != "approve":
-        return '"set_type" can only be used with "approve"'
+    if decision.get("action") not in ("approve", "reverse"):
+        return '"set_type" can only be used with "approve" or "reverse"'
     if not isinstance(label, str) or not label or len(label) > MAX_LABEL_LENGTH or label != label.strip():
         return f'"set_type" must be a label of 1-{MAX_LABEL_LENGTH} characters without surrounding spaces'
     # evidence_quality imports only the standard library, so `--check` stays runnable in CI without dependencies.
@@ -193,23 +195,34 @@ def apply_decision(session, decision, reviewed_on, now):
     # reverse
     if orientation == "reversed":
         return "unchanged"
-    mirror = (
-        session.query(Edge)
-        .filter(
-            Edge.source_id == edge.target_id,
-            Edge.target_id == edge.source_id,
-            Edge.dependency_type == edge.dependency_type,
-            Edge.id != edge.id,
+    new_label = decision.get("set_type")
+    mirror = None
+    # The label the person chose first: an edge already running the right way under it is the one to keep.
+    for label in dict.fromkeys(filter(None, (new_label, edge.dependency_type))):
+        mirror = (
+            session.query(Edge)
+            .filter(
+                Edge.source_id == edge.target_id,
+                Edge.target_id == edge.source_id,
+                Edge.dependency_type == label,
+                Edge.id != edge.id,
+            )
+            .first()
         )
-        .first()
-    )
+        if mirror is not None:
+            break
     if mirror is not None:
-        # The reversed edge already exists under the same label: approve it and retire
-        # this copy, instead of breaking the one-edge-per-label constraint.
+        # The reversed edge already exists: approve it and retire this copy, instead of
+        # breaking the one-edge-per-label constraint. No edge has the chosen label when the
+        # mirror was found under the old one (the chosen label was looked for first).
+        if new_label:
+            mirror.dependency_type = new_label
         set_verdict(mirror, "approved", human_note(f"approved as the reversal of #{edge.id}", reviewed_on, note), now)
         set_verdict(edge, "rejected", human_note(f"reversed; kept as #{mirror.id}", reviewed_on, note), now)
         return "reversed_into_existing"
     edge.source_id, edge.target_id = edge.target_id, edge.source_id
+    if new_label:
+        edge.dependency_type = new_label
     set_verdict(edge, "approved", human_note("reversed and approved", reviewed_on, note), now)
     return "reversed"
 
