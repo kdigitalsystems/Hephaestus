@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 import seed_private_companies as seeder
+from auto_discover_edges import clean_company_name
+from supplier_dependence import NameIndex, extract_supplier_dependencies
 from models import Base, Edge, Node
 from private_companies import PRIVATE_ENTITY_TYPE, RegistryError
 
@@ -700,3 +702,26 @@ def test_another_statement_about_the_same_pair_is_still_seeded(graph):
                                               evidence_excerpt=ORACLE_ON_OPENAI))
     report = graph.run()
     assert len(report.edges_created) == 1 and len(graph.edges()) == 2
+
+
+def test_a_public_benefit_corporations_listing_is_still_named_by_the_short_name(graph):
+    """Anthropic listed as "Anthropic, PBC Class A Common Stock": with "PBC" left in the name, no
+    sentence saying "Anthropic" named it, so its curated links failed and filing links were rejected."""
+    graph.add_public("ANT", "Anthropic, PBC Class A Common Stock")
+    graph.write_registry(anthropic(listed_as="ANT"))
+    graph.write_edges(seed_edge(target="ANTHROPIC", evidence_excerpt="Oracle provides cloud infrastructure capacity to Anthropic under a multi-year agreement."))
+
+    report = graph.run()
+
+    assert report.edges_skipped == []
+    assert graph.edges() == [("ORCL", "ANT", "Cloud Infrastructure Provider", "pending")]
+
+
+def test_the_filing_reader_indexes_a_public_benefit_corporation_by_its_short_name():
+    listed = "Anthropic, PBC Class A Common Stock"
+    index = NameIndex({listed: clean_company_name(listed)}, {listed: 1e12})
+
+    found = extract_supplier_dependencies("We rely on large language models provided by Anthropic.", index)
+
+    assert clean_company_name(listed) == "Anthropic"
+    assert [item.supplier_name for item in found] == [listed]

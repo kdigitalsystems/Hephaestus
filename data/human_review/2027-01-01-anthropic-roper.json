@@ -1,0 +1,13 @@
+{
+ "reviewed_on": "2027-01-01",
+ "decisions": [
+  {
+   "edge_id": 84,
+   "source_ticker": "ANT",
+   "target_ticker": "ROP",
+   "type": "Supply Relationship",
+   "action": "approve",
+   "note": "Roper's 10-K says it relies on AI providers such as OpenAI, Anthropic, Google and Microsoft. Once Anthropic is a listed company, the filing reader takes 'Anthropic, Google' in that list for one longer name and the cleanup would reject the link."
+  }
+ ]
+}

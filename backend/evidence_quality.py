@@ -433,7 +433,7 @@ def cleaned_company_name(node):
     name = getattr(node, "name", None) or ""
     name = _SHARE_CLASS.sub(" ", _SHARE_TAIL.sub(" ", _SHARE_PARENTHETICAL.sub(" ", name)))
     cleaned = re.sub(
-        r"\b(common stock|ordinary shares|american depositary shares|class a|class b|incorporated|inc\.?|corporation|corp\.?|company|co\.?|limited|ltd\.?|plc|holdings?|group|n\.?v\.?|s\.?a\.?|a\.?g\.?|s\.?e\.?|the)\b",
+        r"\b(common stock|ordinary shares|american depositary shares|class a|class b|incorporated|inc\.?|corporation|corp\.?|company|co\.?|limited|ltd\.?|plc|pbc|holdings?|group|n\.?v\.?|s\.?a\.?|a\.?g\.?|s\.?e\.?|the)\b",
         "",
         name,
         flags=re.I,
