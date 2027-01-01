@@ -1,4 +1,7 @@
+import os
+import subprocess
 import sys
+import textwrap
 import uuid
 from pathlib import Path
 
@@ -29,10 +32,41 @@ PAYLOAD = [
 ]
 
 
+# An exchange code nobody has heard of yet, as TXSE was on 2026-10-31.
+UNKNOWN = asset("NEWV", "New Venue Example Inc.", exchange="NEWEX")
+
+
 def test_an_asset_on_an_unknown_exchange_is_skipped_not_fatal():
-    nodes, skipped = seed_db.new_company_nodes(PAYLOAD, set())
-    assert [node.ticker for node in nodes] == ["AAPL", "MSFT"]
-    assert skipped == {"TXSE": 2}
+    nodes, skipped = seed_db.new_company_nodes([*PAYLOAD, UNKNOWN], set())
+    assert [node.ticker for node in nodes] == ["AAPL", "TXNC", "MSFT", "TXDL"]
+    assert skipped == {"NEWEX": 1}
+
+
+def test_companies_that_moved_to_the_texas_exchange_are_kept():
+    """Energy Transfer and USA Compression moved from NYSE to TXSE; a database re-seeded without them
+    lost ET -> BP, Caterpillar -> USAC and Cummins -> USAC, all reviewed and approved."""
+    assets = [
+        asset("ET", "Energy Transfer LP Common Units", exchange="TXSE"),
+        asset("USAC", "USA COMPRESSION PARTNERS LP", exchange="TXSE"),
+        asset("ET-PI", "Energy Transfer LP Preferred Units", exchange="TXSE"),
+    ]
+    nodes, skipped = seed_db.new_company_nodes(assets, set())
+    assert [node.ticker for node in nodes] == ["ET", "USAC"]
+    assert skipped == {}
+
+
+def test_a_second_listing_under_a_tracked_name_stays_out_on_later_nights():
+    assets = [asset("TWNB", "Twin Example Inc."), asset("TWNA", "Twin Example Inc.")]
+    first, _ = seed_db.new_company_nodes(assets, set())
+    assert [node.ticker for node in first] == ["TWNB"]
+    # Whichever order Alpaca lists them in.
+    for listing in (assets, assets[::-1]):
+        assert seed_db.new_company_nodes(listing, {"TWNB"})[0] == []
+
+
+def test_a_new_ticker_for_a_company_whose_old_one_is_gone_is_added():
+    nodes, _ = seed_db.new_company_nodes([asset("NEWT", "Renamed Example Inc.")], {"OLDT"})
+    assert [node.ticker for node in nodes] == ["NEWT"]
 
 
 def test_the_library_would_have_rejected_the_whole_list():
@@ -100,7 +134,7 @@ class FakeClient:
     def get_all_assets(self, _request):
         if not self.raw_data:
             raise ValueError("10 validation errors for list[Asset]: exchange Input should be ... input_value='TXSE'")
-        return PAYLOAD
+        return [*PAYLOAD, UNKNOWN]
 
 
 def test_the_whole_seeding_run_survives_a_new_exchange(monkeypatch, capsys):
@@ -114,10 +148,10 @@ def test_the_whole_seeding_run_survives_a_new_exchange(monkeypatch, capsys):
     seed_db.seed_database_from_alpaca()
 
     assert FakeClient.created_with == {"paper": True, "raw_data": True}
-    assert sorted(ticker for (ticker,) in factory().query(Node.ticker)) == ["AAPL", "MSFT"]
-    assert "Skipped assets on exchanges outside NASDAQ/NYSE/ARCA/BATS: TXSE 2." in capsys.readouterr().out
+    assert sorted(ticker for (ticker,) in factory().query(Node.ticker)) == ["AAPL", "MSFT", "TXDL", "TXNC"]
+    assert "Skipped assets on exchanges outside NASDAQ/NYSE/ARCA/BATS/TXSE: NEWEX 1." in capsys.readouterr().out
     seed_db.seed_database_from_alpaca()  # a second night adds nothing and does not fail
-    assert factory().query(Node).count() == 2
+    assert factory().query(Node).count() == 4
 
 
 def test_a_real_failure_still_stops_the_run(monkeypatch):
@@ -132,3 +166,47 @@ def test_a_real_failure_still_stops_the_run(monkeypatch):
     monkeypatch.setattr(seed_db, "get_alpaca_credentials", lambda: ("key", "secret"))
     with pytest.raises(RuntimeError):
         seed_db.seed_database_from_alpaca()  # exits non-zero so a pipeline does not export an unseeded graph
+
+
+def run_metrics_step(tmp_path, database_ready, seeder_works):
+    """Run the workflow's "Update Market Metrics" shell as Actions does (bash -e), with a stand-in
+    interpreter that records which scripts were started."""
+    workflow = (ROOT / ".github" / "workflows" / "gpu_pipeline.yml").read_text(encoding="utf-8")
+    step = workflow.split("      - name: Update Market Metrics", 1)[1].split("\n      - name:", 1)[0]
+    script = textwrap.dedent(step.split("        run: |\n", 1)[1])
+    python = tmp_path / "venv" / "bin" / "python"
+    python.parent.mkdir(parents=True)
+    python.write_text(
+        "#!/bin/sh\n"
+        'echo "$*" >> calls.log\n'
+        'case "$1" in\n'
+        f"  */db_health.py) exit {0 if database_ready else 1} ;;\n"
+        "  */db_snapshot.py) exit 1 ;;\n"
+        f"  */seed_db.py) exit {0 if seeder_works else 1} ;;\n"
+        "esac\n",
+        encoding="utf-8",
+    )
+    python.chmod(0o755)
+    result = subprocess.run(["bash", "-e", "-c", script], cwd=tmp_path, env={"PATH": os.environ["PATH"]}, capture_output=True, text=True)
+    calls = [line.split()[0].rsplit("/", 1)[-1] for line in (tmp_path / "calls.log").read_text(encoding="utf-8").splitlines()]
+    return result, calls
+
+
+def test_the_scheduled_run_adds_new_listings_to_a_database_it_already_has(tmp_path):
+    result, calls = run_metrics_step(tmp_path, database_ready=True, seeder_works=True)
+    assert result.returncode == 0, result.stderr
+    assert calls == ["db_health.py", "seed_db.py", "seed_private_companies.py", "update_metrics.py"]
+    assert "::warning" not in result.stdout
+
+
+def test_a_failed_listing_refresh_does_not_cost_the_publish(tmp_path):
+    result, calls = run_metrics_step(tmp_path, database_ready=True, seeder_works=False)
+    assert result.returncode == 0, result.stderr
+    assert calls[-1] == "update_metrics.py"
+    assert "::warning title=Company universe not refreshed::" in result.stdout
+
+
+def test_a_failed_first_seeding_still_stops_the_run(tmp_path):
+    result, calls = run_metrics_step(tmp_path, database_ready=False, seeder_works=False)
+    assert result.returncode != 0
+    assert "update_metrics.py" not in calls
