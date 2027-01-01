@@ -497,6 +497,8 @@ def discover_supplier_statements(session, company, filing, text, supplier_index)
             "evidence_source_url": filing["url"],
             "evidence_source_title": f"SEC EDGAR ({label}; {SUPPLIER_TITLE_MARKER})",
         }
+        if judged_on_evidence(session, supplier, company, dep) is not None:
+            continue  # this sentence was judged already: nothing to queue or to supersede
         same_label = next(
             (edge for edge in weaker
              if edge.dependency_type == dep["dependency_type"] and edge.source_id == supplier.id and edge.target_id == company.id
@@ -601,7 +603,43 @@ def discovery_hold_reason(session, source_node, target_node, excerpt):
     return None
 
 
+# Words, whole numbers ("1.5" stays apart from "5") and the units beside them.
+EVIDENCE_TOKEN = re.compile(r"\d+(?:[.,]\d+)*|[^\W\d]+|[%$]")
+
+
+def evidence_words(excerpt):
+    """An excerpt as its words and numbers; case, punctuation and spacing are not evidence."""
+    return " ".join(EVIDENCE_TOKEN.findall(str(excerpt or "").casefold()))
+
+
+def judged_on_evidence(session, source_node, target_node, dep):
+    """The approved or rejected row of this pair whose verdict already covers the proposal, or None.
+
+    An edge is unique per label, but the label is the model's wording (and the review panel
+    rewrites it), so a sentence already judged came back as a new row and was reviewed again,
+    even after a person had rejected it. A proposal adds nothing when its excerpt is a run of
+    words inside a judged one. A different or longer excerpt, the other direction, and a
+    revenue share the judged row does not carry are new; a waiting row is no verdict.
+    """
+    words = evidence_words(dep.get('evidence_excerpt'))
+    if not words:
+        return None
+    share = dep.get('revenue_share')
+    judged = session.query(Edge).filter(
+        Edge.source_id == source_node.id,
+        Edge.target_id == target_node.id,
+        Edge.review_status.in_(("approved", "rejected")),
+    ).order_by(Edge.id).all()
+    return next(
+        (edge for edge in judged
+         if (share is None or share == edge.revenue_share)
+         and f" {words} " in f" {evidence_words(edge.evidence_excerpt)} "),
+        None,
+    )
+
+
 def upsert_pending_edge(session, source_node, target_node, dep):
+    """(edge, created). Not created: the pair has this label, or a verdict on this evidence already."""
     dep_type = dep.get('dependency_type') or 'Supply Link'
     try:
         conf = float(dep.get('confidence_score', 0.8))
@@ -636,6 +674,10 @@ def upsert_pending_edge(session, source_node, target_node, dep):
         elif not existing.source_title:
             existing.source_title = DEFAULT_SOURCE_TITLE
         return existing, False
+
+    judged = judged_on_evidence(session, source_node, target_node, dep)
+    if judged is not None:
+        return judged, False  # unchanged: its verdict stands
 
     new_edge = Edge(
         source_id=source_node.id,
@@ -1168,6 +1210,8 @@ def auto_discover_supply_chain(limit=5, target_sectors=None, deep_dive=False):
                     edge, created = upsert_pending_edge(session, s_node, t_node, dep)
                     if created:
                         print(f"  [+] DYNAMICALLY LINKED: {s_node.ticker} -> {t_node.ticker} ({dep.get('product')})")
+                    elif edge.dependency_type != (dep.get('dependency_type') or 'Supply Link'):
+                        print(f"  [=] Evidence already judged: {s_node.ticker} -> {t_node.ticker} (edge #{edge.id}, {edge.review_status})")
                     else:
                         print(f"  [=] Link already exists: {s_node.ticker} -> {t_node.ticker} ({edge.dependency_type})")
                 else:
