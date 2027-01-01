@@ -1,0 +1,13 @@
+{
+ "reviewed_on": "2026-12-31",
+ "decisions": [
+  {
+   "edge_id": 4050,
+   "source_ticker": "RAMP",
+   "target_ticker": "MQ",
+   "type": "Payment Processing Platform",
+   "action": "reject",
+   "note": "The excerpt is about Ramp, the private corporate-card company, not LiveRamp (ticker RAMP). Its words also make Marqeta the supplier, the reverse of this edge."
+  }
+ ]
+}
