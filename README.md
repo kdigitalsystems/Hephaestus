@@ -130,6 +130,11 @@ Seed public companies from Alpaca:
 python3 backend/seed_db.py
 ```
 
+The seeder keeps marginable, tradable listings on NASDAQ, NYSE, ARCA, BATS and TXSE, and only ever adds
+rows. The scheduled run calls it every night, so new listings are picked up; if Alpaca cannot be reached
+then, the run warns and goes on with the companies it has. A company that stopped trading before the
+database was last rebuilt is not in it, and an approved link to it is reported by `apply` and not published.
+
 For a quick test run:
 
 ```bash

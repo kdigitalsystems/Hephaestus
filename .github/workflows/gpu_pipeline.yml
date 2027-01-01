@@ -173,6 +173,13 @@ jobs:
             fi
           fi
           
+          # The database now persists between runs, so the failsafe above no longer seeds every
+          # night: new listings, and companies that moved to a kept exchange, are added here. An
+          # Alpaca problem costs the new names for a day, not the day's publish.
+          echo "Adding new listings..."
+          timeout 600 venv/bin/python backend/seed_db.py \
+            || echo "::warning title=Company universe not refreshed::The Alpaca listing refresh failed; the stored companies are used as they are."
+
           # Private companies and their curated edges: after the universe exists, before
           # discovery and before review decisions about them are replayed.
           echo "Seeding private companies..."

@@ -33,7 +33,10 @@ def get_alpaca_credentials():
         
     return api_key, secret_key
 
-VALID_EXCHANGES = ("NASDAQ", "NYSE", "ARCA", "BATS")
+# TXSE, the Texas Stock Exchange, is a listing venue for large established companies (Energy
+# Transfer, USA Compression, Sunoco moved there from NYSE); leaving it out dropped them from a
+# re-seeded database, and every reviewed link to them with it.
+VALID_EXCHANGES = ("NASDAQ", "NYSE", "ARCA", "BATS", "TXSE")
 
 
 def new_company_nodes(assets, existing_tickers):
@@ -45,7 +48,9 @@ def new_company_nodes(assets, existing_tickers):
     exchange the filter does not keep is simply skipped, whatever it is called.
     """
     new_nodes = []
-    seen_names = set()
+    # A name already tracked under a symbol that is still listed counts as seen: run every night,
+    # the seeder would otherwise add the second listing that the run before it left out.
+    seen_names = {asset.get("name") for asset in assets if isinstance(asset, dict) and asset.get("symbol") in existing_tickers}
     skipped_exchanges = {}
     for asset in assets:
         if not isinstance(asset, dict):
