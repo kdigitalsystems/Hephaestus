@@ -1,17 +1,17 @@
 {
-  "companies": 4044,
+  "companies": 4049,
   "companies_deferred": 0,
   "companies_researched": 85,
-  "data_as_of": "2027-01-01T08:49:48+00:00",
-  "disclosures_found": 0,
+  "data_as_of": "2027-01-02T10:27:14+00:00",
+  "disclosures_found": 3,
   "discovery": "ran",
-  "discovery_at": "2027-01-01T08:42:02+00:00",
+  "discovery_at": "2027-01-02T10:20:10+00:00",
   "extraction_failures": 0,
-  "filings_swept": 284,
-  "generated_at": "2027-01-01T08:49:50+00:00",
-  "linked_companies": 877,
-  "new_links": 23,
-  "private_companies": 41,
-  "removed_links": 17,
-  "unique_links": 933
+  "filings_swept": 35,
+  "generated_at": "2027-01-02T10:27:16+00:00",
+  "linked_companies": 880,
+  "new_links": 12,
+  "private_companies": 40,
+  "removed_links": 10,
+  "unique_links": 935
 }
